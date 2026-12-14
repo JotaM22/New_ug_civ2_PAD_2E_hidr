@@ -1,0 +1,36 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estructura}[2026/12/14 Semantica v8 - informe de pregrado]
+\newcounter{tituloPlan}
+\newcounter{subtituloPlan}[tituloPlan]
+\newcounter{apartadoPlan}[subtituloPlan]
+\renewcommand{\thetituloPlan}{\arabic{tituloPlan}}
+\renewcommand{\thesubtituloPlan}{\thetituloPlan.\arabic{subtituloPlan}}
+\renewcommand{\theapartadoPlan}{\thesubtituloPlan.\arabic{apartadoPlan}}
+\newcommand{\encabezadoGeneralidades}{\section*{I. GENERALIDADES}}
+\newcommand{\encabezadoPlan}{\section*{II. PLAN DE INVESTIGACIÓN}}
+\newcommand{\rotuloPlan}[1]{\subsection*{#1}}
+\newcommand{\tituloPlan}[1]{\refstepcounter{tituloPlan}\subsection*{\thetituloPlan. #1}}
+\newcommand{\subtituloPlan}[1]{\refstepcounter{subtituloPlan}\subsubsection*{\thesubtituloPlan. #1}}
+\newcommand{\subtituloPlanConTabla}[1]{\subtituloPlan{#1}\par\nobreak\vspace{12pt}}
+\newcommand{\apartadoPlan}[1]{\refstepcounter{apartadoPlan}\tituloManual{\theapartadoPlan. #1}}
+\newcommand{\itemGeneral}[2]{\generalitem{#1}{#2}}
+\newcommand{\subitemGeneral}[2]{\generalsub{#1}{#2}}
+\newcommand{\rotuloGeneral}[2]{\tituloManual{#1. #2}}
+\newcommand{\rotuloTablaGeneral}[2]{\tituloManualTabla{#1. #2}}
+\newenvironment{listaTrasTitulo}{\begin{listatitulo}}{\end{listatitulo}}
+\newenvironment{listaNormal}{\begin{listacuerpo}}{\end{listacuerpo}}
+\newenvironment{listaRecursos}{\begin{listarecursos}}{\end{listarecursos}}
+\newcommand{\parrafoTesis}[1]{\par #1\par}
+\newcommand{\preliminar}[1]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1}\estiloTituloPreliminar{#1}}
+\newcommand{\hojaReservada}{\clearpage\null\clearpage}
+\newcommand{\capituloInforme}[1]{\clearpage\section{#1}}
+\newcommand{\seccionInforme}[1]{\subsection{#1}}
+\newcommand{\apartadoInforme}[1]{\subsubsection{#1}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\newcommand{\indiceContenido}{\clearpage\phantomsection\addcontentsline{toc}{section}{ÍNDICE DE CONTENIDO}\begingroup\estiloIndice\renewcommand{\contentsname}{ÍNDICE DE CONTENIDO}\tableofcontents\endgroup}
+\newcommand{\indiceTablas}{\clearpage\phantomsection\addcontentsline{toc}{section}{ÍNDICE DE TABLAS}\begingroup\estiloIndice\renewcommand{\listtablename}{ÍNDICE DE TABLAS}\listoftables\endgroup}
+\newcommand{\indiceFiguras}{\clearpage\phantomsection\addcontentsline{toc}{section}{ÍNDICE DE ILUSTRACIONES}\begingroup\estiloIndice\renewcommand{\listfigurename}{ÍNDICE DE ILUSTRACIONES}\listoffigures\endgroup}
