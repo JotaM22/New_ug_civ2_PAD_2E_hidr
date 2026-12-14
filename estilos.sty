@@ -45,12 +45,33 @@
 \urlstyle{same}
 \AtBeginDocument{\urlstyle{same}}
 \newcommand{\paginaHorizontalCentro}{\par\vfill\noindent\makebox[\linewidth][c]{\normalfont\normalsize\thepage}\par\vspace*{2mm}}
-\newenvironment{portadaInforme}{\begingroup\setstretch{1.0}\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\centering}{\par\endgroup\clearpage}
+\newenvironment{portadaInforme}{%
+  \par\begingroup
+  \setlength{\parskip}{0pt}%
+  \noindent\begin{minipage}[c][\textheight][s]{\textwidth}%
+  \setstretch{1.12}%
+  \setlength{\parskip}{5pt}%
+  \setlength{\parindent}{0pt}%
+  \centering
+}{%
+  \par\end{minipage}\par\endgroup\clearpage
+}
+\newcommand{\juradoPortada}[3]{%
+  \par\begingroup
+  \setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{1.12}%
+  \begin{tabularx}{.70\linewidth}{@{}p{2.7cm}>{\raggedright\arraybackslash}X@{}}%
+    Presidente: & #1 \\
+    Secretario: & #2 \\
+    Vocal: & #3
+  \end{tabularx}\par
+  \endgroup
+}
 \newcommand{\encabezadoInstitucional}{%
 {\large\bfseries UNIVERSIDAD PRIVADA ANTENOR ORREGO\par}
 {\large\bfseries FACULTAD DE INGENIERÍA\par}
 {PROGRAMA DE ESTUDIO DE INGENIERÍA CIVIL\par}
-\includegraphics[height=5.2cm]{figuras/escudo.png}\par}
+\includegraphics[height=5.2cm,keepaspectratio]{figuras/escudo.png}\par}
 \newcommand{\estiloTituloPreliminar}[1]{\par\begingroup\setlength{\parskip}{0pt}\centering\bfseries #1\par\endgroup\nobreak\medskip}
 \newcommand{\firmaPersona}[2]{\begin{minipage}[t]{.46\linewidth}\centering
 \rule{0pt}{1.8cm}\par\rule{.9\linewidth}{.4pt}\par
