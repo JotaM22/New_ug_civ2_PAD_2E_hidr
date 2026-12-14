@@ -1,0 +1,153 @@
+\seccionInforme{Marco conceptual}
+\label{sec:marco-conceptual}
+
+\apartadoInforme{Definición de conceptos}
+
+\tituloManual{Sistema de lixiviación en pilas y colección de solución}
+
+La lixiviación en pilas es una operación de extracción en la que el mineral se dispone sobre una infraestructura preparada y recibe una solución capaz de disolver las especies de interés. El sistema civil comprende la fundación acondicionada, las barreras de impermeabilización, el material de protección y drenaje, las tuberías de colección y las conexiones hacia las instalaciones receptoras. Lupo (2010) explica la necesidad de integrar las condiciones de operación, las solicitaciones de la pila y el diseño del revestimiento. La colección de solución cumple una función específica dentro de ese conjunto: interceptar el líquido que atraviesa el mineral y conducirlo hacia los puntos de entrega. Se distingue del subdrenaje, ubicado por debajo de la barrera impermeable, porque este último atiende aportes subsuperficiales y no forma parte de la ruta prevista para recuperar la solución de proceso.
+
+Desde la perspectiva hidráulica, la red comprende dos mecanismos sucesivos, el ingreso distribuido a los laterales perforados y el transporte acumulado hacia los colectores principales. Silva et al. (2016) vinculan la distribución de las tuberías sobre el revestimiento con la evacuación y el control de la carga hidráulica. En el presente estudio, la configuración de estos componentes constituye el objeto del diseño; las instalaciones metalúrgicas de recuperación se consideran como condiciones de borde y no como parte de la infraestructura dimensionada.
+
+\tituloManual{Demanda hidráulica y acumulación de aportes}
+
+La demanda hidráulica representa el caudal que debe admitir y transportar una infraestructura bajo una condición de funcionamiento definida. Para una pila de lixiviación, su determinación requiere distinguir la superficie total del sector, la superficie efectivamente irrigada y la superficie tributaria asignada a cada componente. El cálculo distribuye los aportes locales según la geometría de captación y las condiciones operacionales. La tasa efectiva representa la intensidad de aporte adoptada para la colección, que puede diferir de la tasa de aplicación sobre el mineral debido a la retención temporal, la recuperación de solución y la incorporación de otros aportes. Robertson (2024) explica la influencia de las propiedades del mineral en la transmisión de fluidos, mientras que Tang et al. (2024) muestran la importancia de distinguir la generación del aporte de su conducción en una red.
+
+Para una condición estacionaria de diseño, se obtiene el aporte local multiplicando la tasa efectiva por el área tributaria, con la conversión de unidades correspondiente. En una unión se suman los aportes locales y los caudales procedentes de los tramos conectados aguas arriba. Esta representación requiere evitar superposiciones de áreas y aportes duplicados. En la investigación, la demanda constituye una dimensión de los parámetros de diseño y se operacionaliza mediante el área tributaria, el caudal local y el acumulado en cada tramo.
+
+\tituloManual{Percolación y flujo en medios porosos}
+
+La percolación es el desplazamiento de líquido a través de los espacios interconectados de un medio granular, impulsado por diferencias de carga hidráulica. En una pila de lixiviación, el mineral triturado presenta una estructura porosa cuyas características dependen de la granulometría, la distribución de finos, la compactación y el estado de humedad. Robertson (2024) relaciona estas propiedades con la transmisión de solución y aire, diferenciando la respuesta de un material saturado de aquella que corresponde a estados en los cuales coexisten ambas fases. La conductividad hidráulica de un medio parcialmente saturado no es necesariamente igual a su conductividad saturada, puesto que la continuidad de las trayectorias de líquido varía con el contenido de humedad.
+
+La representación de un material poroso tampoco supone que su capacidad de transmisión permanece invariable durante la operación. Liu et al. (2026) describen modificaciones de la estructura de poros asociadas con la migración de finos y procesos fisicoquímicos en el mineral estudiado. Para la tesis, esta evidencia permite reconocer que la aplicación superficial no equivale necesariamente a una llegada instantánea y uniforme de solución a la base. La investigación adopta escenarios hidráulicos de aporte para dimensionar la colección y distingue el comportamiento del mineral apilado del correspondiente a la capa drenante. No se desarrolla una simulación metalúrgica de la extracción ni se extrapolan conductividades de otros minerales.
+
+\tituloManual{Drenaje sobre el revestimiento y captación distribuida}
+
+El drenaje sobre el revestimiento es el conjunto de mecanismos mediante los cuales la solución que alcanza la base de la pila se desplaza hacia las tuberías colectoras. Incluye la circulación dentro del material granular, el ingreso por las perforaciones y la conducción longitudinal del líquido captado. A diferencia de un conducto cerrado alimentado desde un único extremo, un lateral perforado recibe aportes a lo largo de su trayectoria. En consecuencia, su demanda aumenta hacia el punto de conexión, según las superficies que contribuyen a cada segmento. Lupo (2010) sitúa la colección entre los elementos que deben compatibilizarse con el revestimiento, y Silva et al. (2016) examinan la influencia de la disposición de tuberías en las condiciones de drenaje de taludes.
+
+Para una aproximación saturada de flujo laminar en un material homogéneo, la relación de Darcy expresa el caudal como producto de la conductividad hidráulica, el área transversal de flujo y el gradiente hidráulico. La reducción de la separación entre laterales modifica las distancias de recorrido y las áreas captadas; no sustituye, sin embargo, la comprobación de las aberturas de ingreso y de la capacidad longitudinal del conducto. En esta tesis se evalúan separadamente el drenaje de la capa granular y el transporte por tuberías, vinculando sus resultados mediante la demanda asignada y la configuración geométrica.
+
+\parrafoTesis{Para representar la captación en condiciones saturadas se utiliza la relación de Darcy, expresada en magnitudes positivas en la dirección del flujo:}
+\[Q_{\mathrm{dr}}=K A_{\mathrm{dr}}\frac{\Delta H}{L_{\mathrm{dr}}}\]
+\parrafoTesis{donde $K$ es la conductividad hidráulica del medio en m/s, $A_{\mathrm{dr}}$ el área transversal al flujo en m$^2$, $\Delta H$ la diferencia de carga hidráulica en m y $L_{\mathrm{dr}}$ la longitud del recorrido en m. El resultado se expresa en m$^3$/s. Esta aproximación no sustituye la caracterización del flujo no saturado en el mineral (Heath, 1983).}
+
+\tituloManual{Flujo gravitacional en conductos circulares}
+
+El flujo gravitacional con superficie libre se presenta cuando el líquido ocupa una sección de conducción sin llenar completamente el espacio disponible y conserva una superficie en contacto con el aire. En un conducto circular parcialmente lleno, las propiedades geométricas de la sección mojada dependen del diámetro interior y de la profundidad del flujo. El área mojada determina el espacio utilizado para transportar el líquido; el perímetro mojado representa la longitud de contacto con la pared y su cociente define el radio hidráulico. Chow (1959) desarrolla estas relaciones para el análisis de canales y conductos que operan a superficie libre. El diámetro nominal, empleado para identificar comercialmente una tubería, no reemplaza al diámetro interior requerido en los cálculos.
+
+El comportamiento gravitacional puede aproximarse mediante flujo uniforme cuando la profundidad y la velocidad permanecen constantes en la dirección longitudinal. Esta condición permite relacionar la pendiente de energía con la pendiente geométrica del conducto. En cambio, las transiciones, confluencias y restricciones aguas abajo pueden generar variaciones de profundidad y velocidad que exigen una representación dinámica. Rossman y Simon (2022) describen procedimientos de simulación que incorporan estas interacciones en redes. En el PAD 2E Norte, el concepto se utiliza para dimensionar secciones parcialmente llenas y revisar la reserva disponible, sin presuponer que todos los conductos conservan flujo uniforme en cada condición de operación.
+
+\parrafoTesis{Para una sección circularparcialmente llena, con $0<y<D_i$, la geometría de flujo se obtiene a partir del ángulo mojado $\theta$, expresado en radianes:}
+\[\theta=2\arccos\left(1-\frac{2y}{D_i}\right)\]
+\[A_m=\frac{D_i^2}{8}(\theta-\sin\theta),\qquad P_m=\frac{D_i\theta}{2}\]
+\[R_h=\frac{A_m}{P_m},\qquad T=D_i\sin\left(\frac{\theta}{2}\right)\]
+\parrafoTesis{Aquí $A_m$ es el área mojada en m$^2$, $P_m$ el perímetro mojado en m, $R_h$ el radio hidráulico en m y $T$ el ancho de la superficie libre en m. Estas expresiones derivan de la geometría del segmento circular y permiten aplicar las relaciones de flujo uniforme (Chow, 1959).}
+
+\tituloManual{Continuidad y capacidad de conducción mediante Manning}
+
+La continuidad es el principio de conservación de masa aplicado al movimiento de un fluido. Para una sección de conducción con líquido de densidad aproximadamente constante, el caudal volumétrico corresponde al producto del área mojada y la velocidad media. En una red, la continuidad exige relacionar los caudales de entrada y salida con la variación del volumen almacenado. Bajo una condición estacionaria y sin pérdidas adicionales, la demanda de un colector se obtiene mediante la suma de los aportes conectados a él. En la simulación dinámica, por el contrario, las diferencias instantáneas entre entradas y salidas pueden representar almacenamiento y no necesariamente un error de balance (Rossman \& Simon, 2022).
+
+La ecuación de Manning permite estimar la conducción gravitacional uniforme considerando la geometría mojada, el radio hidráulico, la pendiente de energía y un coeficiente empírico de rugosidad (Chow, 1959). Para un mismo diámetro, la capacidad depende del tirante que se adopte como condición de evaluación, de modo que el caudal correspondiente a una sección totalmente ocupada no debe confundirse con la capacidad admisible bajo un criterio de llenado parcial. En la investigación, la continuidad sustenta el balance de aportes, mientras que Manning permite dimensionar y comprobar los tramos. La relación entre demanda y capacidad constituye un indicador de desempeño que se complementa con la velocidad y el llenado.
+
+\tituloManual{Configuración geométrica de los colectores}
+
+La configuración geométrica de una red de colección comprende las dimensiones, la posición relativa y las relaciones espaciales entre las unidades que la integran. En una infraestructura de conducción gravitacional, la longitud y la diferencia de cotas de solera determinan la pendiente longitudinal, mientras que el diámetro interior y el perfil transversal condicionan la sección disponible para el flujo. El espaciamiento de los laterales interviene tanto en la distribución de áreas tributarias como en las distancias que debe recorrer la solución a través del material drenante. Silva et al. (2016) explican la relevancia de disponer las tuberías de manera compatible con la geometría del revestimiento y las condiciones de drenaje de una pila.
+
+Una pendiente descendente favorece la conducción por gravedad, pero la evaluación de la red debe considerar la continuidad de cotas en las conexiones. Una tubería de mayor diámetro no resuelve por sí sola una incompatibilidad de elevaciones o una condición de descarga desfavorable. De acuerdo con los principios hidráulicos desarrollados por Chow (1959), la pendiente y la geometría intervienen conjuntamente en la estimación de capacidad y velocidad. En el presente estudio, la configuración geométrica se operacionaliza mediante longitud, pendiente y espaciamiento, y se vincula con las características hidráulicas de las tuberías. La revisión de los tramos incluye su posición en planta, rasante y empalmes.
+
+\parrafoTesis{La pendiente longitudinaldel tramo se determina con las cotas de solera de entrada y salida, $z_{\mathrm{in}}$ y $z_{\mathrm{out}}$, y la longitud horizontal correspondiente $L$:}
+\[S_0=\frac{z_{\mathrm{in}}-z_{\mathrm{out}}}{L}\]
+\parrafoTesis{La pendiente es adimensional y se expresa en porcentaje al multiplicarla por 100. Un valor positivo indica descenso en la dirección considerada. En flujo uniforme se aproxima $S_f$ por $S_0$; esta equivalencia no se impone al análisis de onda dinámica (Chow, 1959; Rossman \& Simon, 2022).}
+
+\tituloManual{Condición de flujo: velocidad, tirante y régimen}
+
+La condición de flujo expresa el estado hidráulico que se establece en un conducto para una determinada combinación de caudal, geometría y condiciones de borde. En tuberías que operan a superficie libre, la velocidad media representa el desplazamiento volumétrico por unidad de sección mojada, mientras que el tirante mide la profundidad del líquido respecto de la solera. La relación entre tirante y diámetro interior permite expresar la ocupación de la sección con independencia del tamaño nominal de la tubería. Estos indicadores no son intercambiables: una velocidad elevada puede coexistir con un tirante reducido, y un llenado significativo no implica necesariamente que el líquido circule con una velocidad alta.
+
+Chow (1959) caracteriza el régimen de flujo a superficie libre mediante el número de Froude, que relaciona los efectos inerciales con la acción gravitacional. La profundidad hidráulica utilizada en este indicador corresponde al cociente entre área mojada y ancho de la superficie libre. Las condiciones subcríticas y supercríticas presentan respuestas diferentes frente a perturbaciones y transiciones. Para la tesis, la velocidad, el porcentaje de llenado y el régimen constituyen indicadores de la dimensión condición de flujo. Su evaluación se realiza por tramo y escenario, teniendo en cuenta que los valores calculados en régimen uniforme pueden diferir de aquellos obtenidos mediante simulación cuando existen remansos o restricciones de descarga (Rossman \& Simon, 2022).
+
+\parrafoTesis{La velocidad media$V$ en m/s y el número de Froude $Fr$ se calculan mediante:}
+\[V=\frac{Q}{A_m},\qquad Fr=\frac{V}{\sqrt{gD_h}},\qquad D_h=\frac{A_m}{T}\]
+\parrafoTesis{donde $Q$ se expresa en m$^3$/s, $g$ es la aceleración gravitacional en m/s$^2$ y $D_h$ es la profundidad hidráulica. Para flujo a superficie libre, $Fr<1$ corresponde al régimen subcrítico, $Fr=1$ al crítico y $Fr>1$ al supercrítico. La evaluación no se aplica indistintamente a flujo presurizado (Chow, 1959).}
+
+\tituloManual{Margen hidráulico e identificación de restricciones}
+
+El margen hidráulico representa la reserva de conducción entre la capacidad definida para un componente y la demanda asignada bajo un escenario determinado. Su interpretación requiere que ambas magnitudes se expresen en las mismas unidades y correspondan a condiciones de evaluación compatibles. Una tubería presenta reserva positiva cuando la capacidad supera al caudal de diseño; el margen es nulo si ambos coinciden y negativo cuando existe insuficiencia. En la investigación, la capacidad se calcula para la condición de llenado admisible adoptada, en lugar de asumir que la ocupación completa de la sección constituye siempre un funcionamiento aceptable. Esta definición permite comparar conductos de diferentes diámetros sin confundir el margen porcentual con una diferencia absoluta de caudal.
+
+La identificación de restricciones exige, además, examinar la respuesta integral de la red. Chen et al. (2025) muestran que los elementos limitantes pueden localizarse en transiciones y conexiones cuya respuesta depende del sistema receptor. De manera semejante, Tang et al. (2024) destacan que los caudales de diseño pueden modificarse al considerar el comportamiento dinámico de los conductos. Para el PAD 2E Norte, los tramos críticos se identifican mediante la combinación de capacidad, llenado, velocidad, geometría y descarga. El margen representa un indicador de seguridad hidráulica respecto de la demanda evaluada, pero no constituye por sí mismo un factor de seguridad estructural de la tubería.
+
+\tituloManual{Modelamiento e integración hidráulica y geométrica de la red}
+
+El modelamiento hidráulico de una red es una representación de sus componentes, conexiones y condiciones de entrada y salida mediante relaciones matemáticas que permiten determinar las respuestas del sistema. Rossman y Simon (2022) describen SWMM como un modelo capaz de representar el transporte a través de conductos y nodos bajo condiciones variables. La formulación de onda dinámica considera la continuidad y el movimiento del flujo, permitiendo examinar almacenamiento, remanso e interacción hidráulica entre elementos. Su aplicación exige definir la geometría interior, las cotas, la rugosidad, las condiciones de aporte, los niveles o condiciones de descarga y los parámetros temporales de cálculo.
+
+La integración geométrica complementa esta representación al situar los conductos y sus conexiones sobre la superficie de referencia. Una red hidráulicamente conectada en el modelo puede presentar incompatibilidades espaciales si las cotas y las trayectorias no corresponden con el trazado de ingeniería. En el estudio, el modelo georreferenciado, los planos y la memoria de cálculo permiten examinar las mismas unidades desde perspectivas complementarias. La comparación entre capacidad analítica y respuesta simulada constituye una comprobación de coherencia del diseño bajo condiciones especificadas; no equivale a una calibración con observaciones de una red en funcionamiento. Así, se conserva la trazabilidad entre los parámetros de entrada, los indicadores hidráulicos, las decisiones de configuración y el contraste con la ingeniería de referencia.
+
+\apartadoInforme{Definición de términos}
+
+\tituloManual{PAD de lixiviación}
+
+Es la infraestructura acondicionada para disponer mineral y aplicar una solución de proceso, incorporando los elementos civiles necesarios para su contención y recuperación. Comprende una superficie preparada, un sistema de revestimiento y componentes de protección, drenaje y conducción, además de las instalaciones vinculadas con la operación de la pila. Lupo (2010) explica que las condiciones de diseño del revestimiento deben considerar las solicitaciones de la infraestructura y el manejo de solución. En la investigación, el PAD 2E Norte constituye la unidad espacial de referencia, dentro de la cual se delimitan las áreas tributarias y se identifican los conductos que integran la colección. La superficie contractual de un PAD no equivale automáticamente a su área irrigada ni a la suma de las superficies que aportan bajo un escenario determinado.
+
+\tituloManual{Solución lixiviante}
+
+Es el líquido aplicado sobre el mineral con la finalidad de disolver las especies de interés mediante interacciones fisicoquímicas. Su movimiento a través de la pila depende de las propiedades del medio granular, del estado de humedad y de las condiciones de aplicación (Robertson, 2024). Desde el punto de vista hidráulico, se caracteriza por el volumen suministrado por unidad de tiempo y por la intensidad de aplicación sobre una superficie determinada. En el estudio, la solución lixiviante constituye el origen principal de la demanda prevista para el sistema de colección. Su composición química y su eficiencia de extracción no se utilizan como indicadores de desempeño de la red. La tasa de aplicación se diferencia del aporte efectivo a los colectores porque pueden existir retención temporal y variaciones en la recuperación del líquido.
+
+\tituloManual{Solución rica o PLS}
+
+La solución rica, denominada \textit{pregnant leach solution} (PLS), corresponde al líquido que ha atravesado el mineral y contiene especies metálicas disueltas procedentes de la lixiviación. Su recolección permite conducirlo hacia las instalaciones de recuperación, diferenciándose de la solución que se aplica inicialmente sobre la pila. Lupo (2010) considera la evacuación de solución como una función del sistema de drenaje asociado al revestimiento. En la investigación, la PLS se interpreta como el fluido cuya conducción se representa en los laterales y colectores principales. El caudal se expresa en L/s o m$^3$/s y constituye una magnitud hidráulica, no una medida de concentración metálica. Un caudal mayor no permite inferir por sí mismo una mayor recuperación de oro, puesto que esta depende de variables metalúrgicas ajenas a los indicadores del diseño civil.
+
+\tituloManual{Densidad o tasa de riego}
+
+Es el volumen de solución aplicado por unidad de tiempo y superficie irrigada. Se expresa habitualmente en L/(h$\cdot$m$^2$), unidad que permite relacionar la intensidad de aplicación con el área aportante. Una tasa mayor representa un suministro superficial más intenso, aunque no garantiza que el aumento se manifieste instantáneamente como caudal colectado, debido al comportamiento de transmisión y retención del mineral descrito por Robertson (2024). Para el cálculo del diseño se distingue la tasa de riego de la tasa efectiva de aporte, esta última adoptada según el escenario hidráulico. La tasa efectiva puede incorporar las condiciones de simultaneidad, recuperación y aportes adicionales que correspondan. Su valor se documenta antes del cálculo de demanda y se mantiene diferenciado de las respuestas obtenidas durante la comprobación hidráulica de los conductos.
+
+\tituloManual{Área tributaria}
+
+Es la superficie cuya contribución de líquido se asigna a un elemento de captación o a un tramo de la red. Se expresa en m$^2$ y se delimita considerando la configuración de los laterales, el trazado, la dirección prevista del drenaje y las condiciones de operación. La separación entre generación del aporte y transporte en la red se sustenta en el enfoque de discretización de superficies y conductos descrito por Tang et al. (2024). En la investigación se distingue el área tributaria local de cada tramo del conjunto de áreas conectadas aguas arriba. La primera determina el aporte directo; las segundas intervienen en el caudal acumulado. Una superficie asignada no puede incorporarse nuevamente como aporte independiente a otro tramo sin justificar su distribución, pues ello alteraría el balance de continuidad.
+
+\tituloManual{Caudal de diseño}
+
+Es el caudal adoptado para dimensionar o verificar un componente de la red bajo condiciones especificadas. Se distingue del caudal observado en campo y de la capacidad máxima teórica del conducto. Para un tramo $j$, si $i_{\mathrm{eff},j}$ es la tasa efectiva en L/(h$\cdot$m$^2$) y $A_{t,j}$ el área tributaria local en m$^2$, el aporte local en L/s es:
+
+\[Q_{\mathrm{loc},j}=\frac{i_{\mathrm{eff},j}A_{t,j}}{3600}\]
+
+En condición estacionaria, el caudal acumulado se obtiene mediante:
+
+\[Q_{d,j}=Q_{\mathrm{loc},j}+\sum_{k}Q_{d,k}\]
+
+donde $k$ identifica exclusivamente los tramos que descargan directamente en $j$. Esta operación aplica la conservación volumétrica en redes (Rossman \& Simon, 2022). En el PAD se determina para cada escenario de aporte; superar la capacidad admisible indica necesidad de revisar el dimensionamiento, mientras que una demanda inferior permite evaluar la reserva de conducción disponible.
+
+\tituloManual{Colector lateral perforado}
+
+Es una tubería dotada de aberturas que permiten el ingreso de solución desde el material granular circundante. Su función combina captación distribuida y transporte longitudinal hasta la conexión con un conducto de mayor jerarquía. Silva et al. (2016) estudian la importancia de la disposición de las tuberías de colección sobre superficies inclinadas. En el estudio, cada lateral se caracteriza por su longitud, pendiente, diámetro interior, espaciamiento y conexión, relacionándolo con la superficie que contribuye hacia él. La capacidad de captación a través de las perforaciones se distingue de la capacidad de conducción en el interior de la tubería. Un lateral puede contar con sección suficiente para transportar el caudal calculado y presentar dificultades de ingreso si el drenaje circundante o las aberturas limitan el suministro hacia su interior.
+
+\tituloManual{Colector principal}
+
+Es el conducto cuya función consiste en reunir los aportes procedentes de varios laterales o ramales y transportarlos hacia otro colector o hacia una descarga. Se diferencia del lateral perforado por la función predominante de acumulación y transporte del flujo recibido. De acuerdo con Rossman y Simon (2022), la representación hidráulica de redes exige identificar los enlaces y nodos mediante los cuales se transfieren los caudales. En la investigación, el colector principal se discretiza en tramos equivalentes delimitados por cambios de geometría, uniones y puntos de descarga. Se caracteriza mediante longitud, diámetro interior, cotas, pendiente y rugosidad. La demanda se obtiene por acumulación de los aportes conectados y se compara con la capacidad admisible; el comportamiento también depende de las condiciones de funcionamiento de los elementos situados aguas abajo.
+
+\tituloManual{Tirante y porcentaje de llenado}
+
+El tirante $y$ es la profundidad vertical del líquido respecto de la solera de una conducción que opera con superficie libre. El porcentaje de llenado $\lambda$ expresa la relación entre dicho tirante y el diámetro interior $D_i$ de una tubería circular:
+
+\[\lambda=100\frac{y}{D_i}\]
+
+Ambas dimensiones deben expresarse en la misma unidad. Conforme a Chow (1959), el tirante condiciona la geometría mojada y, en consecuencia, los parámetros hidráulicos que intervienen en la conducción. Un porcentaje inferior a 100 \% indica ocupación parcial de la sección; la proximidad a dicho valor exige examinar la condición de funcionamiento prevista. La relación no describe por sí sola la presión de un conducto lleno. En la investigación, el indicador se compara con el límite admisible adoptado para el escenario y se interpreta conjuntamente con la capacidad, la velocidad y el estado hidráulico simulado.
+
+\tituloManual{Capacidad hidráulica}
+
+Es el caudal que puede transportar una conducción para condiciones geométricas, de rugosidad y de flujo especificadas. En régimen gravitacional uniforme, se calcula mediante la ecuación de Manning (Chow, 1959):
+
+\[Q_{\mathrm{cap}}=\frac{1}{n}A_m R_h^{2/3}S_f^{1/2}\]
+
+donde $Q_{\mathrm{cap}}$ se expresa en m$^3$/s; $n$ es el coeficiente de Manning, $A_m$ el área mojada en m$^2$, $R_h$ el radio hidráulico en m y $S_f$ la pendiente de energía, adimensional. La geometría mojada corresponde al tirante admisible adoptado. Una capacidad superior al caudal de diseño indica holgura para la condición evaluada, mientras que un valor inferior revela insuficiencia. La tesis utiliza este resultado para verificar los diámetros y pendientes de los tramos, sin confundir la capacidad uniforme de una sección con el comportamiento dinámico del conducto dentro de la red.
+
+\tituloManual{Margen hidráulico}
+
+Es la reserva relativa de conducción de un tramo frente al caudal requerido para un escenario. En la investigación se define mediante la capacidad admisible $Q_{\mathrm{cap}}>0$ y el caudal de diseño $Q_d$, expresados en las mismas unidades:
+
+\[M=100\frac{Q_{\mathrm{cap}}-Q_d}{Q_{\mathrm{cap}}}\]
+
+El margen $M$ se expresa en porcentaje y equivale a $100(1-U)$, donde $U=Q_d/Q_{\mathrm{cap}}$ es el grado de utilización de la capacidad. Un margen positivo representa reserva; cero indica coincidencia entre demanda y capacidad, y un valor negativo expresa insuficiencia. Esta definición operacional se fundamenta en la comparación de demanda y capacidad calculada según los principios de conducción uniforme de Chow (1959). Su interpretación se complementa con el llenado y las condiciones de descarga; no constituye una medida directa de resistencia estructural ni permite garantizar la ausencia de restricciones hidráulicas en otros escenarios.
+
+\tituloManual{Tramo crítico}
+
+Es un segmento de la red cuya respuesta hidráulica condiciona el cumplimiento de los criterios de diseño bajo uno o más escenarios. Su identificación no depende exclusivamente del mayor caudal acumulado, puesto que un tramo de menor demanda puede presentar capacidad reducida, escasa pendiente, una conexión desfavorable o una condición de descarga restrictiva. Chen et al. (2025) examinan la identificación de elementos limitantes considerando las interacciones entre conductos y receptores. En la tesis, la criticidad se reconoce a partir de la relación demanda/capacidad, el margen, el llenado, la velocidad y la compatibilidad geométrica. La clasificación se vincula con los criterios adoptados para cada escenario y orienta la revisión de diámetros, pendientes o empalmes. Una condición crítica calculada representa una restricción de diseño y no una falla observada en una instalación operativa.
+
