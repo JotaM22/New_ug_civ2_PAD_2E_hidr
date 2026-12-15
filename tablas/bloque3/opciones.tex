@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Configuración del modelamiento de onda dinámica}
+\label{tab:b3-opciones}
+\begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.37\linewidth}X@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor o condición} \\
+\midrule
+Motor & EPA SWMM 5.2.4 (52004) \\
+Unidad de caudal & L/s (LPS) \\
+Régimen & DYNWAVE; EXTRAN \\
+Duración y registro & 24 h; 60 s; 1 440 registros \\
+Paso de cálculo & 0,050 s; DT025: 0,025 s \\
+Paso variable / alargamiento & Desactivados \\
+Atenuación inercial & PARTIAL \\
+Limitación flujo normal & BOTH \\
+Iteraciones / tolerancia & 12; 0,0002 m \\
+Área nodal mínima & 0,01 m$^2$ \\
+Condición inicial & Conductos sin aporte de almacenamiento inicial \\
+Ponding / pérdidas locales & NO; coeficientes locales nulos \\
+Alimentación & DWF constante; sin cuencas de lluvia \\
+Descargas & FREE o FIXED; sin válvula antirretorno \\
+\bottomrule
+\end{tabularx}\endgroup
+\fuenteTabla{Elaboración propia a partir de las opciones INP; BASE final contrastado con RPT}
+\end{table}

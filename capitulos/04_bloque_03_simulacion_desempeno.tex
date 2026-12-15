@@ -1,0 +1,474 @@
+\seccionInforme{Modelamiento y simulación hidráulica del sistema}
+\label{sec:resultados-simulacion}
+
+El dimensionamiento desarrollado en los apartados anteriores permitió establecer una configuración candidata con pendientes positivas y secciones suficientes para la demanda base bajo la hipótesis de flujo uniforme. A fin de verificar el comportamiento de los conductos cuando interactúan entre sí, se efectuaron dos tipos de integración hidráulica. En la primera se representó la propagación del caudal por onda cinemática y, en la segunda, se incorporaron los efectos de la carga hidráulica en los nodos y de las condiciones receptoras mediante onda dinámica. De esta manera, se evaluó el tercer objetivo específico a partir de la configuración R04, sin modificar los diámetros y rasantes establecidos en la etapa de dimensionamiento.
+
+\apartadoInforme{Construcción del modelo hidráulico computacional}
+\label{sec:b3-construccion}
+
+\tituloManual{Discretización de colectores y laterales}
+
+La red equivalente empleada en el predimensionamiento se amplió mediante la incorporación explícita de los laterales. Para tal efecto, las estaciones geométricas de cada conducto se ordenaron en el sentido de conducción definido por sus cotas de solera. Entre estaciones consecutivas se estableció un enlace de cálculo, mientras que las confluencias y empalmes se representaron por nodos compartidos. En los empalmes de coronas se conservó el desnivel de soleras por medio del desplazamiento vertical de la tubería lateral respecto de la cota de fondo del nodo receptor. El modelo quedó constituido por 4\,212 nodos, de los cuales dos corresponden a descargas, y 4\,210 enlaces. La Tabla~\ref{tab:b3-discretizacion} muestra las longitudes y el número de segmentos por tipo de conducto.
+
+\input{tablas/bloque3/discretizacion}
+
+La longitud horizontal se empleó para el cálculo previo de pendientes y para el almacenamiento en el esquema cinemático. En los archivos de entrada de SWMM se registró la longitud tridimensional de cada segmento. La distinción es importante en los conductos con mayor desnivel, dado que la pendiente calculada a partir de la longitud del conducto no es idéntica a la pendiente obtenida con la proyección horizontal. Para cada segmento, se establecieron las siguientes relaciones geométricas:
+
+\begin{equation}
+ L_{3D,j}=\sqrt{L_{h,j}^{2}+(z_{u,j}-z_{v,j})^2},\qquad
+ S_{0,j}=\frac{z_{u,j}-z_{v,j}}{L_{3D,j}}.
+ \label{eq:b3-pendiente-motor}
+\end{equation}
+
+Donde $L_{h,j}$ es la longitud horizontal, $z_{u,j}$ y $z_{v,j}$ son las cotas de solera inicial y final del segmento, respectivamente, y $S_{0,j}$ es su pendiente respecto de la longitud tridimensional. La red resultante presenta segmentos de entre 0,002143 y 2,998276 m de longitud horizontal. En total se encontraron 226 segmentos de longitud inferior a 0,10 m. Estas subdivisiones corresponden a la coincidencia de estaciones, cambios de pendiente y conexiones reconstruidas; no representan tramos de tubería comercial de esas dimensiones. Su influencia numérica se examina en el control de convergencia.
+
+Como ejemplo de la discretización, en la Figura~\ref{fig:b3-discretizacion} se muestra la relación espacial del lateral L041 con T005 y el perfil del primero, cuya progresiva total es de 6,384 m. Cada punto del perfil constituye una estación y los segmentos consecutivos conservan la pendiente de la rasante conciliada. La geometría se asignó en el modelo a conductos circulares, utilizando el diámetro interior y no la designación nominal de la tubería.
+
+\begin{figure}[htbp]
+\centering
+\caption{Discretización geométrica de L041 y su relación con el colector T005}
+\label{fig:b3-discretizacion}
+\includegraphics[width=.98\linewidth]{figuras/bloque3/discretizacion.pdf}
+\fuenteTabla{Elaboración propia a partir de los enlaces y nodos integrados R04; ubicación en planta y perfil de solera}
+\end{figure}
+
+\tituloManual{Asignación de aportes al modelo}
+
+Se representó el aporte de cada lateral como una entrada distribuida a lo largo de su recorrido. Si $Q_{L}$ corresponde al caudal total del lateral y $L_L$ a su longitud horizontal, el aporte asignado al nodo inicial de cada segmento $j$ se determinó mediante la expresión:
+
+\begin{equation}
+ q_{j}=Q_{L}\frac{L_{h,j}}{L_L},\qquad \sum_{j=1}^{N_L}q_j=Q_L.
+ \label{eq:b3-reparto-lateral}
+\end{equation}
+
+Por ejemplo, para L041 el aporte total de 0,376395 L/s se distribuyó proporcionalmente a las longitudes horizontales de sus segmentos. De este modo, la intensidad lineal de aporte fue $0,376395/6,384013=0,05896$ L/(s m). Para los colectores principales se asignó el aporte residual de sus áreas al nodo inicial de cada tramo, después de descontar la contribución incorporada explícitamente mediante los laterales. Así, los 83,748 L/s de aportes laterales y los 273,752 L/s de aportes residuales conformaron los 357,500 L/s del caso base. No se aplicó una segunda entrada por el área total en los colectores, puesto que ello duplicaría la demanda.
+
+El ordenamiento de la red se efectuó desde los extremos de aporte hacia las dos descargas, conservando la conectividad establecida en el apartado 4.5. Las entradas se registraron en SWMM como caudales constantes de tiempo seco (DWF), denominación del programa para este tipo de alimentación nodal. En el presente caso representan solución de lixiviación y no aportes domésticos. No se introdujeron subcuencas de lluvia ni una transformación adicional lluvia-escorrentía: la demanda había sido determinada previamente en el apartado 4.2. Por consiguiente, el transporte por los conductos se simuló a partir de los caudales asignados, y la transferencia a través del medio granular se estudió separadamente en el modelo Darcy.
+
+\tituloManual{Relaciones hidráulicas del modelamiento}
+
+De acuerdo con Chow (1959) y Rossman y Simon (2022), la descripción unidimensional del flujo no permanente en un conducto con superficie libre comprende una ecuación de continuidad y una de cantidad de movimiento. En una forma representativa para un conducto prismático, sin términos adicionales de impulso por aportes laterales, se expresan como:
+
+\begin{equation}
+ \frac{\partial A}{\partial t}+\frac{\partial Q}{\partial x}=q_l,
+ \label{eq:b3-continuidad}
+\end{equation}
+
+\begin{equation}
+ \frac{\partial Q}{\partial t}+\frac{\partial (Q^2/A)}{\partial x}
+ +gA\frac{\partial y}{\partial x}=gA(S_0-S_f).
+ \label{eq:b3-momento}
+\end{equation}
+
+En estas expresiones $A$ es el área mojada (m$^2$), $Q$ el caudal (m$^3$/s), $x$ la coordenada longitudinal (m), $t$ el tiempo (s), $q_l$ el aporte por unidad de longitud (m$^2$/s), $y$ el tirante (m), $g$ la aceleración de la gravedad (m/s$^2$), $S_0$ la pendiente del fondo y $S_f$ la pendiente de fricción. En SWMM los aportes se aplicaron en los nodos, por lo que la continuidad de estos incorpora las entradas externas y los intercambios con los conductos. Las ecuaciones anteriores permiten distinguir los términos retenidos en las aproximaciones de cálculo; no constituyen una reproducción literal de todas las reglas internas del motor en secciones llenas, nodos o descargas.
+
+La resistencia por fricción se relaciona con Manning y el radio hidráulico de la sección mojada. En particular, para representar el sentido del flujo mediante el signo de $Q$ se emplea la relación:
+
+\begin{equation}
+ S_f=\frac{n^2Q|Q|}{A^2R^{4/3}}.
+ \label{eq:b3-friccion}
+\end{equation}
+
+Cuando se desprecian los términos de inercia y de variación espacial de presión, se obtiene la aproximación cinemática $S_f=S_0$. En cambio, la onda dinámica conserva los términos de aceleración y gradiente de carga, lo que permite representar el intercambio asociado a un remanso. Para la evaluación de la red se empleó el motor EPA SWMM 5.2.4. En la Tabla~\ref{tab:b3-opciones} se exponen las opciones registradas en los archivos INP y reportes de ejecución.
+
+\input{tablas/bloque3/opciones}
+
+Los niveles máximos iniciales de los nodos interiores se determinaron a partir de las coronas de los enlaces incidentes, como representación conceptual del volumen de almacenamiento nodal. No se asignaron pérdidas localizadas específicas de accesorios, debido a que no se dispone de la caracterización completa de estos elementos. Se desactivaron el almacenamiento superficial por encharcamiento y las válvulas antirretorno en las condiciones de descarga. Por tanto, el desborde calculado en un nodo se interpreta como salida de volumen del dominio representado y no como un derrame físico verificado sobre el revestimiento del PAD.
+
+\apartadoInforme{Verificación mediante soluciones analíticas}
+\label{sec:b3-pruebas}
+
+Antes de aplicar el motor a la red integrada se verificó, en la etapa de modelamiento de referencia, el cálculo de flujo uniforme en un conducto circular y la conservación del caudal en una unión. Estas pruebas se realizaron con el mismo motor 5.2.4, empleando una tubería de diámetro interior de 0,308 m, pendiente de 1,00\% y rugosidad de 0,012. Para el primer caso, la demanda asignada fue de 61,111111 L/s y la longitud del conducto de 200 m. A partir de Manning se resolvió el tirante normal, mediante la relación entre el caudal y el área mojada de la sección circular desarrollada en el apartado 4.4.
+
+\begin{equation*}
+ \frac{y_N}{D_i}=0,525657,\qquad y_N=0,525657(0,308)=0,16190\ \mathrm{m}.
+\end{equation*}
+
+Con este tirante se obtuvo una velocidad normal de 1,539872 m/s, mientras que el modelo SWMM reportó un llenado de 52,576827\% y una velocidad media de 1,539339 m/s. Para cuantificar la diferencia del llenado se utilizó la diferencia en puntos porcentuales, y para la velocidad se calculó el error relativo respecto de la solución analítica:
+
+\begin{equation}
+ \delta_f=100\left|\frac{y_{SWMM}}{D_i}-\frac{y_N}{D_i}\right|,\qquad
+ \varepsilon_V=100\frac{|V_{SWMM}-V_N|}{|V_N|}.
+ \label{eq:b3-error-prueba}
+\end{equation}
+
+\begin{equation*}
+ \delta_f=|52,576827-52,5657|\approx0,0111\ \mathrm{pp},\qquad
+ \varepsilon_V=\frac{0,000533}{1,539872}(100)=0,0346\%.
+\end{equation*}
+
+Para la segunda prueba se representaron dos conductos de ingreso y uno de salida. La suma analítica de los aportes de 12,222222 y 18,333333 L/s fue de 30,555555 L/s; el caudal medio de salida calculado por SWMM fue de 30,555555 L/s. La Tabla~\ref{tab:b3-pruebas} expone los resultados individuales de los conductos. En los dos ramales de ingreso, el tirante normal y el obtenido mediante el motor presentan diferencias mayores que en el conducto aislado, debido a la condición de carga compartida en la unión. No se exigió que el modelo dinámico reprodujera el tirante uniforme en un punto cuya condición de frontera no es uniforme.
+
+\input{tablas/bloque3/pruebas}
+
+Las pruebas analíticas permiten comprobar la implementación de la sección circular y la continuidad del método en situaciones simplificadas. Su realización no equivale a la calibración del modelo integrado, la cual requeriría niveles y caudales de operación medidos. Por esta razón, en la red R04 se efectuaron controles adicionales de conservación volumétrica y sensibilidad temporal.
+
+\apartadoInforme{Simulación mediante onda cinemática}
+\label{sec:b3-cinematica}
+
+Se efectuó una integración de onda cinemática con la finalidad de disponer de un resultado intermedio entre el dimensionamiento estático de Manning y la solución dinámica. El cálculo se desarrolló en Python, utilizando las secciones de los 4\,210 segmentos, las pendientes horizontales, los aportes nodales y el ordenamiento topológico de la red. La curva caudal-tirante de cada sección se restringió a la rama creciente del caudal normal, hasta una relación $y/D_i$ de 0,938. El límite del 75\% se mantuvo como criterio de diseño, independientemente del límite matemático de la rama empleada para la integración.
+
+\tituloManual{Desarrollo del esquema discreto}
+
+Para un volumen de control de longitud horizontal $L_{h,j}$ se integró la continuidad con una aproximación implícita en el tiempo. Se estableció la relación entre el área mojada al inicio y al final del paso temporal mediante:
+
+\begin{equation}
+ A_j^{k+1}+\frac{\Delta t}{L_{h,j}}Q_j(A_j^{k+1})
+ = A_j^k+\frac{\Delta t}{L_{h,j}}\left(\sum_{u}Q_u^{k+1}+q_j\right).
+ \label{eq:b3-cinematica-discreta}
+\end{equation}
+
+Donde $k$ y $k+1$ identifican pasos de tiempo sucesivos, $q_j$ es el aporte local del segmento en m$^3$/s y la suma comprende los caudales de los enlaces afluentes. La función $Q_j(A)$ se obtuvo con Manning. Al ser creciente en el intervalo de tirantes considerado, se resolvió el valor del área al final de cada paso mediante búsqueda e interpolación sobre una tabla de 6\,001 valores de llenado. Se actualizaron los caudales aguas abajo según el ordenamiento topológico, comenzando con área mojada nula y manteniendo los aportes constantes.
+
+Para el caso base se aplicaron 1\,440 pasos de 5 s, correspondientes a dos horas hidráulicas; la comprobación temporal se realizó con 2\,880 pasos de 2,5 s. El balance computacional de cada instante se obtuvo restando del volumen acumulado de entrada la salida acumulada y el volumen de almacenamiento en los conductos. Se registraron los resultados cada 60 s, además del primer paso. La Figura~\ref{fig:b3-cinematica} permite apreciar la propagación del caudal hacia las descargas en los cuatro casos ejecutados.
+
+\begin{figure}[htbp]
+\centering
+\caption{Evolución de caudales de salida mediante onda cinemática}
+\label{fig:b3-cinematica}
+\includegraphics[width=.97\linewidth]{figuras/bloque3/cinematica.pdf}
+\fuenteTabla{Elaboración propia a partir de las series temporales de integración cinemática R04}
+\end{figure}
+
+\input{tablas/bloque3/cinematica}
+
+El caudal de salida del caso base alcanzó 357,50 L/s y el llenado máximo al final de la simulación fue de 68,95\%. Al reducir el paso a 2,5 s no se observó una variación significativa de estos valores a la precisión presentada. El error de balance de las cuatro ejecuciones fue prácticamente nulo en la integración discreta. Este resultado es coherente con la formulación conservativa del esquema, aunque no implica que la solución reproduzca el almacenamiento y el remanso de un modelo dinámico. Para el incremento de tasa a 14 L/(h m$^2$), la salida alcanzó 455,00 L/s con llenado máximo de 86,67\%; con rugosidad de 0,015, el máximo fue de 84,50\% para la demanda base.
+
+En el caso LL5, de 16 L/(h m$^2$), se identificaron 272 segmentos con caudal requerido superior a la capacidad de la rama normal incluida en el algoritmo. No se ejecutó su integración cinemática. La ausencia de resultados para este escenario no representa caudal nulo ni un fallo comprobado del conducto; identifica una restricción de la aproximación utilizada. Posteriormente se simuló la misma demanda mediante onda dinámica, cuyo alcance permite examinar las condiciones de sobrecarga.
+
+\apartadoInforme{Simulación mediante onda dinámica}
+\label{sec:b3-dinamica}
+
+La red R04 se trasladó al motor SWMM mediante archivos INP que contienen los nodos, conductos, secciones, cotas, aportes y condiciones de salida. Se prepararon ocho escenarios con duración de 24 horas hidráulicas. El caso BASE corresponde a descarga libre, rugosidad de 0,012 y tasa de 11 L/(h m$^2$); DT025 conserva estas condiciones y reduce el paso temporal a la mitad. Las variaciones de demanda se identificaron como LL3 y LL5, y la variación de rugosidad como N015. En los tres escenarios H se impusieron niveles fijos relativos a la solera y al diámetro interior del conducto de entrega. Los valores se muestran en la Tabla~\ref{tab:b3-escenarios}.
+
+\input{tablas/bloque3/escenarios}
+
+Para las descargas fijas se aplicó la expresión $H_r=z_r+\alpha D_i$, donde $z_r$ es la cota de solera de salida y $\alpha$ adopta los valores 0,75, 1,00 y 1,50. Por ejemplo, en H150, la condición occidental se obtuvo de $2\,794,772883+1,50(0,459)=2\,795,461383$ m s.n.m.; la oriental, de $2\,796,057490+1,50(0,271429)=2\,796,464633$ m s.n.m. Dichas cargas fueron utilizadas como condiciones de análisis y no como niveles operacionales constatados. La ausencia de compuertas unidireccionales permite que los gradientes impuestos produzcan caudales de signo contrario al sentido nominal del conducto.
+
+\tituloManual{Ejecución y extracción de resultados}
+
+Se completaron las ocho corridas y se procesaron sus archivos de resultados binarios y reportes de texto. Los binarios de SWMM contienen 1\,440 registros separados por 60 s en cada caso, con datos de 4\,210 enlaces y 4\,212 nodos. La identificación de los elementos se conservó mediante el código de tramo o lateral y el identificador de segmento. Se comprobaron el marcador de cierre, las cantidades de registros y la correspondencia de identificadores. Para BASE se utilizó la corrida final de 24 horas, que sustituyó una ejecución inicial incompleta. El reporte final identifica cuatro hilos de ejecución, mientras que DT025 fue ejecutado con un hilo; esta diferencia no constituye un cambio de condición hidráulica, aunque impide atribuir la diferencia de tiempo de cálculo únicamente al paso temporal.
+
+Para caracterizar el comportamiento al final de cada simulación se adoptó una ventana de 120 registros comprendida entre 22:01 y 24:00 h. Se calculó el caudal firmado medio de cada enlace, el máximo de su relación tirante/diámetro y el máximo de la velocidad absoluta. Para cada unidad hidráulica se tomó el caudal medio de su enlace terminal y el mayor llenado y velocidad entre sus segmentos. Asimismo, se conservaron los máximos del RPT, correspondientes a los pasos internos del motor durante las 24 horas, incluidos los transitorios de arranque. Esta diferencia entre ventanas y fuentes permite evitar la comparación directa de un máximo interno con una media temporal.
+
+\begin{equation}
+ \overline{Q}_{j}=\frac{1}{120}\sum_{k=1321}^{1440}Q_{j,k},\qquad
+ f_{max,e}=100\max_{j\in e,\,k}\frac{y_{j,k}}{D_{i,j}},\qquad
+ V_{max,e}=\max_{j\in e,\,k}|V_{j,k}|.
+ \label{eq:b3-indicadores}
+\end{equation}
+
+Los subíndices $j$, $k$ y $e$ representan el enlace, el registro temporal y la unidad hidráulica, respectivamente. En los dos máximos de la Ecuación~\ref{eq:b3-indicadores}, $k$ se restringe a la ventana indicada. El uso de valores absolutos para la velocidad permite identificar magnitudes elevadas incluso si el flujo cambia de sentido. El caudal, en cambio, se mantuvo con signo para conservar el sentido hidráulico. La ventana final se adoptó como intervalo común de comparación, no como demostración de que el sistema alcanzó régimen estrictamente permanente en todos los escenarios.
+
+\apartadoInforme{Verificación de la continuidad y convergencia numérica}
+\label{sec:b3-convergencia}
+
+\tituloManual{Balance volumétrico del sistema}
+
+Se comprobó la continuidad mediante los valores de entrada, salida, desborde y almacenamiento final reportados por SWMM. En ausencia de pérdidas por evaporación, exfiltración y otros aportes no considerados en el archivo de entrada, la expresión de balance se redujo a:
+
+\begin{equation}
+ \varepsilon_c=100\frac{V_i+V_p+V_e-V_s-V_d-V_f}{V_i+V_p+V_e}.
+ \label{eq:b3-balance}
+\end{equation}
+
+Donde $V_i$ y $V_f$ son los volúmenes almacenados inicial y final; $V_p$ es el volumen de solución aplicado, $V_e$ el volumen externo ingresado desde las condiciones receptoras, $V_s$ el volumen evacuado y $V_d$ el volumen perdido por desborde nodal en el dominio computacional. Para una alimentación constante de 357,50 L/s durante 24 horas, el volumen de proceso resultó:
+
+\begin{equation*}
+ V_p=\frac{357,50(86\,400)}{1\,000}=30\,888\ \mathrm{m^3}=30,888\ \mathrm{ML}.
+\end{equation*}
+
+En BASE, el RPT registra 30,736 ML de salida, 0,014 ML de desborde y 0,138 ML de almacenamiento final. La sustitución de los valores redondeados conduce a $30,888-30,736-0,014-0,138=0,000$ ML. En DT025 se obtuvo una salida de 30,737 ML, desborde de 0,013 ML y almacenamiento final de 0,138 ML. Los reportes muestran errores de continuidad de 0,000\% y $-0,003$\%, respectivamente; los errores internos del programa se calculan con mayor precisión que la de los volúmenes impresos. En la Tabla~\ref{tab:b3-balance} se presentan los ocho escenarios.
+
+\input{tablas/bloque3/balance}
+
+El mayor error absoluto de continuidad fue de 0,081\% en LL5. En H150, pese a observarse un error de solo $-0,006$\%, el volumen de entrada externa fue de 85,252 ML y el desborde de 116,007 ML. Por tanto, la conservación global del volumen es un indicador de coherencia numérica, pero no permite afirmar que el diseño evacúa la solución sin sobrecarga. Para visualizar la magnitud de las pérdidas simuladas se empleó una escala logarítmica en la Figura~\ref{fig:b3-desbordes}, debido a la diferencia entre los casos de descarga libre y el caso H150.
+
+\begin{figure}[htbp]
+\centering
+\caption{Volumen de desborde nodal durante las 24 horas simuladas}
+\label{fig:b3-desbordes}
+\includegraphics[width=.97\linewidth]{figuras/bloque3/desbordes.pdf}
+\fuenteTabla{Elaboración propia a partir del balance volumétrico RPT; no representa derrames observados en campo}
+\end{figure}
+
+\tituloManual{Comparación de pasos de integración}
+
+Para comprobar la sensibilidad al paso temporal, se compararon los resultados de BASE ($\Delta t=0,050$ s) y DT025 ($\Delta t=0,025$ s). Se utilizaron los 4\,210 enlaces con correspondencia individual y los registros de las 24 horas, además de los de la ventana final. Se determinaron diferencias absolutas medias y máximas de los indicadores, mediante:
+
+\begin{equation}
+ D_{med}(X)=\frac{1}{N}\sum_{j=1}^N|X_{j,B}-X_{j,D}|,\qquad
+ D_{max}(X)=\max_j|X_{j,B}-X_{j,D}|.
+ \label{eq:b3-diferencias}
+\end{equation}
+
+En la expresión, $N=4\,210$; $X_{j,B}$ y $X_{j,D}$ son el indicador del mismo enlace en BASE y DT025, respectivamente. Los indicadores se calcularon primero para cada enlace, y luego se obtuvo la estadística entre enlaces. Para el llenado se empleó la diferencia en puntos porcentuales, evitando dividir por valores próximos a cero. La Tabla~\ref{tab:b3-convergencia} contiene los resultados de ambas ventanas. Se encontró que la diferencia absoluta media del caudal medio durante las 24 horas fue de 0,00310 L/s; la del llenado medio, de 0,00794 puntos porcentuales; y la de la velocidad absoluta media, de 0,00078 m/s.
+
+\input{tablas/bloque3/convergencia}
+
+\begin{figure}[htbp]
+\centering
+\caption{Comparación del llenado medio de los enlaces en BASE y DT025 durante 24 horas}
+\label{fig:b3-convergencia}
+\includegraphics[width=.92\linewidth]{figuras/bloque3/convergencia.pdf}
+\fuenteTabla{Elaboración propia a partir de la comparación temporal completa; línea discontinua de identidad}
+\end{figure}
+
+Como se aprecia en la Figura~\ref{fig:b3-convergencia}, los resultados medios presentan una correspondencia próxima a la identidad. Sin embargo, la diferencia máxima del llenado máximo durante las 24 horas alcanzó 18,55313 puntos porcentuales en T013\_C0042. En la ventana final, la diferencia máxima para el mismo indicador fue de 5,14394 puntos porcentuales, en T013\_C0043. Se obtuvo, en consecuencia, una comprobación favorable de los valores medios y del balance global, pero no una demostración de convergencia estricta de todos los máximos transitorios. Se utilizó DT025 como referencia de paso temporal fino para los resultados detallados y se conservaron ambas soluciones en la comparación de tramos críticos.
+
+\tituloManual{Advertencias y estabilidad local}
+
+En cada escenario se registraron 167 advertencias. De ellas, 98 corresponden al aviso 04 por aplicación de una caída mínima de elevación en enlaces de reducida longitud. El análisis de los identificadores permitió localizar 89 de estos avisos en segmentos de laterales y nueve en colectores. Los segmentos afectados presentan longitudes horizontales entre 0,002143 y 0,059669 m, y caídas de cota entre aproximadamente 0,000011 y 0,000298 m. El aviso implica que el motor aplica su tratamiento interno de caída mínima, por lo que la pendiente utilizada en esos enlaces puede no coincidir exactamente con la rasante introducida. Los 69 avisos restantes corresponden al código 02, referido al incremento de la profundidad máxima de nodos asociados a T026. Se conservaron estas advertencias como evidencia del alcance de la idealización geométrica y nodal.
+
+\input{tablas/bloque3/avisos}
+
+En DT025, el reporte identifica los mayores errores nodales de continuidad en cuatro nodos de T018, entre 1,03\% y 1,38\%, así como índices locales de inestabilidad en enlaces de L197, T027, T001, L105 y L096. El porcentaje de pasos sin convergencia reportado fue de 0,00\% para BASE, DT025 y los otros casos, excepto LL5, que registró 3,03\%. Por consiguiente, el resultado de LL5 se utilizó como evidencia de una situación de solicitación elevada, con reserva respecto a la precisión de sus valores instantáneos. Los recuentos de nodos con desborde del RPT incluyen eventos internos de corta duración, que pueden no aparecer en el muestreo de 60 s. No se interpretaron los 255 nodos de BASE o los 248 de DT025 como puntos de desborde simultáneo ni como incidencias constatadas en el terreno.
+
+\apartadoInforme{Resultados de caudal y capacidad de conducción}
+\label{sec:b3-caudales}
+
+El caudal de diseño obtenido mediante la acumulación de aportes constituye la demanda que debe conducir cada tramo. Para determinar la respuesta del sistema se comparó esta magnitud con el caudal medio de salida de cada unidad y con las salidas netas de la red. La Tabla~\ref{tab:b3-salidas} presenta el balance de caudales medios durante la ventana final. En DT025, la descarga occidental alcanzó 309,239 L/s, mientras que la oriental alcanzó 48,521 L/s. La suma fue de 357,760 L/s frente a la demanda de 357,500 L/s. El valor ligeramente superior a la demanda (0,260 L/s) puede explicarse por las variaciones de volumen almacenado y las oscilaciones numéricas durante la ventana de comparación, por lo que no se interpretó como una producción adicional de solución.
+
+\input{tablas/bloque3/salidas}
+
+\begin{figure}[htbp]
+\centering
+\caption{Demanda hidráulica y caudal neto de salida por escenario de onda dinámica}
+\label{fig:b3-balance}
+\includegraphics[width=.98\linewidth]{figuras/bloque3/balance.pdf}
+\fuenteTabla{Elaboración propia; caudal medio firmado entre 22:01 y 24:00 h}
+\end{figure}
+
+En el análisis de capacidad se conservó la comparación del caudal demandado con la capacidad admisible obtenida mediante Manning. Adicionalmente, la onda dinámica permitió observar las limitaciones de la conducción cuando las tuberías interactúan con las cargas de los nodos y las condiciones de descarga. La Figura~\ref{fig:b3-balance} muestra que el aumento de demanda en LL3 y LL5 no conduce a un aumento proporcional de la salida. Para distinguir este comportamiento de una condición transitoria de inicio, se examinó la serie de caudales de salida, como se aprecia en la Figura~\ref{fig:b3-series}. Se representan los casos de descarga libre y H100; H150 se examinó por separado en el apartado 4.7.3, debido a que su magnitud de entrada inversa dificultaría la lectura de las demás curvas.
+
+\begin{figure}[htbp]
+\centering
+\caption{Evolución temporal de la descarga neta en los escenarios seleccionados}
+\label{fig:b3-series}
+\includegraphics[width=.98\linewidth]{figuras/bloque3/series.pdf}
+\fuenteTabla{Elaboración propia a partir de los registros SWMM; franja gris: ventana final de evaluación}
+\end{figure}
+
+Las Tablas~\ref{tab:b3-colectores1} y \ref{tab:b3-colectores2} integran la demanda de diseño, el caudal medio de salida, el llenado máximo, la velocidad máxima espacial, la velocidad máxima en el enlace terminal y el margen de cribado de los 27 colectores de R04. Los laterales se evaluaron individualmente en la memoria de cálculo mediante las mismas definiciones. El caudal medio de salida de L041 en DT025 fue de 0,376395 L/s, coincidente con el aporte asignado; ello permite verificar el transporte del caudal de este lateral al receptor T005, dentro de las condiciones del modelo.
+
+\input{tablas/bloque3/colectores1}
+\input{tablas/bloque3/colectores2}
+
+Un caso particular corresponde a T018, que no tiene demanda asignada en el balance base y cuyo caudal medio de salida fue de $-0,007$ L/s. A pesar de su reducido caudal, en DT025 alcanzó un llenado máximo de 67,27\%. La carga de la conexión y la interacción con el resto de la red permiten que un conducto sin aporte propio presente tirante y oscilaciones de flujo. Por este motivo, no se eliminaron los resultados de T018 ni se calculó un porcentaje de desviación respecto de una demanda nula.
+
+\apartadoInforme{Resultados de velocidad y régimen hidráulico}
+\label{sec:b3-velocidad}
+
+La velocidad fue evaluada mediante el máximo absoluto en los segmentos de cada unidad y el máximo absoluto registrado en su enlace terminal. En los tramos con velocidad elevada se requiere conocer el punto donde se produce dicho valor, puesto que el esfuerzo sobre un empalme, un accesorio o una tubería situada en pendiente no depende únicamente de la velocidad de salida. En DT025, el máximo espacial alcanzó 7,751 m/s en T013. La velocidad máxima en el enlace de salida del mismo tramo fue de 2,565 m/s, lo que pone de manifiesto la diferencia entre las condiciones internas del tramo y aquellas observadas en su extremo receptor.
+
+\begin{figure}[htbp]
+\centering
+\caption{Velocidades máximas espaciales y de salida en los colectores de R04}
+\label{fig:b3-velocidad}
+\includegraphics[width=.98\linewidth]{figuras/bloque3/velocidad.pdf}
+\fuenteTabla{Elaboración propia a partir de DT025, ventana 22:01--24:00 h}
+\end{figure}
+
+Con el intervalo de revisión adoptado de 0,60 a 3,00 m/s, se encontraron 15 colectores que superan los 3,00 m/s en algún segmento, de los cuales seis alcanzan valores superiores a 5,00 m/s. Por otra parte, seis colectores presentan velocidad máxima de salida inferior a 0,60 m/s, incluido T018. Al emplearse el máximo de la ventana final como indicador de salida, estos casos corresponden a unidades cuyo máximo registrado a la salida no alcanza el valor de revisión, no al total de conductos que en algún instante presentan una velocidad menor. Entre los 220 laterales, 125 presentan esta condición en DT025. En L041, por ejemplo, se obtuvo una velocidad máxima de 0,346 m/s frente a 0,316 m/s de velocidad normal en Manning. Este resultado no demuestra que se produzcan depósitos de sólidos, debido a que no se modeló el transporte de partículas ni se dispone de una caracterización de los sólidos suspendidos en la solución.
+
+\input{tablas/bloque3/velocidad}
+
+El régimen hidráulico se examinó adicionalmente a partir del número de Froude de la solución de flujo uniforme. Para una sección circular parcialmente llena se utilizó la profundidad hidráulica $d_h=A/T$, siendo $T$ el ancho de la superficie libre, tal como se estableció en el apartado 4.4. El número de Froude se obtuvo mediante:
+
+\begin{equation}
+ Fr=\frac{|V|}{\sqrt{gA/T}}.
+ \label{eq:b3-froude}
+\end{equation}
+
+En el cribado normal base se encontraron 23 colectores y 127 laterales con algún segmento cuyo número de Froude supera la unidad. Este indicador corresponde a la aproximación uniforme de la sección libre y no se extrapoló a segmentos presurizados. La combinación de pendientes elevadas, cambios de velocidad y zonas de remanso motivó la revisión de transiciones, empalmes y protección de la conducción. El intervalo de velocidad adoptado cumple una función de alerta técnica y no se presenta como una especificación contractual de las tuberías mineras utilizadas.
+
+\apartadoInforme{Resultados de tirante y condición de llenado}
+\label{sec:b3-llenado}
+
+El criterio de llenado se estableció en el 75\% del diámetro interior, con la finalidad de conservar una sección parcialmente ocupada bajo las condiciones de diseño. En el modelo dinámico se compararon los máximos de los registros con dicho criterio. En el caso DT025, los laterales alcanzaron un llenado máximo de 26,16\%, mientras que cuatro colectores excedieron el 75\%. La Tabla~\ref{tab:b3-llenado} presenta el número de elementos con excedencia por escenario. Para los conductos circulares llenos, el indicador $y/D_i$ se encuentra limitado por la sección; una carga nodal superior a la corona no debe interpretarse como un tirante geométrico de más de un diámetro. Los resultados próximos a 100\% se presentan redondeados, y la sobrecarga se examina mediante la carga hidráulica.
+
+\input{tablas/bloque3/llenado}
+
+\begin{figure}[htbp]
+\centering
+\caption{Comparación del llenado máximo normal y dinámico en los 27 colectores}
+\label{fig:b3-llenado}
+\includegraphics[width=.99\linewidth]{figuras/bloque3/llenado.pdf}
+\fuenteTabla{Elaboración propia a partir de Manning base y DT025; máximos dinámicos de la ventana final}
+\end{figure}
+
+La Figura~\ref{fig:b3-llenado} muestra la diferencia entre el tirante normal calculado y el obtenido mediante la onda dinámica. El caso de mayor diferencia es T004, cuyo llenado normal máximo es de 30,12\%, en contraste con el 98,86\% de DT025. Este resultado no se explica por falta de capacidad de la sección bajo flujo uniforme, dado que el caudal calculado se encuentra por debajo de la capacidad admisible de Manning. En el caso de T027, el llenado normal máximo de 53,26\% se incrementa a 85,94\% en el modelo dinámico. Los resultados se interpretaron conjuntamente con los perfiles de carga hidráulica.
+
+Los máximos internos del reporte RPT alcanzan el 100\% en diferentes tramos durante el periodo total, incluidos T001, T004, T013, T019, T020, T024 y T027 en DT025. La distinción entre estos máximos y los de la ventana final permite identificar eventos de arranque o picos que no se mantienen al final de la simulación. Por ello, los cuatro colectores críticos se delimitaron mediante el criterio temporal adoptado, sin descartar los demás eventos para una futura verificación de diseño.
+
+\apartadoInforme{Resultados de carga hidráulica y remanso}
+\label{sec:b3-hgl}
+
+La línea de carga hidráulica (HGL) representa la suma de la cota y la altura de presión. En una sección con superficie libre, la carga coincide con la elevación de la superficie de la solución; en una sección llena puede situarse por encima de la corona del conducto. Para examinar las restricciones de los perfiles se utilizó la envolvente de carga máxima en los nodos de salida de cada segmento, calculada durante la ventana final de DT025. La relación de carga con la cota de solera y la corona se expresa mediante:
+
+\begin{equation}
+ H_{max,j}=\max_k H_{v(j),k},\qquad
+ z_{c,j}=z_{v,j}+D_{i,j},\qquad
+ \Delta H_{c,j}=H_{max,j}-z_{c,j}.
+ \label{eq:b3-hgl}
+\end{equation}
+
+Donde $H_{v(j),k}$ es la carga hidráulica del nodo receptor del enlace $j$ en el registro $k$, $z_{c,j}$ es la cota de corona y $\Delta H_{c,j}$ indica la diferencia de la envolvente respecto de la corona. La envolvente no constituye una línea piezométrica instantánea, ya que los máximos de los distintos nodos pueden ocurrir en momentos diferentes. Tampoco se identificó la carga nodal máxima con el tirante máximo de la sección media del enlace. Ambos indicadores permiten reconocer condiciones de posible restricción, pero se calculan en posiciones diferentes.
+
+En T004, el máximo de llenado se localiza en el último segmento T004\_C0047, de progresiva final 138,391 m, donde el tirante máximo equivale al 98,86\% del diámetro interior. El llenado aumenta hacia el extremo final en los segmentos T004\_C0045 y T004\_C0046, con valores de 90,49\% y 95,56\%, respectivamente. La solera final del tramo es 2\,800,697956 m s.n.m. y la carga máxima de su nodo receptor alcanza 2\,801,011719 m s.n.m. Al comparar la carga con la corona de la tubería DN 300 se obtuvo:
+
+\begin{equation*}
+ z_c=2\,800,697956+0,308=2\,801,005956\ \mathrm{m},\qquad
+ \Delta H_c=2\,801,011719-2\,801,005956=0,005763\ \mathrm{m}.
+\end{equation*}
+
+La carga nodal de la envolvente queda aproximadamente 5,8 mm por encima de la corona de salida. Esta condición, junto con el incremento de llenado hacia el extremo de entrega, es compatible con un efecto de remanso local en el encuentro con el colector receptor. El perfil de la Figura~\ref{fig:b3-hgl-t004} permite apreciar su localización. En el análisis, el máximo espacial de llenado no debe atribuirse a un único evento simultáneo en toda la longitud del tramo.
+
+\begin{figure}[htbp]
+\centering
+\caption{Envolvente de carga hidráulica y llenado máximo a lo largo de T004}
+\label{fig:b3-hgl-t004}
+\includegraphics[width=.96\linewidth]{figuras/bloque3/hgl_t004.pdf}
+\fuenteTabla{Elaboración propia a partir del perfil DT025 y las cotas de solera R04; máximos de 22:01--24:00 h}
+\end{figure}
+
+Para T027, la cota final es de 2\,797,418013 m s.n.m. y el diámetro interior de 0,195 m. La envolvente máxima de carga en el nodo de salida fue de 2\,797,591553 m s.n.m., con lo cual la altura de carga sobre la solera de salida fue de 0,173540 m. La comparación con la corona da una diferencia de $-0,021460$ m. Si bien la envolvente de este nodo permanece por debajo de la corona, la altura representa aproximadamente el 89,0\% del diámetro interior y es consistente con el incremento del llenado hacia la conexión. La Figura~\ref{fig:b3-hgl-t027} representa el perfil y los máximos por segmento. En ambos casos se requiere verificar las condiciones de unión y los niveles receptores antes de atribuir la restricción a una insuficiencia exclusiva del diámetro.
+
+\begin{figure}[htbp]
+\centering
+\caption{Envolvente de carga hidráulica y llenado máximo a lo largo de T027}
+\label{fig:b3-hgl-t027}
+\includegraphics[width=.96\linewidth]{figuras/bloque3/hgl_t027.pdf}
+\fuenteTabla{Elaboración propia a partir del perfil DT025 y las cotas de solera R04; máximos de 22:01--24:00 h}
+\end{figure}
+
+La condición de sumersión de los laterales se comprobó comparando la envolvente nodal con la solera y la corona de cada lateral, considerando una tolerancia de 0,0003 m para la evaluación de coincidencias. Durante la ventana final de BASE y DT025 no se identificaron laterales con sumersión total de la corona del empalme. En LL5 se registraron dos, lo que evidencia la dependencia de esta condición respecto de la demanda. Este resultado se diferencia del análisis geométrico de sumersión del apartado 4.5, en el cual se impusieron tirantes determinados en el receptor con fines de comprobación de la disposición de las soleras.
+
+\apartadoInforme{Determinación del margen hidráulico}
+\label{sec:b3-margen}
+
+El margen de capacidad se obtuvo a partir de la relación demanda/capacidad de Manning establecida durante el dimensionamiento. Para contrastar esta reserva con los caudales de la onda dinámica se calculó, por segmento, la relación entre el valor absoluto del caudal medio simulado y el caudal admisible normal, con el diámetro y pendiente de cálculo de dicho segmento. Se conservó el criterio de 75\% para la capacidad de referencia y se ajustó el coeficiente de rugosidad en el escenario N015. El indicador por elemento corresponde al menor margen entre sus segmentos:
+
+\begin{equation}
+ M_e=100\left(1-\max_{j\in e}\frac{|\overline{Q}_j|}{Q_{adm,j}}\right).
+ \label{eq:b3-margen}
+\end{equation}
+
+Como ejemplo, para T026 la capacidad admisible mínima de Manning es de 53,949954 L/s. En el dimensionamiento base, con demanda de 48,554959 L/s, el margen fue de aproximadamente 10,00\%. En el modelo DT025, al evaluar el máximo de utilización entre sus segmentos, se obtuvo un margen de 9,997755\%. Este resultado se ubica prácticamente en el umbral de alerta adoptado. Para T011, T013 y T014 se obtuvieron márgenes mínimos de 9,955470\%, 9,796582\% y 9,978359\%, respectivamente. Los valores se conservaron con precisión de cálculo al clasificar las alertas, aun cuando en las tablas aparecen redondeados. La Tabla~\ref{tab:b3-velocidad} incluye también el recuento de márgenes inferiores a 10\% y negativos para los escenarios examinados.
+
+Por otra parte, en T004 se obtuvo un margen de 78,31\% y, simultáneamente, un llenado máximo de 98,86\%. El margen calculado indica la reserva respecto de la capacidad normal bajo la pendiente y rugosidad consideradas; no incorpora directamente la carga del receptor ni constituye una medida de capacidad dinámica garantizada. Por tanto, se evaluaron separadamente el margen normal, el llenado, la velocidad y la condición de descarga. La capacidad teórica no se utilizó para declarar conformidad hidráulica cuando otro indicador mostró una restricción.
+
+\seccionInforme{Evaluación del desempeño hidráulico del diseño}
+\label{sec:resultados-desempeno}
+
+\apartadoInforme{Sensibilidad ante variaciones de la demanda hidráulica}
+\label{sec:b3-demanda}
+
+La sensibilidad a la recarga se examinó aumentando la tasa efectiva de 11 a 14 y 16 L/(h m$^2$), manteniendo los diámetros, rasantes, áreas de aporte y rugosidad del diseño base. Los aportes nodales se multiplicaron por las relaciones $14/11$ y $16/11$, respectivamente. Para el área normalizada de 117\,000 m$^2$, los caudales totales de LL3 y LL5 fueron de 455,00 y 520,00 L/s. A partir de la Tabla~\ref{tab:b3-salidas}, se calculó el porcentaje de la demanda representado por la salida neta media cuando esta mantiene el sentido de descarga:
+
+\begin{equation}
+ \eta_Q=100\frac{\overline Q_{s,o}+\overline Q_{s,e}}{Q_d}.
+ \label{eq:b3-salida-relativa}
+\end{equation}
+
+\begin{equation*}
+ \eta_{Q,LL3}=100\frac{405,738}{455,000}=89,17\%,\qquad
+ \eta_{Q,LL5}=100\frac{426,264}{520,000}=81,97\%.
+\end{equation*}
+
+En LL3, la diferencia entre demanda y salida fue de 49,262 L/s. El volumen de desborde del dominio durante las 24 horas alcanzó 4,275 ML y el número de colectores que excedieron el criterio de llenado fue de 11. En LL5, la diferencia se incrementó a 93,736 L/s, el desborde a 8,227 ML y el número de colectores fuera del criterio a 14. Asimismo, seis laterales excedieron el 75\% y dos alcanzaron la sumersión total de la corona del empalme en la ventana final. La proporción $\eta_Q$ se refiere al caudal neto medio en esta ventana, no al porcentaje acumulado de recuperación de solución durante 24 horas.
+
+El mayor desborde simulado y la existencia de márgenes negativos en cuatro y cinco colectores, respectivamente, indican que la red candidata tiene restricciones para estos incrementos de recarga. Debido a que LL5 registra un 3,03\% de pasos sin convergencia, el resultado cuantitativo de este escenario debe interpretarse con mayor cautela. La condición de demanda máxima admisible no se determinó mediante una búsqueda continua de umbrales; únicamente se verificaron las tasas seleccionadas. En consecuencia, no se extrapoló una tasa límite segura a partir de dos puntos de sensibilidad.
+
+\apartadoInforme{Sensibilidad ante variaciones de la rugosidad}
+\label{sec:b3-rugosidad}
+
+Para examinar la influencia de una mayor resistencia hidráulica se incrementó el coeficiente de Manning de 0,012 a 0,015 en N015, sin modificar las entradas de solución ni los niveles de descarga libre. La capacidad de flujo uniforme, para una misma sección mojada y pendiente, es inversamente proporcional a $n$. Por tanto, el cambio de rugosidad representa la siguiente reducción teórica de capacidad:
+
+\begin{equation*}
+ \frac{Q_{adm,0,015}}{Q_{adm,0,012}}=\frac{0,012}{0,015}=0,80.
+\end{equation*}
+
+En T026, por ejemplo, la capacidad normal al 75\% se reduciría de 53,950 a 43,160 L/s, valor inferior a su demanda de 48,555 L/s. El margen normal de diseño sería aproximadamente $100(1-48,555/43,160)=-12,50$\%. Este desarrollo permite reconocer la influencia del parámetro de resistencia antes de examinar su efecto en la red completa. En onda dinámica, la salida neta media de N015 fue de 323,181 L/s, equivalente al 90,40\% de la demanda; se registraron 11 colectores que excedieron el 75\%, cuatro con margen de cribado negativo y un volumen de desborde de 3,002 ML. La velocidad máxima espacial se redujo de 7,751 m/s en DT025 a 6,509 m/s en N015, sin que esta disminución implique una mejora integral, ya que la restricción de capacidad y el llenado aumentaron.
+
+La rugosidad de 0,015 corresponde a una condición de sensibilidad, no a una propiedad medida en la tubería instalada. Se consideró que su aumento puede representar, en términos hidráulicos, una mayor resistencia distribuida; no se identificó a partir de estos resultados el mecanismo físico específico que produciría tal resistencia. La selección final de materiales y accesorios debe conservar la resistencia hidráulica prevista y someterse a revisión cuando existan cambios de sección interior o condiciones de mantenimiento que afecten la capacidad.
+
+\apartadoInforme{Sensibilidad ante condiciones de descarga}
+\label{sec:b3-descarga}
+
+Se efectuó la comparación de BASE, H075, H100 y H150, manteniendo una demanda de 357,50 L/s y rugosidad de 0,012. En H075 se obtuvo una salida neta media de 357,168 L/s y un volumen de desborde de 0,015 ML. En H100, con una carga receptora igual a la cota de corona de los conductos de descarga, el caudal de salida se redujo a 355,712 L/s y el volumen de desborde alcanzó 0,344 ML. El número de colectores que superan el llenado admisible aumentó de cuatro a cinco. La diferencia volumétrica es más pronunciada que la observada en el caudal medio de la ventana final, de modo que se mantuvieron ambos indicadores para caracterizar el efecto de las condiciones receptoras durante el periodo simulado.
+
+El caso H150 mostró una condición distinta de funcionamiento: el caudal medio firmado de salida occidental fue de $-826,220$ L/s y el oriental de $-160,530$ L/s. La suma de $-986,750$ L/s representa entrada desde los receptores en el sentido contrario al de evacuación nominal. No se calculó un porcentaje de recuperación de signo negativo. Se examinó, en cambio, el balance de volúmenes, que registra 85,252 ML de entrada externa además de 30,888 ML de aporte del proceso. La suma de ambos ingresos es de 116,140 ML, de los cuales aproximadamente 116,007 ML se pierden por desborde nodal y 0,140 ML permanecen almacenados al final, con el error de continuidad indicado en la Tabla~\ref{tab:b3-balance}.
+
+Este comportamiento resulta de imponer dos cargas constantes superiores a la corona en condiciones sin dispositivos antirretorno, permitiendo que el receptor actúe como fuente de flujo. No se dispone de evidencia de que los receptores reales puedan mantener indefinidamente las cargas y volúmenes impuestos en H150. El escenario permite determinar la vulnerabilidad del modelo al remanso y al retorno de solución, no pronosticar un volumen real de derrame de 116,007 ML. De ello se desprende la necesidad de caracterizar la operación de las estructuras de entrega, la variabilidad temporal de sus niveles y la existencia de elementos de control de retorno, antes de utilizar el modelo para decisiones constructivas u operacionales.
+
+\apartadoInforme{Comparación entre los métodos de cálculo y simulación}
+\label{sec:b3-contraste-metodos}
+
+La comparación de Manning, onda cinemática y onda dinámica se realizó para las condiciones de demanda base de R04, sin cambiar la red, los diámetros y la rugosidad adoptados. En Manning se obtuvieron las condiciones normales locales en función de los caudales acumulados y pendientes; en la integración cinemática se obtuvo la respuesta al final de dos horas de cálculo; y en DT025 se examinaron los máximos y valores medios de la ventana final de las 24 horas. La Tabla~\ref{tab:b3-comparacion} resume los indicadores, teniendo en cuenta que la onda cinemática utiliza la longitud horizontal y SWMM la tridimensional de los enlaces.
+
+\input{tablas/bloque3/comparacion}
+
+El máximo de llenado obtenido con Manning y onda cinemática fue de 68,95\%, mientras que la onda dinámica registró 98,86\%, es decir, un incremento de 29,91 puntos porcentuales. No obstante, la mayor diferencia entre métodos en un elemento individual se observó en T004, cuyo incremento fue de aproximadamente 68,74 puntos porcentuales. En la configuración evaluada, la conducción resultó suficiente para la demanda de diseño en el análisis uniforme; la consideración del almacenamiento nodal, las cargas compartidas y la propagación dinámica permitió identificar cuatro restricciones adicionales de llenado durante la ventana final.
+
+La utilidad de Manning se conserva para determinar secciones, pendientes y capacidad de referencia, así como para efectuar verificaciones reproducibles de cada componente. El cálculo cinemático permitió verificar la transferencia de caudal por la red y el balance discreto en un modelo sin remanso. El modelo dinámico amplió el análisis al representar las interacciones de carga y el retorno. No corresponde interpretar el incremento del llenado como una medición de error de Manning respecto de la realidad, puesto que ninguno de los métodos fue calibrado con observaciones de campo y las condiciones de frontera de cada aproximación son distintas.
+
+\apartadoInforme{Identificación y caracterización de los tramos críticos}
+\label{sec:b3-criticos}
+
+Se identificaron cuatro colectores que superan el 75\% de llenado tanto en BASE como en DT025 durante la ventana final: T004, T013, T021 y T027. La Tabla~\ref{tab:b3-criticos} compara el llenado normal máximo, el máximo de ambas corridas dinámicas, el máximo interno del reporte DT025 y la diferencia respecto del criterio de diseño. La coincidencia de los identificadores en ambas discretizaciones temporales respalda la identificación de estas restricciones; la magnitud de los máximos, en especial T013, debe conservar la reserva señalada en el análisis de convergencia.
+
+\input{tablas/bloque3/criticos}
+
+\begin{figure}[htbp]
+\centering
+\caption{Colectores que superan el criterio de llenado en BASE y DT025}
+\label{fig:b3-criticos-conv}
+\includegraphics[width=.91\linewidth]{figuras/bloque3/criticos_convergencia.pdf}
+\fuenteTabla{Elaboración propia a partir de ambas simulaciones completas de 24 h; ventana final}
+\end{figure}
+
+En T004, el excedente de llenado de DT025 fue de 23,86 puntos porcentuales. La condición se concentró en el extremo receptor, con incremento del llenado hacia la confluencia y carga máxima nodal ligeramente superior a la corona. A su vez, se identificaron cinco segmentos del colector con caudal mínimo inferior a $-0,001$ L/s durante la ventana final. Su caudal medio de salida fue de 15,669 L/s, cercano a la demanda de 15,677 L/s; por ello, aumentar el diámetro sin revisar el encuentro con el receptor no constituye una solución demostrada. El análisis de T004 debe incorporar las cargas de unión, el desnivel de soleras y las pérdidas localizadas que no se especificaron en el modelo.
+
+T027, dimensionado con DN 200 y diámetro interior de 0,195 m, alcanzó 85,94\% de llenado, con velocidad máxima espacial de 4,261 m/s. Su margen normal base se mantiene positivo y su demanda de 13,051 L/s se evacúa, en promedio, hacia el colector receptor. Sin embargo, la velocidad máxima de salida fue de 0,480 m/s y la carga final se aproximó a la corona, lo que indica que la suficiencia del diámetro en flujo uniforme no asegura el cumplimiento simultáneo de todos los indicadores. La configuración de apoyo y las cotas de su empalme deben verificarse conjuntamente con el dimensionamiento seleccionado.
+
+T013 corresponde al colector de entrega occidental, con demanda de 308,945 L/s. El llenado máximo fue de 75,47\% en DT025 y 78,59\% en BASE, con margen de cribado de 9,80\% en la primera corrida y velocidad máxima interna de 7,751 m/s en los registros de la ventana. La descarga concentra la mayor parte de la demanda de la plataforma, de modo que la sensibilidad temporal de sus picos y los cambios de pendiente requieren atención específica. La restricción de T021 fue de menor magnitud (76,22\% en DT025), aunque se encontraron seis segmentos con reversión y una condición de llenado superior al criterio en ambos pasos temporales. En este tramo, el margen de cribado de 38,04\% indica que el incremento de llenado no se deduce únicamente de la relación normal demanda/capacidad.
+
+\begin{figure}[htbp]
+\centering
+\caption{Localización espacial de los cuatro colectores críticos de R04}
+\label{fig:b3-criticos}
+\includegraphics[width=.52\linewidth,height=.56\textheight,keepaspectratio]{figuras/bloque3/criticos.pdf}
+\fuenteTabla{Elaboración propia mediante las coordenadas de la red R04 y los máximos DT025; trazos resaltados: colectores con llenado superior a 75\%}
+\end{figure}
+
+La Figura~\ref{fig:b3-criticos} permite relacionar los cuatro colectores con el conjunto de la red y con los dos sectores de conducción. Los resultados no se presentan como cuatro fallas confirmadas de la instalación, sino como restricciones hidráulicas identificadas en la alternativa académica integrada. La caracterización de cada caso se fundamenta en las magnitudes calculadas; la atribución de una causa constructiva o de operación requeriría comprobar las condiciones reales del empalme y de la descarga.
+
+\apartadoInforme{Determinación de las restricciones operacionales}
+\label{sec:b3-restricciones}
+
+La capacidad de captación depende, en primera instancia, de que el sobrerrevestimiento transfiera la recarga hacia los laterales. En el análisis del apartado 4.3 se determinó que la separación de 11 m exige una conductividad efectiva superior al valor inicial de $10^{-4}$ m/s para mantener la carga dentro del criterio establecido. En particular, la comprobación complementaria con apertura reducida a 10\% y carga drenante de 0,149 m obtuvo resultados favorables para $K=3\times10^{-4}$ m/s en el caso de 11 L/(h m$^2$), y para $K=5\times10^{-4}$ m/s con 16 L/(h m$^2$). La suficiencia de la filtración no implica suficiencia de la conducción: para esta última tasa, LL5 evidenció 14 colectores y seis laterales fuera del criterio de llenado. En consecuencia, no se estableció una condición de funcionamiento integral a partir de la sola permeabilidad del estrato granular.
+
+En la conducción, se identificaron restricciones asociadas a la condición de llenado bajo la demanda base, velocidades internas superiores al intervalo de revisión, reserva normal cercana al umbral de 10\% en los colectores de mayor acumulación y sensibilidad al incremento de rugosidad y demanda. De igual forma, el nivel receptor resultó determinante para el sentido del flujo en H150. Estos resultados delimitan las condiciones examinadas y muestran que no es suficiente especificar el caudal total de aplicación para garantizar la evacuación; se requiere controlar las condiciones de descarga y mantener las características hidráulicas de los conductos.
+
+Las diferencias entre la superficie de apoyo estimada y las rasantes conciliadas, así como el cruce de ejes entre T012 y T017, constituyen restricciones de compatibilidad que no se resuelven mediante la comprobación de continuidad volumétrica en SWMM. Además, la discretización incluye enlaces muy cortos y una idealización del almacenamiento nodal que generan avisos internos. Se considera necesario diferenciar estos aspectos de los incumplimientos hidráulicos observados, dado que una modificación de las cotas o de la conectividad puede alterar la respuesta calculada. El diseño R04 se mantiene como alternativa candidata evaluada y no como una liberación constructiva.
+
+\apartadoInforme{Contraste con la ingeniería de referencia}
+\label{sec:b3-referencia}
+
+Para contrastar los resultados de la ingeniería desarrollada se recuperaron las condiciones de los planos de nivelación y colección de solución (Anddes, 2026a, 2026b, 2026c), así como la representación equivalente inicial derivada de la documentación técnica. La comparación comprendió el dimensionamiento de las secciones y la respuesta de los modelos hidráulicos. La configuración histórica REF conservaba los diámetros de referencia y una rasante conciliada para el escenario de 27 tramos equivalentes, mientras que las alternativas A y B incorporaban cambios de diámetro o pendiente evaluados durante el predimensionamiento. R04 integra explícitamente los 220 laterales, las rasantes locales y sus empalmes. La Tabla~\ref{tab:b3-historico} presenta los resultados globales de estas etapas, para la misma demanda nominal de 357,50 L/s.
+
+\input{tablas/bloque3/historico}
+
+En el modelo REF base se obtuvo una salida de 267,26 L/s y un volumen de exceso de 7\,753 m$^3$ durante 24 horas. Las alternativas A y B alcanzaron una salida de aproximadamente 357,50 L/s, con cero volumen de exceso en los reportes de esa etapa. En R04 DT025, la salida media se mantiene próxima al caudal de diseño, pero se identificaron cuatro colectores que exceden el criterio de llenado y 13 m$^3$ de desborde durante las 24 horas. El resultado de la alternativa B no puede trasladarse directamente a la red integrada, debido a que cambian la representación de entradas, las longitudes, el reparto entre receptores, la discretización y las condiciones nodales. Por ello, no se compararon los recuentos como si procedieran de una única red con parámetros idénticos, ni se atribuyeron al expediente original restricciones que fueron identificadas en una reconstrucción modificada.
+
+El aporte de la investigación consiste en determinar la demanda, dimensionar los conductos, plantear una configuración geométrica y evaluar su respuesta a condiciones de carga que no quedan representadas en el cálculo local de flujo uniforme. Respecto de la ingeniería de referencia, se dispone de una evaluación reproducible de los cambios de diámetro, rasante y empalmes, además de la delimitación de restricciones que deberán considerarse en una etapa posterior de detalle. El contraste no comprende una auditoría de obra ni una validación del funcionamiento real del sistema, puesto que no se dispuso de registros de caudal, carga y cotas de instalación verificados en campo.
+
+\apartadoInforme{Determinación de oportunidades de mejora}
+\label{sec:b3-mejoras}
+
+A partir de las comprobaciones efectuadas se establecieron oportunidades de mejora para la configuración de captación y conducción. En el sobrerrevestimiento, el espaciamiento debe condicionarse a la conductividad efectiva comprobada del material colocado y a las condiciones de ingreso a las perforaciones. Si se verifica una conductividad próxima a $10^{-4}$ m/s, corresponde revisar la separación de los laterales, considerando los límites obtenidos en el apartado 4.3. En los colectores, los resultados de T004 y T027 justifican estudiar las cotas y las características hidráulicas de sus uniones con los receptores, antes de definir un incremento de diámetro; T013 requiere una evaluación del perfil de entrega, la concentración del caudal y los máximos de velocidad, mientras que T021 requiere examinar la influencia de su confluencia sobre la condición de llenado y las reversiones registradas.
+
+En el caso de las descargas, se identificó la necesidad de determinar las cargas receptoras reales y verificar la continuidad de las conexiones de entrega. Esta información permitiría evaluar, con condiciones de frontera más representativas, si se requieren dispositivos de control de retorno o modificaciones de la disposición de las salidas. Para la representación numérica se plantea revisar las estaciones de separación reducida y las profundidades nodales, conservando las cotas, la continuidad geométrica y los aportes al realizar una eventual rediscretización. La modificación de la discretización deberá comprobar nuevamente la conservación volumétrica y la respuesta de los tramos críticos, en particular la convergencia de los máximos transitorios.
+
+Estas oportunidades se desprenden de los resultados de la ingeniería R04 y constituyen líneas de actuación para una etapa posterior de diseño de detalle. No se incorporaron como dimensiones definitivas ni se atribuyeron resultados a una configuración aún no modelada. De esta manera, la evaluación del desempeño permitió establecer las condiciones en las que el dimensionamiento normal es suficiente, identificar restricciones bajo el modelamiento dinámico y delimitar las comprobaciones adicionales necesarias. La configuración, sus indicadores y sus condiciones de aplicación se integran en la memoria descriptiva, los planos y el modelo georreferenciado de los apartados siguientes.

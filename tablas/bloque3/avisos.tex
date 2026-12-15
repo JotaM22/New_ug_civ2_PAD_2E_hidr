@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Control de advertencias y estabilidad numérica}
+\label{tab:b3-avisos}
+\begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+\textbf{Caso} & \textbf{Aviso 02} & \textbf{Aviso 04} & \textbf{\shortstack{Pasos sin\\conv. (\%)}} & \textbf{\shortstack{Nodos RPT\\con desborde}} \\
+\midrule
+BASE & 69 & 98 & 0,00 & 255 \\
+DT025 & 69 & 98 & 0,00 & 248 \\
+H075 & 69 & 98 & 0,00 & 259 \\
+H100 & 69 & 98 & 0,00 & 262 \\
+H150 & 69 & 98 & 0,00 & 262 \\
+LL3 & 69 & 98 & 0,00 & 347 \\
+LL5 & 69 & 98 & 3,03 & 424 \\
+N015 & 69 & 98 & 0,00 & 167 \\
+\bottomrule
+\end{tabularx}\endgroup
+\fuenteTabla{Elaboración propia a partir de los archivos INP, OUT y RPT de SWMM 5.2.4 y los registros R04; el recuento RPT incluye eventos internos de arranque}
+\end{table}

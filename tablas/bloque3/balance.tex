@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Balance volumétrico de las ocho simulaciones de 24 horas}
+\label{tab:b3-balance}
+\begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+\textbf{Caso} & \textbf{Aporte} & \textbf{Entrada ext.} & \textbf{Salida} & \textbf{Desborde} & \textbf{Almac. final} & \textbf{Error (\%)} \\
+\midrule
+BASE & 30,888 & 0,000 & 30,736 & 0,014 & 0,138 & -0,000 \\
+DT025 & 30,888 & 0,000 & 30,737 & 0,013 & 0,138 & -0,003 \\
+H075 & 30,888 & 0,004 & 30,740 & 0,015 & 0,139 & -0,003 \\
+H100 & 30,888 & 0,007 & 30,419 & 0,344 & 0,139 & -0,023 \\
+H150 & 30,888 & 85,252 & 0,000 & 116,007 & 0,140 & -0,006 \\
+LL3 & 39,312 & 0,000 & 34,881 & 4,275 & 0,162 & -0,017 \\
+LL5 & 44,928 & 0,000 & 36,564 & 8,227 & 0,174 & -0,081 \\
+N015 & 30,888 & 0,000 & 27,730 & 3,002 & 0,159 & -0,008 \\
+\bottomrule
+\end{tabularx}\endgroup
+\fuenteTabla{Elaboración propia a partir de los archivos INP, OUT y RPT de SWMM 5.2.4 y los registros R04; volúmenes en ML ($1$ ML $=1\,000$ m$^3$); valores redondeados del RPT}
+\end{table}
