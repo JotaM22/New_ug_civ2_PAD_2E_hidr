@@ -1,0 +1,409 @@
+El diseño se desarrolló a partir de la caracterización geométrica del sistema de colección de solución y de la determinación de los aportes que debe conducir cada uno de sus componentes. Se estableció una red de cálculo a partir de la ingeniería de referencia, se dimensionaron los elementos de captación y conducción y se evaluó su comportamiento hidráulico. La configuración propuesta se identifica como R04; las verificaciones numéricas de onda dinámica permiten reconocer las condiciones en las que dicha configuración satisface los criterios adoptados y aquellas en las que presenta restricciones.
+
+\seccionInforme{Caracterización y parámetros de diseño}
+\label{sec:resultados-caracterizacion}
+
+\apartadoInforme{Caracterización del área de estudio}
+
+El PAD 2 Fase 2E Etapa 2, Sector Norte, forma parte de las instalaciones de lixiviación de la Unidad Minera Shahuindo, ubicada en el sector occidental del valle del río Condebamba, en Cajamarca. Los términos de referencia del proyecto sitúan la unidad aproximadamente a 15 km al oeste de Cajabamba y describen una topografía conformada por colinas y quebradas, con elevaciones comprendidas entre 2\,200 y 3\,350 m s. n. m. (Pan American Silver, 2025, p. 5). El área contractual de intervención correspondiente al sector es de 11,7 ha, valor a partir del cual se estableció la superficie de cálculo de la demanda hidráulica del escenario principal.
+
+La solución aplicada en la superficie de la pila de mineral percola a través del medio granular hasta alcanzar el sistema de drenaje dispuesto sobre el revestimiento. Desde esta capa, los colectores perforados reciben los aportes distribuidos y los conducen hacia los colectores principales. La función de estos últimos es reunir caudales de diferentes áreas de captación y transportarlos hasta las conducciones de entrega. El revestimiento limita la infiltración hacia la fundación y el sobrerrevestimiento facilita la transmisión de solución hacia los conductos (Lupo, 2010; Majdi et al., 2007). En la Figura~\ref{fig:b1-funcion-pad} se representa esta secuencia funcional.
+
+\begin{figure}[htbp]
+\centering
+\caption{Secuencia funcional del sistema de colección de solución del PAD}
+\label{fig:b1-funcion-pad}
+\includegraphics[width=\linewidth]{figuras/bloque1/funcion_pad.pdf}
+\fuenteTabla{Elaboración propia a partir de Anddes (2026b, 2026c) y Majdi et al. (2007). Esquema funcional, sin escala}
+\end{figure}
+
+En la ingeniería del PAD se diferencian las obras de colección de solución, el subdrenaje y el manejo de aguas de no contacto (Pan American Silver, 2025, secciones 3.2.3 a 3.2.6). Esta distinción define la delimitación hidráulica de la investigación: los aportes analizados corresponden a la solución que alcanza la red situada sobre el revestimiento. El sistema de subdrenaje de la fundación y las cunetas exteriores no se incorporaron como entradas de la red de colección.
+
+La representación espacial del sector se estableció en coordenadas UTM, zona 17 sur, datum WGS 84. La Figura~\ref{fig:b1-delimitacion} muestra el dominio geométrico de referencia y los ejes de conducción conciliados. Para visualizar las diferencias entre las superficies utilizadas en el cálculo, se distinguen la envolvente gráfica y el dominio identificado como as-built en la base geométrica. La superficie de diseño de 117\,000 m$^2$ se estableció por normalización de las áreas tributarias y, por tanto, no corresponde a un nuevo polígono topográfico medido.
+
+\begin{figure}[htbp]
+\centering
+\caption{Delimitación geométrica del sector y ejes de la red de colección}
+\label{fig:b1-delimitacion}
+\includegraphics[width=0.92\linewidth]{figuras/bloque1/delimitacion.pdf}
+\fuenteTabla{Elaboración propia a partir de las bases geométricas del proyecto y Anddes (2026a, 2026c). Los polígonos corresponden a una reconstrucción documental}
+\end{figure}
+
+\apartadoInforme{Documentación técnica de referencia}
+
+El cálculo de los caudales por tramo requiere vincular tres tipos de información: la extensión del sector y sus condiciones operacionales, la disposición espacial de los elementos de colección y las propiedades hidráulicas de la infraestructura. Se organizaron los documentos de ingeniería por código y revisión, de modo que cada magnitud extraída conserve una referencia identificable. En la Tabla~\ref{tab:b1-documentos} se sintetizan los insumos principales utilizados en esta etapa.
+
+\input{tablas/bloque1/documentos}
+
+Los planos de nivelación y colección se utilizaron conjuntamente debido a que una trayectoria representada en planta no determina por sí sola la elevación de la tubería. El plano de detalles aporta información sobre las secciones, las conexiones y la configuración del revestimiento. Las hojas de cálculo geométricas permitieron recuperar vértices, perfiles, contornos y relaciones de conectividad que fueron objeto de conciliación en el desarrollo de la propuesta. Los resultados de dicha conciliación se conservaron en registros independientes de las hojas de referencia.
+
+Se distinguieron los datos documentales de las magnitudes calculadas y de los parámetros adoptados. Por ejemplo, el área contractual constituye una magnitud documental, mientras que las áreas locales normalizadas se obtuvieron mediante procesamiento geométrico. La tasa de diseño de riego, la rugosidad de cálculo y el criterio de llenado son parámetros adoptados para las comprobaciones hidráulicas. Esta clasificación permite interpretar las tablas de resultados sin equiparar una cota interpolada con una elevación comprobada en obra.
+
+\apartadoInforme{Reconstrucción topográfica de la plataforma}
+
+\tituloManual{Referenciación de los planos}
+
+Se utilizaron los planos de nivelación y de planta del sistema de colección (Anddes, 2026a, 2026c). A partir de sus retículas se estableció una transformación afín de las coordenadas gráficas hacia el sistema UTM. La relación entre las coordenadas del documento y las coordenadas del terreno se expresa mediante la Ecuación~\ref{eq:b1-afine}:
+
+\begin{equation}
+\begin{bmatrix} E \\ N \end{bmatrix}=
+\begin{bmatrix} a_0 \\ b_0 \end{bmatrix}+
+\begin{bmatrix} a_1 & a_2 \\ b_1 & b_2 \end{bmatrix}
+\begin{bmatrix} u \\ v \end{bmatrix}.
+\label{eq:b1-afine}
+\end{equation}
+
+Donde $E$ y $N$ son las coordenadas este y norte en metros; $u$ y $v$ son las coordenadas gráficas del plano; y los coeficientes $a_0$, $b_0$, $a_1$, $a_2$, $b_1$ y $b_2$ representan la traslación y la transformación lineal ajustada mediante las referencias de la retícula.
+
+En el plano de colección se obtuvieron los coeficientes que se muestran en la Tabla~\ref{tab:b1-afine}. Al sustituir las coordenadas del primer vértice del registro de curvas, $u=245,76$ y $v=554,60$, se obtiene:
+
+\input{tablas/bloque1/afine}
+
+\begin{equation*}
+\begin{aligned}
+E&=808272,8699+1,362782(245,76)+1,119973(554,60)\\
+&\simeq809228,92\ \mathrm{m},\\
+N&=9157565,1035+1,119920(245,76)-1,362576(554,60)\\
+&\simeq9157084,65\ \mathrm{m}.
+\end{aligned}
+\end{equation*}
+
+La diferencia máxima entre las dos transformaciones aplicadas en el dominio común fue de 0,074 m. Este valor caracteriza el registro relativo entre planos y permite examinar la correspondencia de sus trazados; por sí solo no establece la exactitud absoluta del levantamiento. Las cotas asignadas a las curvas se conservaron junto con el origen de cada registro, diferenciando las elevaciones ancladas y las inferidas mediante la secuencia de nivelación.
+
+\tituloManual{Construcción y comprobación de la superficie}
+
+Se recuperaron 27\,428 registros de curvas, correspondientes a 17 niveles de elevación entre 2\,795 y 2\,875 m s. n. m., con una equidistancia de 5 m. A partir de estos registros se organizó una red irregular de triángulos (TIN) con 14\,070 vértices. La interpolación lineal dentro de cada triángulo permitió asignar una elevación a las estaciones de los ejes cuando existía soporte geométrico suficiente. Para ello, si un punto $p$ pertenece a un triángulo cuyos vértices poseen elevaciones $z_1$, $z_2$ y $z_3$, su elevación se calculó mediante:
+
+\begin{equation}
+z(p)=\lambda_1z_1+\lambda_2z_2+\lambda_3z_3,
+\qquad \lambda_1+\lambda_2+\lambda_3=1.
+\label{eq:b1-tin}
+\end{equation}
+
+Las magnitudes $\lambda_i$ son las coordenadas baricéntricas del punto respecto al triángulo, con valores no negativos dentro de este. Se limitaron las aristas de los triángulos útiles a 46 m y la distancia de soporte a las curvas a 18 m, de acuerdo con las restricciones del procesamiento. El conjunto resultante comprendió 26\,169 triángulos útiles de los 28\,115 inicialmente generados.
+
+\begin{figure}[htbp]
+\centering
+\caption{Curvas de nivel reconstruidas y dominio con soporte de la superficie TIN}
+\label{fig:b1-curvas}
+\includegraphics[width=0.92\linewidth]{figuras/bloque1/curvas_cobertura.pdf}
+\fuenteTabla{Elaboración propia a partir de Anddes (2026a, 2026c) y los registros de curvas y cobertura del procesamiento geométrico}
+\end{figure}
+
+La Figura~\ref{fig:b1-curvas} permite reconocer las zonas donde se dispuso de información geométrica suficiente para interpolar las elevaciones. Se calculó la proporción de cobertura de la envolvente mediante la relación entre el área con soporte de la superficie y el área total del dominio:
+
+\begin{equation}
+C_{\mathrm{TIN}}=100\frac{A_{\mathrm{soporte}}}{A_{\mathrm{envolvente}}}.
+\label{eq:b1-cobertura}
+\end{equation}
+
+Al sustituir los resultados del procesamiento geométrico:
+
+\begin{equation*}
+C_{\mathrm{TIN}}=100\frac{116921,64}{151969,95}=76,94\,\%.
+\end{equation*}
+
+La cobertura constituye una medida de disponibilidad de soporte de la interpolación, por lo que su complemento de 23,06\,\% identifica la porción del dominio en la que la superficie no dispone del mismo grado de respaldo geométrico. Para completar la representación conceptual se utilizaron superficies estimadas, conservando en las estaciones de cálculo una etiqueta relativa al origen de la elevación. En la Figura~\ref{fig:b1-superficies} se muestran ambas representaciones.
+
+\begin{figure}[htbp]
+\centering
+\caption{Representación de la superficie con soporte de nivelación y superficie complementada}
+\label{fig:b1-superficies}
+\includegraphics[width=\linewidth]{figuras/bloque1/superficies.jpg}
+\fuenteTabla{Elaboración propia. Capturas del modelo georreferenciado R04; las regiones complementadas corresponden a estimaciones geométricas}
+\end{figure}
+
+Con la finalidad de comprobar la coherencia de las elevaciones reconstruidas se compararon las estaciones disponibles del perfil interpolado con los registros de la base geométrica A. Se dispuso de 281 pares de elevaciones comparables de un conjunto de 452 estaciones examinadas. El indicador empleado fue la raíz del error cuadrático medio (RECM):
+
+\begin{equation}
+\mathrm{RECM}=\sqrt{\frac{1}{m}\sum_{j=1}^{m}(z_{j,\mathrm{TIN}}-z_{j,A})^2}.
+\label{eq:b1-recm}
+\end{equation}
+
+Donde $m$ es el número de pares comparables, $z_{j,\mathrm{TIN}}$ es la elevación interpolada y $z_{j,A}$ es la elevación de la estación registrada en la base A. Se obtuvo un RECM de 0,071 m y una diferencia absoluta máxima de 0,415 m. Dado que las fuentes de elevación comparten información de los planos del proyecto, esta comparación comprueba la consistencia de la reconstrucción, mas no corresponde a una validación mediante levantamiento independiente. La Tabla~\ref{tab:b1-topografia} sintetiza los indicadores del procesamiento.
+
+\input{tablas/bloque1/topografia}
+
+\apartadoInforme{Caracterización geométrica del sistema de colección}
+
+\tituloManual{Inventario y unidades de cálculo}
+
+La geometría de referencia se organizó inicialmente en 27 tramos equivalentes y 29 nodos principales, con 221 trazas de laterales representadas en planta. En el proceso de conciliación se integraron dos trazas consecutivas de un mismo lateral, L195 y L196, en una unidad hidráulica. De esta manera, la configuración R04 quedó constituida por 220 colectores laterales y 27 colectores o conducciones principales, conservándose los identificadores que vinculan los elementos con sus ejes de referencia.
+
+Se distinguió la unidad hidráulica empleada para el diseño de la subdivisión necesaria para el modelamiento numérico. Los 247 elementos hidráulicos representados se discretizaron en 4\,210 enlaces y 4\,212 nodos de cálculo. Esta subdivisión permite incorporar los cambios de pendiente, los empalmes y los aportes distribuidos sin considerar cada enlace como una tubería independiente del inventario. En la Figura~\ref{fig:b1-red} se muestra la configuración R04 por grupo de diámetro nominal.
+
+\begin{figure}[htbp]
+\centering
+\caption{Configuración en planta de los colectores laterales y principales de la red R04}
+\label{fig:b1-red}
+\includegraphics[width=0.95\linewidth]{figuras/bloque1/red_r04.pdf}
+\fuenteTabla{Elaboración propia a partir de las estaciones y diámetros de la configuración R04. Los conductos se representan mediante sus ejes, sin escala de sección transversal}
+\end{figure}
+
+La longitud horizontal de los colectores principales alcanzó 4\,294,276 m, mientras que los laterales sumaron 2\,164,995 m. La longitud desarrollada, que considera las diferencias de elevación entre estaciones, fue de 4\,324,616 m y 2\,170,906 m, respectivamente. Los grupos de elementos y sus longitudes se detallan en la Tabla~\ref{tab:b1-inventario}.
+
+\input{tablas/bloque1/inventario}
+
+\tituloManual{Cálculo de longitudes y pendientes}
+
+A partir de las coordenadas de cada estación se determinó la distancia horizontal de un segmento mediante la Ecuación~\ref{eq:b1-longitud-h}. Al incorporar las cotas de solera se obtuvo su longitud desarrollada, de acuerdo con la Ecuación~\ref{eq:b1-longitud-3d}.
+
+\begin{equation}
+L_{h,j}=\sqrt{(E_{j+1}-E_j)^2+(N_{j+1}-N_j)^2}.
+\label{eq:b1-longitud-h}
+\end{equation}
+\begin{equation}
+L_{3D,j}=\sqrt{L_{h,j}^{2}+(z_{j+1}-z_j)^2}.
+\label{eq:b1-longitud-3d}
+\end{equation}
+
+La longitud de cada elemento se obtuvo por sumatoria de sus segmentos. Para el cálculo de la pendiente longitudinal neta se empleó la diferencia de elevación entre los extremos de solera, dividida entre la longitud horizontal total:
+
+\begin{equation}
+S_{\mathrm{neta}}=\frac{z_i-z_f}{L_h};\qquad S_{\%}=100S_{\mathrm{neta}}.
+\label{eq:b1-pendiente}
+\end{equation}
+
+Como ejemplo, en el colector de descarga T026 se registraron una longitud horizontal de 208,877 m, una cota inicial de solera de 2\,797,193634 m y una cota final de 2\,796,057490 m. Aplicando la Ecuación~\ref{eq:b1-pendiente}, se tiene:
+
+\begin{equation*}
+S_{\%}=100\frac{2797,193634-2796,057490}{208,877441}=0,54393\,\%.
+\end{equation*}
+
+En un tramo de pendiente variable, este valor neto no reemplaza las pendientes locales para determinar la capacidad de conducción. Los segmentos individuales se utilizaron en el dimensionamiento posterior, puesto que una pendiente reducida en una parte del perfil puede condicionar el comportamiento del conjunto. En el caso de T026, la pendiente de la rasante conciliada es constante, mientras que en otros colectores la pendiente varía a lo largo de la trayectoria. La Tabla~\ref{tab:b1-geometria} presenta ejemplos representativos de las magnitudes calculadas.
+
+\input{tablas/bloque1/geometria}
+
+Las estaciones de los perfiles también conservan la procedencia de la superficie utilizada para estimar su relación con el apoyo. De las 1\,699 estaciones de colectores principales, 377 se asociaron a superficie de relleno estimada; en los laterales, 227 de las 2\,758 estaciones tuvieron esta procedencia. El resto se relacionó con la geometría base o con la nivelación, incluyendo los registros próximos al borde de la superficie tratados con tolerancia geométrica. La incorporación de estas elevaciones permitió completar el modelo espacial, aunque su compatibilidad constructiva se evalúa por separado en el diseño de rasantes.
+
+\apartadoInforme{Condiciones operacionales de diseño}
+
+La demanda de la red depende de la extensión que aporta solución, de la tasa de aplicación por unidad de superficie y de la proporción que efectivamente llega al sistema de colección. Para el caso principal se adoptó como superficie de cálculo el área contractual de 11,7 ha, considerando simultaneidad y recuperación unitarias. De esta forma, el diseño se evalúa frente a la aplicación simultánea de solución sobre la superficie normalizada, sin descontar retención o evaporación en el cálculo del caudal base.
+
+El informe técnico de Shahuindo registra tasas de aplicación de solución del orden de 8 a 10 L/(h\,m$^2$) para el proceso de lixiviación (Wafforn et al., 2022, tabla 17.1). Se utilizó una tasa de diseño de 11 L/(h\,m$^2$), que incorpora una demanda 10\,\% mayor respecto a la tasa nominal histórica de 10 L/(h\,m$^2$). Se consideraron además aportes adicionales de lluvia efectiva, diferenciados de la precipitación total. Los valores adicionales de 3 y 5 L/(h\,m$^2$) se utilizaron como escenarios de sensibilidad y no como intensidades asociadas a un periodo de retorno hidrológico determinado.
+
+\input{tablas/bloque1/operacion}
+
+La Tabla~\ref{tab:b1-operacion} distingue la situación de referencia de las condiciones adoptadas para la verificación. La base de diseño es común para los colectores principales y los laterales, con la finalidad de contabilizar cada contribución una sola vez. Para examinar los efectos de los niveles receptores y de la rugosidad, se mantuvo la demanda del escenario base, modificándose únicamente la condición hidráulica correspondiente en los modelos de simulación.
+
+\apartadoInforme{Parámetros y criterios hidráulicos adoptados}
+
+El dimensionamiento se planteó en dos niveles. En primer lugar, se evaluó la transmisión de solución por el sobrerrevestimiento hacia los colectores laterales mediante relaciones de filtración. En segundo lugar, se examinó la capacidad de las tuberías mediante las relaciones de conducción gravitacional, utilizando su diámetro interior y las pendientes disponibles. Esta distinción permite que la suficiencia de la tubería no sea interpretada como demostración de la suficiencia de la capa de captación.
+
+El plano de detalles establece un espesor de sobrerrevestimiento de 0,70 m en plataforma y 1,00 m en talud (Anddes, 2026b, nota 9). Como parámetro inicial de sensibilidad se empleó una conductividad hidráulica efectiva de $10^{-4}$ m/s. El cálculo considera que la transmisión de solución puede variar con las propiedades del medio granular, por lo que este valor se trata como una hipótesis de modelamiento y no como el resultado de un ensayo de la capa instalada. Para la evaluación de la carga sobre la geomembrana se adoptó un límite académico de 0,60 m, menor al espesor de sobrerrevestimiento considerado en plataforma.
+
+Para la conducción se adoptó $n=0,012$ s/m$^{1/3}$ como coeficiente de Manning y se evaluó una condición de mayor rugosidad con $n=0,015$ s/m$^{1/3}$. El cálculo de la capacidad se efectuó para un llenado admisible de 75\,\% del diámetro interior; la utilización de capacidad no debe exceder la unidad. De acuerdo con los fundamentos de conducción en superficie libre (Chow, 1959), la capacidad depende de las características de la sección mojada y de la pendiente de energía, que en el cálculo de flujo uniforme se aproxima mediante la pendiente longitudinal del conducto.
+
+\input{tablas/bloque1/criterios}
+
+Los indicadores de velocidad y margen complementan la verificación de capacidad. Se adoptó un intervalo de revisión de 0,60 a 3,00 m/s y se identificaron velocidades superiores a 5,00 m/s para revisión prioritaria. Asimismo, una reserva inferior al 10\,\% de la capacidad admisible constituye una alerta de margen reducido. Estos criterios son referencias de evaluación académica, no límites contractuales de aceptación del sistema minero. En la Tabla~\ref{tab:b1-criterios} se resumen los criterios que se aplican en el dimensionamiento y la verificación posterior.
+
+\seccionInforme{Determinación de los caudales de diseño}
+\label{sec:resultados-caudales}
+
+\apartadoInforme{Delimitación de las áreas tributarias}
+
+La determinación de caudales por tramo requirió asignar la superficie aportante a las unidades de captación de la red. Se partió de los contornos y de los ejes de colectores perforados recuperados de las bases geométricas A y B. El procedimiento consistió en distribuir el dominio según proximidad en planta a los tramos perforados y efectuar la comprobación del reparto mediante una malla de 2 m. Así, cada celda se asoció a una sola unidad receptora. Las superficies obtenidas constituyen áreas tributarias de cálculo y no delimitaciones de cuencas hidrogeológicas determinadas mediante mediciones de flujo subsuperficial.
+
+Para una posición horizontal $p$ dentro del dominio $\Omega$, la asignación geométrica se expresa como:
+
+\begin{equation}
+k(p)=\underset{k}{\operatorname{arg\,min}}\;d(p,\Gamma_k),
+\label{eq:b1-proximidad}
+\end{equation}
+
+Donde $\Gamma_k$ es el eje del colector perforado $k$ y $d(p,\Gamma_k)$ representa la distancia euclidiana mínima entre la posición y el eje. Esta operación permite distribuir la superficie sin duplicar áreas entre receptores; las superficies parciales de los laterales se incorporan dentro de las áreas ya asignadas a los colectores principales.
+
+\begin{figure}[htbp]
+\centering
+\caption{Asignación geométrica de áreas tributarias en la envolvente de referencia}
+\label{fig:b1-areas}
+\includegraphics[width=0.95\linewidth]{figuras/bloque1/areas_referencia.pdf}
+\fuenteTabla{Elaboración propia a partir de la delimitación geométrica previa y la red de referencia. La figura muestra la asignación inicial, anterior a las transferencias de aporte de R04}
+\end{figure}
+
+En la Figura~\ref{fig:b1-areas} se observa la distribución inicial de áreas por proximidad. El cálculo mediante malla produjo 151\,984 m$^2$ para la envolvente y 89\,460 m$^2$ para el dominio identificado como as-built en los insumos de geometría. El cálculo poligonal proporcionó 151\,969,95 y 89\,492,89 m$^2$, respectivamente. Para el reparto de referencia se conservaron las magnitudes de la base B, cuya superficie total discretizada de envolvente fue de 151\,968 m$^2$. La Tabla~\ref{tab:b1-areas-control} permite contrastar los tres registros de superficie.
+
+\input{tablas/bloque1/areas_control}
+
+La diferencia de superficie entre la malla de comprobación y la base B fue de 16 m$^2$ para la envolvente y de $-32$ m$^2$ para el dominio as-built. Estas diferencias representan menos de 0,04\,\% de las respectivas superficies globales. No obstante, la distribución individual puede presentar diferencias mayores, debido a la posición del límite de asignación con respecto a los ejes. Se mantuvo el reparto de B como condición inicial para conservar la trazabilidad de los aportes de la ingeniería de referencia.
+
+\tituloManual{Normalización de áreas al dominio contractual}
+
+El área de la envolvente gráfica excede la superficie contractual del sector. Para mantener la proporción de reparto entre tramos y, al mismo tiempo, trabajar con la extensión de diseño de 117\,000 m$^2$, se aplicó un factor de normalización común a las áreas locales de la base B:
+
+\begin{equation}
+f_A=\frac{A_{\mathrm{diseño}}}{\sum_{k=1}^{27}A_{k,\mathrm{ref}}};\qquad A_{k,0}=f_A A_{k,\mathrm{ref}}.
+\label{eq:b1-normalizacion}
+\end{equation}
+
+Siendo $A_{k,\mathrm{ref}}$ el área local de referencia del tramo $k$ y $A_{k,0}$ el área inicialmente normalizada. En consecuencia:
+
+\begin{equation*}
+f_A=\frac{117000}{151968}=0,769899\quad\text{(aprox.)}.
+\end{equation*}
+
+Para el tramo T001, cuya área local de referencia asciende a 25\,992 m$^2$, se obtuvo:
+
+\begin{equation*}
+A_{\mathrm{T001},0}=25992\left(\frac{117000}{151968}\right)=20011,21\ \mathrm{m^2}.
+\end{equation*}
+
+La misma operación se aplicó a las áreas de los restantes tramos. En el ajuste de los empalmes de la configuración R04 se modificó la asociación de seis laterales con sus colectores receptores. Las respectivas áreas se transfirieron entre los tramos de origen y destino sin modificar la superficie global normalizada. En la Tabla~\ref{tab:b1-transferencias} se presentan las transferencias realizadas.
+
+\input{tablas/bloque1/transferencias}
+
+De este modo, la suma de las áreas locales finales se mantuvo en 117\,000 m$^2$. Las seis reasignaciones involucraron 849,968 m$^2$, equivalentes a 2,597 L/s bajo la tasa base. Esta corrección modifica la distribución del aporte entre conductos, mas no la demanda total. Su sustento geométrico se examina posteriormente al establecer los empalmes y las rasantes de la configuración propuesta.
+
+\apartadoInforme{Determinación de la tasa de aplicación de solución}
+
+Para el cálculo del aporte que llega a la red se estableció una tasa efectiva expresada en litros por hora y metro cuadrado. La tasa de riego se afectó por los factores de simultaneidad y recuperación y se añadió el aporte efectivo de lluvia, cuando corresponde al escenario de análisis:
+
+\begin{equation}
+i_{\mathrm{ef}}=i_r f_s f_r+i_{\mathrm{ll,ef}}.
+\label{eq:b1-tasa}
+\end{equation}
+
+Donde $i_r$ es la tasa de aplicación de solución, $f_s$ el factor de simultaneidad, $f_r$ el factor de recuperación e $i_{\mathrm{ll,ef}}$ la tasa adicional de lluvia efectiva. Las tasas se expresan en L/(h\,m$^2$) y los factores son adimensionales. Para el escenario base:
+
+\begin{equation*}
+i_{\mathrm{ef}}=11(1,00)(1,00)+0=11\ \mathrm{L/(h\,m^2)}.
+\end{equation*}
+
+Al expresar esta magnitud en unidades de velocidad de infiltración equivalente, para su empleo posterior en el cálculo de filtración, se obtiene:
+
+\begin{equation}
+r=\frac{i_{\mathrm{ef}}}{3,6\times10^{6}}=\frac{11}{3,6\times10^{6}}
+=3,05556\times10^{-6}\ \mathrm{m/s}.
+\label{eq:b1-recarga}
+\end{equation}
+
+El factor de conversión incorpora los 3\,600 segundos de una hora y los 1\,000 litros de un metro cúbico. La tasa representa un aporte uniforme equivalente por área horizontal del dominio. Su uso como condición de recarga en el modelo de filtración se diferencia del caudal total que transporta cada colector.
+
+\apartadoInforme{Cálculo de los caudales de aporte}
+
+\tituloManual{Desarrollo mediante fórmulas matemáticas}
+
+Una vez determinada el área local y la tasa efectiva, el caudal de aporte por tramo se calculó mediante la Ecuación~\ref{eq:b1-aporte}:
+
+\begin{equation}
+Q_{k,\mathrm{local}}=\frac{i_{\mathrm{ef}} A_k}{3600}.
+\label{eq:b1-aporte}
+\end{equation}
+
+Donde $Q_{k,\mathrm{local}}$ se expresa en L/s, $A_k$ en m$^2$ e $i_{\mathrm{ef}}$ en L/(h\,m$^2$). Para el tramo T001, al sustituir el área normalizada obtenida en el apartado anterior, se tiene:
+
+\begin{equation*}
+Q_{\mathrm{T001,local}}=\frac{11(20011,212887)}{3600}=61,145373\ \mathrm{L/s}.
+\end{equation*}
+
+Se efectuó el mismo cálculo para la superficie parcial asignada a cada lateral. En el lateral L041, conectado al colector T005, el área parcial fue de 123,183828 m$^2$, por lo que su aporte corresponde a:
+
+\begin{equation*}
+Q_{\mathrm{L041}}=\frac{11(123,183828)}{3600}=0,376395\ \mathrm{L/s}.
+\end{equation*}
+
+El aporte del lateral L041 forma parte del caudal local asignado al colector T005. Para integrar los laterales como unidades explícitas de conducción se separó el aporte total local del colector en dos componentes: el captado por los laterales asociados y el aporte residual incorporado directamente al tramo. Esta separación se expresa mediante:
+
+\begin{equation}
+Q_{k,\mathrm{res}}=Q_{k,\mathrm{local}}-\sum_{j\in\mathcal{L}_k}Q_j,
+\label{eq:b1-residual}
+\end{equation}
+
+Donde $\mathcal{L}_k$ es el conjunto de laterales conectados al tramo $k$. Para T005 se identificaron ocho laterales (L038 a L045) con un aporte conjunto de 2,861 L/s. El aporte local del tramo es de 12,346 L/s; por tanto, al restar el aporte de los laterales se obtiene un residual de 9,485 L/s. El detalle de los aportes individuales se presenta en la Tabla~\ref{tab:b1-laterales-t005}.
+
+\input{tablas/bloque1/laterales_t005}
+
+La demanda residual se incorporó a los nodos de inicio de los tramos equivalentes y los aportes parciales se integraron en los nodos de los laterales. Esta representación permite evaluar la conducción de cada lateral y conservar el balance de caudal del sistema sin duplicar su aporte. El total de las áreas parciales de captación de los 220 laterales ascendió a 27\,408,402 m$^2$, correspondiente a 83,748 L/s. Por diferencia, el área residual fue de 89\,591,598 m$^2$, equivalente a 273,752 L/s. En la Tabla~\ref{tab:b1-balance-aportes} se muestra el resultado global.
+
+\input{tablas/bloque1/balance_aportes}
+
+\tituloManual{Desarrollo mediante hojas de cálculo}
+
+La aplicación sistemática de las ecuaciones de aporte a los 27 tramos permitió establecer los valores locales que ingresan a cada unidad de conducción. En la Tabla~\ref{tab:b1-aportes-tramos} se presentan las áreas finales, el aporte local, el aporte parcial de laterales y el aporte residual. Se incluyen los caudales acumulados obtenidos mediante el procedimiento de continuidad del apartado siguiente, de modo que la tabla sirva como insumo directo para el dimensionamiento hidráulico.
+
+\input{tablas/bloque1/aportes_tramos}
+
+Los tramos sin área local asignada pueden cumplir una función de transferencia, como ocurre en T026, que recibe el caudal procedente de la red oriental. En consecuencia, la ausencia de aporte local no implica ausencia de caudal de diseño. Esta distinción se conserva en el cálculo acumulado y en la determinación de diámetros.
+
+\apartadoInforme{Cálculo de los caudales acumulados}
+
+El caudal acumulado en un tramo se determinó a partir de los aportes locales y del caudal recibido de los conductos que confluyen aguas arriba. La red se representó mediante un grafo dirigido, ordenado de acuerdo con el sentido de conducción de la configuración candidata. Para un tramo $k$ con conjunto de tramos tributarios inmediatos $\mathcal{P}_k$, el caudal de diseño a la salida se expresa mediante:
+
+\begin{equation}
+Q_{k,d}=Q_{k,\mathrm{local}}+\sum_{j\in\mathcal{P}_k}Q_{j,d}.
+\label{eq:b1-acumulado}
+\end{equation}
+
+El procedimiento se efectuó siguiendo el orden de conectividad, desde los puntos de aporte hacia los receptores. En las uniones se verificó que los caudales recibidos se incorporen una sola vez en el tramo siguiente. Para ilustrar el cálculo, se seleccionó el nodo P450-02:3, al que llegan T012, T017 y T018 y del que parte T011. El tramo T011 también recibe un aporte local distribuido en su propio recorrido, de acuerdo con la Tabla~\ref{tab:b1-aportes-tramos}.
+
+\begin{figure}[htbp]
+\centering
+\caption{Acumulación de caudales en los tramos que confluyen hacia T011}
+\label{fig:b1-acumulacion}
+\includegraphics[width=0.9\linewidth]{figuras/bloque1/acumulacion.pdf}
+\fuenteTabla{Elaboración propia a partir de la conectividad y los caudales de diseño R04. Esquema de continuidad, sin escala}
+\end{figure}
+
+Aplicando la Ecuación~\ref{eq:b1-acumulado} a los valores indicados en la Figura~\ref{fig:b1-acumulacion}:
+
+\begin{equation*}
+\begin{aligned}
+Q_{\mathrm{T011},d}&=Q_{\mathrm{T012},d}+Q_{\mathrm{T017},d}+Q_{\mathrm{T018},d}+Q_{\mathrm{T011,local}}\\
+&=126,553419+64,231812+0+2,032533\\
+&=192,817764\ \mathrm{L/s}.
+\end{aligned}
+\end{equation*}
+
+El cálculo expresa el caudal acumulado de diseño a la salida del tramo, antes de considerar el almacenamiento y las posibles restricciones hidráulicas de las simulaciones dinámicas. La red principal posee dos componentes de descarga, correspondientes a los extremos occidental y oriental. Para el primero, el tramo de entrega equivalente T013 concentra el caudal acumulado de 308,945041 L/s; para el segundo, T026 conduce 48,554959 L/s. Estos valores constituyen las demandas de entrega utilizadas en el dimensionamiento.
+
+\apartadoInforme{Balance hidráulico y escenarios de demanda}
+
+\tituloManual{Comprobación del balance de diseño}
+
+El balance de la demanda se verificó mediante la igualdad entre la sumatoria de los aportes locales y la sumatoria de los caudales de diseño en los dos receptores. Para una red sin pérdidas consideradas en la acumulación algebraica, se tiene:
+
+\begin{equation}
+\sum_{k=1}^{27}Q_{k,\mathrm{local}}=Q_{\mathrm{oeste},d}+Q_{\mathrm{este},d}.
+\label{eq:b1-balance}
+\end{equation}
+
+El caudal total de diseño se obtiene directamente del área contractual normalizada:
+
+\begin{equation*}
+Q_{\mathrm{total},d}=\frac{117000(11)}{3600}=357,50\ \mathrm{L/s}.
+\end{equation*}
+
+A partir de la acumulación por tramos:
+
+\begin{equation*}
+Q_{\mathrm{total},d}=308,945041+48,554959=357,500000\ \mathrm{L/s}.
+\end{equation*}
+
+La distribución de la demanda corresponde a 86,418\,\% hacia el receptor occidental y 13,582\,\% hacia el oriental. El cierre algebraico confirma que la asignación y acumulación de aportes conserva la demanda total, incluidos los aportes parciales de laterales. La Tabla~\ref{tab:b1-descargas} resume los caudales y las cotas conceptuales de los extremos de la configuración R04.
+
+\input{tablas/bloque1/descargas}
+
+El receptor occidental se definió como condición de entrega conceptual, mientras que el extremo oriental se identificó en la planta de ingeniería. Las cotas de entrega corresponden a las rasantes conciliadas del modelo. El balance obtenido se refiere a las demandas que deben ser conducidas hacia estos receptores y no implica que el sistema evacúe necesariamente dichos caudales bajo cualquier nivel hidráulico exterior. La verificación de la descarga efectiva corresponde al modelamiento de onda dinámica.
+
+\tituloManual{Evaluación de escenarios de demanda}
+
+Para determinar el efecto de las condiciones operacionales se calcularon escenarios con diferentes tasas de aplicación, manteniendo la superficie de diseño. Se consideraron las tasas históricas de 8 y 10 L/(h\,m$^2$), la tasa de diseño de 11 L/(h\,m$^2$) y los aportes efectivos adicionales de 1, 3 y 5 L/(h\,m$^2$). Se calcularon también condiciones alternativas de simultaneidad y recuperación para reconocer la dependencia de la demanda respecto a los supuestos de operación. La Tabla~\ref{tab:b1-demanda} presenta las magnitudes obtenidas.
+
+\input{tablas/bloque1/demanda}
+
+\begin{figure}[htbp]
+\centering
+\caption{Variación de la demanda hidráulica respecto a la tasa efectiva de aplicación de solución}
+\label{fig:b1-demanda}
+\includegraphics[width=0.9\linewidth]{figuras/bloque1/demanda.pdf}
+\fuenteTabla{Elaboración propia mediante la Ecuación~\ref{eq:b1-aporte}, considerando un área de 117\,000 m$^2$}
+\end{figure}
+
+Como se aprecia en la Figura~\ref{fig:b1-demanda}, con una superficie constante, la demanda varía linealmente con la tasa efectiva. El incremento de 3 L/(h\,m$^2$) respecto de la tasa base genera un caudal adicional de 97,50 L/s, mientras que el incremento de 5 L/(h\,m$^2$) genera 162,50 L/s adicionales. Los caudales de 455,00 y 520,00 L/s constituyen las demandas de los escenarios LL3 y LL5 utilizados posteriormente en la evaluación dinámica. Las condiciones H075, H100, H150 y N015 conservan la demanda de 357,50 L/s, modificándose el nivel receptor o la rugosidad según corresponda.
+
+Se examinó, además, el efecto de utilizar las superficies alternativas registradas en la base de referencia. Para ello se mantuvo la tasa de 11 L/(h\,m$^2$) y se aplicó la relación de aporte sobre cada superficie. Estos valores expresan escalas de demanda y no superficies de riego simultáneo comprobadas durante la operación.
+
+\input{tablas/bloque1/superficies_demanda}
+
+La determinación de los caudales permite establecer la entrada hidráulica para el dimensionamiento de los elementos de captación y conducción. Se obtuvo una demanda de referencia de 357,50 L/s, con una distribución exclusiva de las áreas tributarias y un balance acumulado en los dos receptores de la red candidata. A partir de estos caudales se desarrollan los cálculos de captación y conducción, considerando las propiedades del material drenante, las dimensiones interiores de las tuberías y las pendientes de sus perfiles.
