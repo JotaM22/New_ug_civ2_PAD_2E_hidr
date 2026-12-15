@@ -1,0 +1,710 @@
+\seccionInforme{Diseño hidráulico del sistema de captación de solución}
+\label{sec:resultados-captacion}
+
+\apartadoInforme{Análisis preliminar del sistema de captación}
+
+La demanda de 357,50 L/s obtenida en el apartado anterior corresponde al aporte que se asignó al conjunto de la red. Para establecer las dimensiones de los elementos de captación se analizó, en primera instancia, la transferencia de solución a través del sobrerrevestimiento y su ingreso a los colectores laterales. El transporte posterior dentro de estos conductos constituye un proceso distinto: depende de su sección interior, pendiente y caudal acumulado. Por ello, la evaluación de la captación se realizó en tres etapas, correspondientes a la filtración en el medio granular, la capacidad de ingreso por las perforaciones y la conducción longitudinal en la tubería.
+
+De acuerdo con Majdi et al. (2007), el funcionamiento de un sistema de drenaje en una pila de lixiviación depende de la capacidad de evacuar los aportes sin producir una acumulación excesiva de solución sobre el revestimiento. Lupo (2010) relaciona esta condición con el diseño del sistema de impermeabilización y drenaje. En el caso de estudio, la geometría de referencia comprende laterales perforados DN 100 y un espaciamiento máximo de 11 m. El plano de detalles establece espesores de sobrerrevestimiento de 0,70 m en plataforma y 1,00 m en taludes (Anddes, 2026b). A partir de estos datos se definieron las condiciones de cálculo de la Tabla~\ref{tab:b2-capas}.
+
+\input{tablas/bloque2/capas}
+
+La Figura~\ref{fig:b2-captacion} representa la sección conceptual correspondiente al detalle C. El suelo de baja permeabilidad se encuentra debajo de la geomembrana, mientras que el sobrerrevestimiento drenante y los colectores de solución se disponen sobre esta. Los detalles A y B contemplan una configuración con revestimiento geosintético de arcilla (GCL), cuya aplicación se diferencia del detalle con suelo de baja permeabilidad. De esta manera, el espesor de ambos sistemas de revestimiento no se acumula indiscriminadamente en las cotas de cálculo.
+
+\begin{figure}[htbp]
+\centering
+\caption{Sección conceptual del sistema de captación sobre el revestimiento}
+\label{fig:b2-captacion}
+\includegraphics[width=.96\linewidth]{figuras/bloque2/seccion_captacion.pdf}
+\fuenteTabla{Elaboración propia a partir de Anddes (2026b), detalle C; esquema sin escala}
+\end{figure}
+
+Se adoptó una conductividad hidráulica efectiva inicial de $10^{-4}$ m/s. Este orden de magnitud corresponde al valor registrado en la memoria documental para la matriz granular menor de 19 mm de la especificación técnica SPT-0002 R2 (Anddes, 2025, anexo D, tabla 3.8, según el registro documental de la memoria de referencia). En el análisis se trató como parámetro de sensibilidad, pues la conductividad del conjunto colocado depende también de la granulometría integral, densidad, deformación y posibles obstrucciones. El criterio de presión sobre la geomembrana se fijó en 0,60 m de columna de solución, con una condición adicional de permanencia de la superficie libre por debajo del espesor drenante. Ambos controles se aplicaron separadamente. Así, una presión inferior a 0,60 m no garantiza por sí misma que la superficie libre permanezca dentro del estrato en una sección inclinada.
+
+\apartadoInforme{Desarrollo matemático del flujo a través del sobrerrevestimiento}
+
+\tituloManual{Relación entre conductividad, recarga y altura hidráulica}
+
+Para el desarrollo preliminar se consideró una sección horizontal repetitiva entre dos laterales, con recarga uniforme y medio granular homogéneo e isótropo. El flujo saturado en un medio poroso se describe mediante la ley de Darcy (Heath, 1983). La componente de descarga específica en la dirección del flujo es proporcional al gradiente de carga hidráulica y a la conductividad del medio:
+
+\begin{equation}
+\boldsymbol{v}_D=-K\nabla H,\qquad H=z+\frac{p}{\rho g}.
+\label{eq:b2-darcy}
+\end{equation}
+
+Donde $\boldsymbol{v}_D$ es la descarga específica (m/s), $K$ es la conductividad hidráulica (m/s), $H$ es la carga hidráulica (m), $z$ es la elevación (m), $p$ es la presión manométrica (Pa), $\rho$ es la densidad del fluido (kg/m$^3$) y $g$ es la aceleración de la gravedad (m/s$^2$). En la aproximación de Dupuit se desprecia la componente vertical del gradiente en el interior de la zona saturada; con ello, el flujo horizontal por unidad de ancho resulta:
+
+\begin{equation}
+q_x=-Kh\frac{dh}{dx}.
+\label{eq:b2-dupuitq}
+\end{equation}
+
+La variable $h$ representa el espesor saturado sobre la base impermeable (m), $x$ es la distancia horizontal entre drenes (m) y $q_x$ expresa caudal por unidad de ancho (m$^2$/s). Se diferenció esta última variable de la recarga superficial $r$, expresada en m/s. Para la recarga base de 11 L/(h m$^2$) se obtuvo:
+
+\begin{equation*}
+r=\frac{11\times10^{-3}}{3\,600}=3,05556\times10^{-6}\ \mathrm{m/s}.
+\end{equation*}
+
+En régimen estacionario, la continuidad del aporte distribuido conduce a $dq_x/dx=r$. Por simetría, el flujo horizontal en el punto medio del espaciamiento es nulo. Si $s$ es la distancia entre drenes y la carga de ambos extremos es $h_d$, se tiene:
+
+\begin{equation}
+q_x=r\left(x-\frac{s}{2}\right),\qquad
+Kh\frac{dh}{dx}=r\left(\frac{s}{2}-x\right).
+\label{eq:b2-continuidad-dupuit}
+\end{equation}
+
+Integrando la segunda expresión desde el borde drenante, donde $x=0$ y $h=h_d$, se obtuvo la distribución del espesor saturado y su valor máximo en el centro de la sección:
+
+\begin{equation}
+h(x)=\sqrt{h_d^2+\frac{r}{K}x(s-x)},\qquad
+h_{max}=\sqrt{h_d^2+\frac{r}{K}\left(\frac{s}{2}\right)^2}.
+\label{eq:b2-hmax}
+\end{equation}
+
+La Figura~\ref{fig:b2-dupuit} permite distinguir las variables utilizadas en la expresión anterior. La curva corresponde a una sección horizontal calculada con $K=3\times10^{-4}$ m/s y recarga base. En esta representación se idealizó el dren como una frontera con carga hidráulica determinada; su geometría circular se estudió posteriormente para el cálculo longitudinal del conducto.
+
+\begin{figure}[htbp]
+\centering
+\caption{Variables y distribución de altura saturada en la aproximación de Dupuit}
+\label{fig:b2-dupuit}
+\includegraphics[width=.96\linewidth]{figuras/bloque2/darcy_geometria.pdf}
+\fuenteTabla{Elaboración propia mediante la Ecuación~\ref{eq:b2-hmax}; sección horizontal idealizada, $s=11$ m, $h_d=0,086$ m}
+\end{figure}
+
+\tituloManual{Cálculo de la altura máxima para el espaciamiento de referencia}
+
+Para establecer la carga de drenaje inicial se utilizó la diferencia entre los radios exterior e interior de la tubería DN 100, bajo la hipótesis de apoyo directo sobre la geomembrana, más el tirante correspondiente al criterio de llenado. Con $D_e=0,120$ m y $D_i=0,104$ m, esta carga resulta:
+
+\begin{equation*}
+h_d=\frac{0,120-0,104}{2}+0,75(0,104)=0,086\ \mathrm{m}.
+\end{equation*}
+
+Al sustituir $s=11$ m, $K=10^{-4}$ m/s y la recarga efectiva en la Ecuación~\ref{eq:b2-hmax}, se obtiene:
+
+\begin{equation*}
+\begin{aligned}
+h_{max}&=\sqrt{0,086^2+\frac{3,05556\times10^{-6}}{10^{-4}}(5,5)^2}\\
+&=0,965\ \mathrm{m}.
+\end{aligned}
+\end{equation*}
+
+El resultado supera en aproximadamente 0,365 m el criterio de carga y en 0,265 m el espesor drenante de plataforma. La solución analítica indica, en consecuencia, que la combinación de conductividad y espaciamiento de este caso no permite mantener el régimen de superficie libre dentro de la capa de 0,70 m. El valor calculado no representa un nivel físico observado por encima de dicha capa, pues en esa condición se requeriría ampliar el dominio del modelo a los materiales suprayacentes.
+
+\tituloManual{Determinación analítica del espaciamiento y la conductividad requeridos}
+
+Para una carga admisible $h_{lim}$ superior a la carga drenante, se despejó el espaciamiento máximo y, de manera inversa, la conductividad requerida para conservar una separación dada:
+
+\begin{equation}
+s_{max}=2\sqrt{\frac{K(h_{lim}^{2}-h_d^{2})}{r}},\qquad
+K_{req}=\frac{rs^2}{4(h_{lim}^{2}-h_d^{2})}.
+\label{eq:b2-smax}
+\end{equation}
+
+En las condiciones iniciales, el espaciamiento máximo resultó:
+
+\begin{equation*}
+\begin{aligned}
+s_{max}&=2\sqrt{\frac{10^{-4}(0,60^2-0,086^2)}{3,05556\times10^{-6}}}\\
+&=6,794\ \mathrm{m},\\
+K_{req}(11\ \mathrm{m})&=\frac{(3,05556\times10^{-6})(11)^2}{4(0,60^2-0,086^2)}\\
+&=2,621\times10^{-4}\ \mathrm{m/s}.
+\end{aligned}
+\end{equation*}
+
+En la Tabla~\ref{tab:b2-darcy_analitico} se presentan los resultados obtenidos al variar la conductividad del medio. Los valores de espaciamiento superiores a 11 m se interpretan como capacidad teórica de la sección estudiada, sin ampliar por ello la separación máxima contemplada en la ingeniería de referencia. La relación entre $s$ y $K$ es de raíz cuadrada; incrementar el espaciamiento demanda una conductividad proporcional al cuadrado de dicho incremento, para una misma carga máxima y recarga.
+
+\input{tablas/bloque2/darcy_analitico}
+
+\apartadoInforme{Modelamiento numérico bidimensional de la filtración}
+
+\tituloManual{Dominio, fronteras y discretización}
+
+Para complementar la aproximación analítica se desarrolló un modelo bidimensional de flujo estacionario saturado con superficie libre. En este modelo se mantuvo la distribución de recarga, pero se resolvieron las componentes horizontal y vertical de la descarga específica. El fundamento corresponde a la continuidad de flujo y a la ley de Darcy en el dominio saturado $\Omega$ (Heath, 1983):
+
+\begin{equation}
+\nabla\cdot(K\nabla H)=0\quad\mathrm{en}\ \Omega.
+\label{eq:b2-fem}
+\end{equation}
+
+Se estableció una frontera impermeable en la base, una carga prescrita en la frontera de drenaje y un aporte vertical sobre la superficie libre. En la sección horizontal se utilizó la mitad del espaciamiento, aplicando una frontera de simetría en el centro. Para las secciones inclinadas se empleó el espaciamiento completo, debido a que las elevaciones de los extremos son diferentes y la distribución de captación entre ambos drenes deja de ser simétrica.
+
+El dominio se discretizó mediante elementos triangulares lineales. La malla se construyó con divisiones horizontales concentradas en las proximidades de las fronteras drenantes y divisiones verticales proporcionales al espesor saturado. La Figura~\ref{fig:b2-malla} presenta la malla del caso inicial con espaciamiento de 6 m, $K=10^{-4}$ m/s y tamaño nominal horizontal de 0,10 m, que comprende 720 elementos triangulares. La superficie libre se actualizó durante el proceso de solución; en consecuencia, la posición de los nodos verticales dependió de la altura saturada obtenida en cada iteración.
+
+\begin{figure}[htbp]
+\centering
+\caption{Discretización y condiciones de frontera del modelo bidimensional de filtración}
+\label{fig:b2-malla}
+\includegraphics[width=\linewidth]{figuras/bloque2/malla_original.jpg}
+\fuenteTabla{Elaboración propia; evidencia del modelo Darcy 2D de la etapa de cálculo de filtración}
+\end{figure}
+
+Mediante el método de elementos finitos, la forma débil de la ecuación de continuidad se expresa utilizando funciones de prueba $w$ que se anulan en la frontera de carga prescrita. Si la descarga entrante sobre la superficie libre es $r$ por unidad de longitud horizontal, el sistema se formuló como:
+
+\begin{equation}
+\int_{\Omega}K\nabla w\cdot\nabla H\,d\Omega
+=\int_{\Gamma_r}w r\,dx.
+\label{eq:b2-formadebil}
+\end{equation}
+
+En cada triángulo se emplearon funciones de interpolación lineales $N_i$. Los coeficientes de la matriz elemental y el término de recarga resultan:
+
+\begin{equation}
+K^{(e)}_{ij}=K\int_{\Omega_e}\nabla N_i\cdot\nabla N_j\,d\Omega,
+\qquad b^{(e)}_i=\int_{\Gamma_r\cap\Omega_e}rN_i\,dx.
+\label{eq:b2-elemento}
+\end{equation}
+
+El ensamblaje de las matrices elementales permitió resolver el sistema de ecuaciones para las cargas nodales. Se impuso la condición $H=z$ en la superficie libre, donde la presión manométrica es nula, mediante un proceso iterativo de actualización de la malla. Las reacciones de las fronteras de carga prescrita se utilizaron para calcular el caudal captado. Se controló la convergencia con un residuo máximo de superficie libre inferior a $2\times10^{-6}$ m y un error absoluto de masa inferior a 1\% como condición de aceptación.
+
+\tituloManual{Balance de masa y refinamiento espacial}
+
+El error de masa se determinó a partir de la recarga de la sección completa y el flujo captado en ambos extremos:
+
+\begin{equation}
+e_m=100\frac{q_{izq}+q_{der}-rs}{rs}.
+\label{eq:b2-balance-darcy}
+\end{equation}
+
+Donde los caudales $q_{izq}$ y $q_{der}$ se expresan por unidad de longitud del lateral. Para la separación de 11 m y la tasa de 11 L/(h m$^2$), la recarga por metro lineal de sección es 0,033611 L/s/m. El resultado para el caso simétrico fue de aproximadamente 0,016806 L/s/m por cada extremo. El cálculo preservó la continuidad del volumen de solución dentro de la precisión numérica del modelo.
+
+Con la finalidad de determinar la sensibilidad a la discretización, se compararon tamaños horizontales nominales de malla de 0,10 m, 0,05 m y 0,025 m, con 12, 20 y 32 divisiones verticales, respectivamente. En la Tabla~\ref{tab:b2-malla} se muestran las alturas máximas de la superficie libre $h_f$ y la carga máxima de presión sobre la base $h_p$ obtenidas para las dos conductividades representativas.
+
+\input{tablas/bloque2/malla}
+
+El cambio de presión máxima entre las mallas de 0,05 y 0,025 m fue inferior a 0,002\% en ambos casos. Para $K=10^{-4}$ m/s, el modelo con malla de 0,05 m arrojó una carga máxima sobre el revestimiento de 0,960275 m y una altura de superficie libre de 0,975292 m. Para $K=3\times10^{-4}$ m/s, se obtuvieron 0,560740 m y 0,563618 m, respectivamente. El refinamiento mostró que la diferencia entre estos dos resultados se encuentra asociada a la modificación de la conductividad y no al tamaño de malla empleado. Se utilizó la malla de 0,05 m en las comprobaciones adicionales de espaciamiento.
+
+\tituloManual{Distribución de carga en plataforma y talud}
+
+En la Figura~\ref{fig:b2-presion} se presenta el campo de carga de presión correspondiente al caso horizontal de 11 m y $K=3\times10^{-4}$ m/s, con apertura nominal completa. La carga de presión máxima de este caso fue de 0,560738 m y la altura de la superficie libre de 0,563616 m. La carga de presión es el cociente $p/(\rho g)$ y se expresa en metros de solución. La variación del campo permite observar el efecto de la proximidad a la frontera drenante. Las líneas de corriente se obtuvieron de las componentes de descarga específica calculadas a partir de la solución de carga hidráulica.
+
+\begin{figure}[htbp]
+\centering
+\caption{Distribución de carga de presión en la sección horizontal de filtración}
+\label{fig:b2-presion}
+\includegraphics[width=\linewidth]{figuras/bloque2/presion_original.jpg}
+\fuenteTabla{Elaboración propia; campo del modelo Darcy 2D de la etapa inicial de filtración. Plataforma horizontal, $s=11$ m y $K=3\times10^{-4}$ m/s}
+\end{figure}
+
+Se estudió también una sección de talud con pendiente de 5\%, espesor de 1,00 m y conductividad de $3\times10^{-4}$ m/s. Al utilizar la sección completa se obtuvo una distribución de caudales de aproximadamente 0,02337 y 0,01024 L/s/m hacia el dren inferior y superior, respectivamente, para el caso de apertura efectiva de 10\%. La suma de ambos aportes coincide con la recarga de 0,03361 L/s/m. La diferencia de captación entre los extremos se explica por la diferencia de sus cotas de carga, la cual modifica la ubicación de la zona de separación del flujo. En la Figura~\ref{fig:b2-talud} se muestra el caso de talud con drenaje ideal, utilizado como contraste geométrico; en dicho caso los aportes a los extremos fueron 0,023354 y 0,010258 L/s/m y la carga máxima sobre la base fue de 0,553245 m. En la variante de apertura reducida, la presión máxima fue de 0,553925 m.
+
+\begin{figure}[htbp]
+\centering
+\caption{Distribución de presión y dirección del flujo en una sección inclinada al 5\%}
+\label{fig:b2-talud}
+\includegraphics[width=\linewidth]{figuras/bloque2/talud_original.jpg}
+\fuenteTabla{Elaboración propia; caso de drenaje ideal con $s=11$ m, $K=3\times10^{-4}$ m/s y recarga de 11 L/(h m$^2$)}
+\end{figure}
+
+En total, la etapa inicial comprendió 100 casos de filtración, de los cuales 96 convergieron y 68 satisficieron conjuntamente los criterios de presión, espesor y balance. Los cuatro casos sin convergencia correspondieron al extremo inferior de conductividad estudiado; sus valores finales de carga no se utilizaron como soluciones válidas. Además de estos 100 casos, se realizaron los nueve ensayos de refinamiento espacial y las búsquedas de umbrales. Se efectuaron luego 12 comprobaciones complementarias con mayor carga de drenaje. Estos casos amplían el dominio de análisis sin constituir un acoplamiento hidráulico simultáneo entre la red R04 y el medio poroso.
+
+\apartadoInforme{Determinación del espaciamiento entre colectores laterales}
+
+Los valores analíticos fueron contrastados con los espaciamientos límite obtenidos mediante búsqueda numérica del valor de separación que produce una carga de presión cercana a 0,60 m, conservando la condición de espesor. La Tabla~\ref{tab:b2-darcy_limite} muestra los resultados para dos conductividades y dos tasas de aporte. En este cálculo se mantuvo la carga drenante inicial de 0,086 m.
+
+\input{tablas/bloque2/darcy_limite}
+
+Para el caso de $10^{-4}$ m/s y recarga de 11 L/(h m$^2$), la aproximación numérica produjo un espaciamiento de 6,829 m frente a 6,794 m de la aproximación analítica. La diferencia relativa es del orden de 0,52\%. Para conservar 11 m, el umbral numérico de conductividad fue $2,611\times10^{-4}$ m/s, en comparación con $2,621\times10^{-4}$ m/s obtenido de la Ecuación~\ref{eq:b2-smax}. Ambos métodos permiten establecer el orden de magnitud del parámetro requerido, aunque la diferencia de hipótesis impide considerarlos soluciones idénticas.
+
+\tituloManual{Comprobación con una carga de drenaje más desfavorable}
+
+Se examinó adicionalmente una carga de drenaje de 0,149 m, valor referencial del análisis hidráulico de la alternativa B previa a R04. En estas comprobaciones se incluyó una reducción al 10\% del área efectiva de las perforaciones, con la finalidad de representar un escenario desfavorable de ingreso. El caso adoptado no corresponde a una medición de la carga real sobre la geomembrana. Los resultados se presentan en la Tabla~\ref{tab:b2-darcy_cierre}.
+
+\input{tablas/bloque2/darcy_cierre}
+
+Las doce soluciones complementarias convergieron. En la combinación más desfavorable de apertura, el caso con conductividad de $3\times10^{-4}$ m/s, espaciamiento de 11 m y recarga de 11 L/(h m$^2$) produjo una carga máxima de presión de 0,5748 m y un espesor saturado de 0,5777 m. Al elevar el aporte a 16 L/(h m$^2$), el caso con conductividad de $4\times10^{-4}$ m/s se situó prácticamente en el límite de presión adoptado (0,5996 m); con $5\times10^{-4}$ m/s la presión se redujo a 0,5411 m.
+
+La Figura~\ref{fig:b2-espaciamiento} integra las curvas analíticas y los casos numéricos de comprobación, diferenciando las tasas de 11 y 16 L/(h m$^2$) y las conductividades estudiadas. Se debe observar que la aproximación analítica presentada utiliza la altura de la superficie libre, mientras que los puntos del modelo numérico corresponden a presión máxima sobre el revestimiento. En condiciones de flujo predominantemente horizontal ambas magnitudes son próximas; su diferencia se conserva en la interpretación de resultados.
+
+\begin{figure}[htbp]
+\centering
+\caption{Sensibilidad de la altura hidráulica al espaciamiento y la conductividad efectiva}
+\label{fig:b2-espaciamiento}
+\includegraphics[width=\linewidth]{figuras/bloque2/espaciamiento.pdf}
+\fuenteTabla{Elaboración propia mediante la aproximación analítica y los casos de cierre Darcy 2D; carga de drenaje referencial de 0,149 m}
+\end{figure}
+
+En atención a estos resultados, se conservó el espaciamiento máximo de referencia de 11 m en la configuración R04 como alternativa condicionada a una conductividad efectiva objetivo de $3\times10^{-4}$ m/s bajo la recarga base y de $5\times10^{-4}$ m/s para la condición de 16 L/(h m$^2$) examinada. Si el medio granular únicamente alcanza $10^{-4}$ m/s de conductividad efectiva, las comprobaciones complementarias sustentan separaciones de 6 m para el aporte base y 5 m para el aporte de 16 L/(h m$^2$). Estas separaciones constituyen alternativas calculadas, cuya materialización exigiría redistribuir los laterales, las áreas tributarias y los empalmes. La configuración R04 conserva los ejes conciliados descritos en el apartado anterior; las alternativas de menor espaciamiento no se incorporaron al trazado final evaluado.
+
+\apartadoInforme{Evaluación hidráulica de las perforaciones}
+
+El aporte lineal que recibe un colector interior en una distribución repetitiva de laterales se obtiene multiplicando la recarga superficial por el ancho tributario. Para un espaciamiento de 11 m se determinó:
+
+\begin{equation}
+q_{\ell}=rs,\qquad q_{\ell}=\frac{11(11)}{3600}=0,033611\ \mathrm{L/(s\,m)}.
+\label{eq:b2-qlineal}
+\end{equation}
+
+La capacidad de ingreso a través de las perforaciones se evaluó mediante una relación de orificio. Se adoptó un área abierta nominal por metro lineal de $a_o=0,002$ m$^2$/m para DN 100, equivalente a 20 cm$^2$/m, y un coeficiente de descarga $C_d=0,60$. El área abierta efectiva se representó como $a_e=f_o a_o$, siendo $f_o$ la fracción disponible para el flujo. Los parámetros representan una idealización de ingreso y se examinaron mediante sensibilidad, sin atribuirlos a una tubería instalada específica.
+
+\begin{equation}
+q_{\ell}=C_d a_e\sqrt{2g\Delta h_e},\qquad
+\Delta h_e=\frac{1}{2g}\left(\frac{q_{\ell}}{C_d f_o a_o}\right)^2.
+\label{eq:b2-orificio}
+\end{equation}
+
+La variable $\Delta h_e$ representa la carga adicional de entrada en metros. Se convirtió el aporte de la Ecuación~\ref{eq:b2-qlineal} a $3,3611\times10^{-5}$ m$^3$/s por metro de tubería. Para una apertura del 100\%, se obtuvo:
+
+\begin{equation*}
+\Delta h_e=\frac{1}{2(9,81)}\left(\frac{3,3611\times10^{-5}}{0,60(0,002)}\right)^2
+=3,999\times10^{-5}\ \mathrm{m}.
+\end{equation*}
+
+La pérdida de ingreso aumentó cuatro veces al reducir el área efectiva al 50\% y cien veces al reducirla al 10\%. La Tabla~\ref{tab:b2-perforaciones} y la Figura~\ref{fig:b2-perforaciones} presentan estos resultados. La carga calculada para la última condición es del orden de 0,004 m. El efecto de reducción de apertura se incorporó también a la condición drenante del modelo bidimensional, evitando adicionar nuevamente esa pérdida a los resultados numéricos de presión que ya la contienen.
+
+\input{tablas/bloque2/perforaciones}
+
+\begin{figure}[htbp]
+\centering
+\caption{Variación de la pérdida de entrada en función del área efectiva de perforaciones}
+\label{fig:b2-perforaciones}
+\includegraphics[width=.90\linewidth]{figuras/bloque2/perforaciones.pdf}
+\fuenteTabla{Elaboración propia; cálculo de orificio para DN 100, $s=11$ m y aporte de 11 L/(h m$^2$). Escala logarítmica vertical}
+\end{figure}
+
+El análisis de perforaciones permite evaluar la pérdida localizada idealizada de ingreso; la conductividad del sobrerrevestimiento interviene independientemente en el traslado de la solución hasta estas aberturas. La selección del conducto requiere, además del área abierta, comprobar que la distribución de perforaciones, las propiedades mecánicas y los accesorios sean adecuados para la carga de la pila y las condiciones químicas de servicio. Estos aspectos delimitan el alcance del dimensionamiento hidráulico desarrollado.
+
+\apartadoInforme{Dimensionamiento hidráulico de los colectores laterales}
+
+Se dimensionó la sección de los laterales en función del caudal de aporte obtenido para cada área parcial. El cálculo se efectuó mediante la ecuación de Manning para flujo gravitacional a sección parcialmente llena (Chow, 1959), tomando el diámetro interior de cálculo y la pendiente horizontal de los segmentos de la rasante. Se adoptó $n=0,012$ y se estableció una condición de llenado admisible de 75\% del diámetro interior. En la Tabla~\ref{tab:b2-tuberias} se muestran las dimensiones interiores y exteriores consideradas en las distintas etapas del dimensionamiento. El diámetro nominal constituye la designación comercial; la capacidad se calcula con el diámetro interior.
+
+\input{tablas/bloque2/tuberias}
+
+\tituloManual{Cálculo representativo del lateral L041}
+
+El lateral L041 recibe un aporte de 0,376395 L/s a partir de un área parcial de 123,184 m$^2$, y entrega dicho caudal al colector T005. En la rasante conciliada presenta una longitud horizontal de 6,384 m y una pendiente mínima de 0,50\%. Se empleó DN 100 con diámetro interior de 0,104 m. Para el llenado admisible, el ángulo central mojado se determina como:
+
+\begin{equation*}
+\theta_{75}=2\arccos(1-2\times0,75)=4,188790\ \mathrm{rad}.
+\end{equation*}
+
+La sección de flujo $A$ y el perímetro mojado $P$ se calcularon para este ángulo. La aplicación de las expresiones geométricas de la sección circular produjo:
+
+\begin{equation*}
+\begin{aligned}
+A_{75}&=\frac{0,104^2}{8}(4,188790-\sin4,188790)=0,00683411\ \mathrm{m^2},\\
+P_{75}&=\frac{0,104(4,188790)}{2}=0,217817\ \mathrm{m},\\
+R_{h,75}&=\frac{0,00683411}{0,217817}=0,0313755\ \mathrm{m}.
+\end{aligned}
+\end{equation*}
+
+Con la pendiente de 0,005 m/m, el caudal admisible del segmento representativo resulta:
+
+\begin{equation*}
+\begin{aligned}
+Q_{adm}&=\frac{1}{0,012}(0,00683411)(0,0313755)^{2/3}(0,005)^{1/2}\\
+&=0,00400601\ \mathrm{m^3/s}.
+\end{aligned}
+\end{equation*}
+
+Por consiguiente, la capacidad admisible equivale a 4,006 L/s y la utilización del segmento de salida resulta $100(0,376395/4,006014)=9,40$\%. El margen de capacidad, calculado respecto de la capacidad admisible, es de 90,60\%. Al resolver la ecuación de Manning para el aporte de diseño se obtuvo un tirante normal de 0,02058 m, equivalente a 19,79\% de llenado; el área mojada para dicho tirante es 0,001191 m$^2$ y la velocidad correspondiente fue:
+
+\begin{equation*}
+V=\frac{0,000376395}{0,00119095}=0,316\ \mathrm{m/s}.
+\end{equation*}
+
+Este valor se encuentra por debajo de la banda de revisión de velocidad de 0,60 a 3,00 m/s, aun cuando el margen de conducción es amplio. Se conserva la sección DN 100 para el lateral, dado que el diseño debe considerar también la captación distribuida, las perforaciones y los requisitos de instalación. El resultado de velocidad permite identificar una condición de revisión de la acumulación de sólidos, cuyo comportamiento depende de la presencia y propiedades de los finos que alcancen el conducto.
+
+\apartadoInforme{Resultados consolidados del sistema de captación}
+
+Se aplicó el procedimiento de cálculo a los 220 laterales conciliados, distribuyendo sus aportes a lo largo de cada unidad en función de la longitud de sus segmentos. Se obtuvo una longitud horizontal conjunta de 2\,164,995 m y una demanda parcial de 83,747894 L/s, incluida en el balance general de la red. Los resultados de los laterales representativos se muestran en la Tabla~\ref{tab:b2-laterales}. En particular, L023 presenta el mayor aporte de salida, mientras que L198 presenta la mayor utilización local de capacidad y el mayor llenado normal. El lateral L157 conserva el trazado geométrico identificado, pero su aporte asignado resulta nulo en este reparto de áreas.
+
+\input{tablas/bloque2/laterales}
+
+Los 220 laterales DN 100 presentaron capacidad admisible suficiente en el cálculo uniforme del escenario base. La utilización máxima local fue de 17,62\%, equivalente a un margen mínimo de 82,38\%; el máximo llenado normal fue de 27,10\%. Se registraron 219 laterales con caudal positivo, de los cuales 124 presentan velocidades de salida inferiores a 0,60 m/s. De esta manera, el resultado de la evaluación de sección no elimina la necesidad de revisar la evacuación de finos y las condiciones de empalme. La Tabla~\ref{tab:b2-laterales_receptor} agrupa los resultados por colector receptor, conservando la trazabilidad de los aportes que se incorporarán en el cálculo de los colectores principales.
+
+\input{tablas/bloque2/laterales_receptor}
+
+El dimensionamiento de captación comprende, por tanto, dos condiciones complementarias: la conductividad efectiva requerida para conservar la separación de referencia y la capacidad de conducción de los laterales. En la configuración R04 se mantuvieron los laterales DN 100, con espaciamiento de referencia condicionado por el resultado de filtración. La suficiencia de su sección longitudinal se examinó inicialmente mediante flujo uniforme y se contrasta con los niveles de carga hidráulica en los empalmes durante la verificación de la red.
+
+\seccionInforme{Diseño hidráulico de los colectores principales}
+\label{sec:resultados-colectores}
+
+\apartadoInforme{Análisis preliminar}
+
+Los colectores principales reciben tanto los aportes distribuidos de sus propias áreas tributarias como los caudales provenientes de otros colectores y de los laterales conectados. En la representación equivalente se identificaron 27 tramos de conducción; la selección de sus diámetros se inició a partir de la ingeniería de referencia y de una rasante conciliada preliminar, identificada como G050. Esta primera geometría estableció un escenario reproducible para determinar la capacidad de los conductos a partir de los caudales acumulados y pendientes disponibles.
+
+El cálculo preliminar utilizó la demanda agregada de dicha etapa, sin los ajustes de áreas y los cambios de receptor introducidos posteriormente en R04. Al contrastar la demanda con la capacidad admisible, se identificaron cinco tramos en los cuales la sección inicial resultaba insuficiente. En la Tabla~\ref{tab:b2-preliminar} se presenta el cribado hidráulico de los tramos T011, T012, T013, T014 y T027. Estos valores corresponden a G050 y permiten justificar el desarrollo de alternativas de diámetro y pendiente; no se utilizan como resultados de la geometría final.
+
+\input{tablas/bloque2/preliminar}
+
+El colector T011, por ejemplo, reunía un aporte de 193,38 L/s frente a una capacidad calculada de 87,63 L/s para DN 300. Por su parte, T013 y T014 presentaban capacidades próximas a sus caudales de diseño, aunque inferiores a estos. En T027, el diámetro de referencia DN 100 debía conducir un aporte de 13,0515 L/s. Se evaluaron alternativas que permitieran aumentar la capacidad sin adoptar automáticamente un diámetro comercial de gran tamaño, considerando que la pendiente y el diámetro interior intervienen de manera conjunta en el dimensionamiento.
+
+\apartadoInforme{Desarrollo mediante fórmulas matemáticas}
+
+\tituloManual{Geometría hidráulica de la sección circular}
+
+La sección mojada depende de la profundidad de flujo $y$ respecto del diámetro interior $D_i$. En la Figura~\ref{fig:b2-manning} se representa la geometría correspondiente al criterio de diseño de 75\% de llenado. El ángulo $\theta$ comprende el arco mojado de la circunferencia interior y se expresa en radianes. Las magnitudes geométricas se determinaron mediante las siguientes relaciones:
+
+\begin{equation}
+f=\frac{y}{D_i},\qquad \theta=2\arccos(1-2f).
+\label{eq:b2-theta}
+\end{equation}
+
+\begin{equation}
+A=\frac{D_i^2}{8}(\theta-\sin\theta),\qquad P=\frac{D_i\theta}{2},\qquad R_h=\frac{A}{P}.
+\label{eq:b2-geometria-manning}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\caption{Geometría de la sección circular parcialmente llena para un llenado de 75\%}
+\label{fig:b2-manning}
+\includegraphics[width=.93\linewidth]{figuras/bloque2/manning_seccion.pdf}
+\fuenteTabla{Elaboración propia a partir de las relaciones geométricas de la sección circular utilizadas en el cálculo de Manning}
+\end{figure}
+
+El ancho superficial $T$ y la profundidad hidráulica $d_h$ se emplearon para calcular el número de Froude. Se diferenció el radio hidráulico $R_h$ de la profundidad hidráulica $d_h$, pues el primero depende del perímetro mojado y la segunda del ancho de la superficie libre:
+
+\begin{equation}
+T=D_i\sin\left(\frac{\theta}{2}\right),\qquad d_h=\frac{A}{T},\qquad Fr=\frac{V}{\sqrt{gd_h}}.
+\label{eq:b2-froude}
+\end{equation}
+
+El número de Froude es aplicable a condiciones de superficie libre con área y ancho superficial positivos; cuando el conducto se encuentra vacío o completamente lleno pierde su interpretación como indicador de régimen de superficie libre. Para los conductos activos se utilizó como descriptor del régimen de flujo uniforme. La evaluación de velocidades y transiciones se complementa más adelante con el análisis de onda dinámica.
+
+\tituloManual{Caudal admisible y diámetro interior requerido}
+
+De acuerdo con Chow (1959), el caudal de flujo uniforme puede expresarse mediante la ecuación de Manning, que relaciona el área mojada, el radio hidráulico, la rugosidad y la pendiente de energía. En la condición uniforme se considera la pendiente de energía igual a la pendiente del conducto $S$. Se utilizaron las pendientes locales, calculadas con la distancia horizontal de los segmentos, como aproximación de diseño:
+
+\begin{equation}
+Q=\frac{A R_h^{2/3}S^{1/2}}{n},\qquad V=\frac{Q}{A}.
+\label{eq:b2-manning}
+\end{equation}
+
+Donde $Q$ se expresa en m$^3$/s, $A$ en m$^2$, $R_h$ en m, $V$ en m/s, $S$ en m/m y $n$ es el coeficiente de rugosidad de Manning. Para un llenado definido se introdujeron los coeficientes geométricos adimensionales $a$ y $b$, de modo que $A=aD_i^2$ y $R_h=bD_i$:
+
+\begin{equation}
+a=\frac{\theta-\sin\theta}{8},\qquad b=\frac{2a}{\theta}.
+\label{eq:b2-ab}
+\end{equation}
+
+Sustituyendo ambos coeficientes en la Ecuación~\ref{eq:b2-manning} se obtuvo una expresión directa para la capacidad admisible al 75\% y el diámetro mínimo teórico requerido para el caudal de diseño $Q_d$:
+
+\begin{equation}
+Q_{adm}=\frac{a b^{2/3}D_i^{8/3}S^{1/2}}{n},\qquad
+D_{req}=\left(\frac{nQ_d}{ab^{2/3}S^{1/2}}\right)^{3/8}.
+\label{eq:b2-dreq}
+\end{equation}
+
+Para $f=0,75$, los coeficientes $a$ y $b$ son aproximadamente 0,631852 y 0,301687. Estos valores se aplicaron en la evaluación de cada diámetro interior considerado, bajo los mismos criterios de llenado y rugosidad. Se calculó asimismo la pendiente requerida para satisfacer la demanda y, al imponer una reserva objetivo de 10\% de la capacidad, se obtuvo:
+
+\begin{equation}
+S_{req}=\left(\frac{nQ_d}{0,90\,ab^{2/3}D_i^{8/3}}\right)^2.
+\label{eq:b2-sreq}
+\end{equation}
+
+La reserva se expresa en relación con la capacidad admisible, no como porcentaje del caudal de diseño. Para la comparación de los resultados se definieron la utilización $U$, el margen $M$ y la capacidad remanente $\Delta Q$:
+
+\begin{equation}
+U=100\frac{Q_d}{Q_{adm}},\qquad M=100-U,\qquad \Delta Q=Q_{adm}-Q_d.
+\label{eq:b2-margen}
+\end{equation}
+
+La condición de diseño de 75\% es diferente de la profundidad correspondiente al caudal máximo de flujo uniforme en una sección circular. En efecto, la ecuación de Manning presenta una rama ascendente hasta una relación de llenado cercana a 0,938. Para determinar el tirante normal se utilizó la rama monótona comprendida entre cero y 0,938, mediante interpolación de 6\,001 valores de llenado. Cuando la demanda supera el caudal máximo de dicha rama, el tirante normal se considera indefinido para el caso evaluado. La Figura~\ref{fig:b2-curva} muestra la relación adimensional de caudal y llenado empleada para distinguir estas condiciones.
+
+\begin{figure}[htbp]
+\centering
+\caption{Relación de caudal normal y llenado de una tubería circular}
+\label{fig:b2-curva}
+\includegraphics[width=.94\linewidth]{figuras/bloque2/manning_curva.pdf}
+\fuenteTabla{Elaboración propia mediante la ecuación de Manning; caudal referido a la sección llena bajo igual pendiente y rugosidad}
+\end{figure}
+
+\apartadoInforme{Desarrollo del cálculo hidráulico de un tramo representativo}
+
+\tituloManual{Predimensionamiento inicial del colector T011}
+
+Se tomó como caso representativo el colector T011 debido a la magnitud del caudal acumulado y a su posición en una confluencia. En la etapa G050 se registraron 193,382 L/s de demanda, 0,731348\% de pendiente y un diámetro interior inicial de 0,308 m. Con $\theta_{75}=4,188790$ rad, se calcularon los parámetros de la sección al 75\%:
+
+\begin{equation*}
+\begin{aligned}
+A_{75}&=\frac{0,308^2}{8}(4,188790-\sin4,188790)=0,059940\ \mathrm{m^2},\\
+P_{75}&=\frac{0,308(4,188790)}{2}=0,645074\ \mathrm{m},\\
+R_{h,75}&=0,092920\ \mathrm{m}.
+\end{aligned}
+\end{equation*}
+
+La capacidad para la geometría preliminar resulta:
+
+\begin{equation*}
+Q_{adm}=\frac{0,059940(0,092920)^{2/3}\sqrt{0,00731348}}{0,012}
+=0,0876333\ \mathrm{m^3/s}.
+\end{equation*}
+
+El margen obtenido fue $100(1-193,382/87,633)=-120,67$\%, correspondiente a un déficit de capacidad de 105,749 L/s. De acuerdo con la Ecuación~\ref{eq:b2-dreq}, el diámetro interior requerido para el caudal de la geometría G050 fue:
+
+\begin{equation*}
+D_{req}=\left[\frac{0,012(0,193382)}{0,631852(0,301687)^{2/3}\sqrt{0,00731348}}\right]^{3/8}
+=0,4144\ \mathrm{m}.
+\end{equation*}
+
+Se identificó DN 450, con diámetro interior de 0,459 m, como alternativa que supera el diámetro mínimo calculado. Esta selección se mantuvo durante la conciliación de R04. La pendiente resultante se evaluó nuevamente debido a que la modificación de los empalmes, las áreas asignadas y las cotas afecta el caudal y las condiciones de conducción.
+
+\tituloManual{Comprobación del segmento de salida de T011 en R04}
+
+Una vez conciliada la red, el caudal de salida de T011 fue de 192,817764 L/s. La pendiente neta del colector es 0,599303\%, mientras que su pendiente local mínima corresponde a 0,520632\%. El segmento de salida T011\_C0039 presenta una longitud horizontal de 2,971793 m y cotas de solera de 2800,713428 y 2800,697956 m s. n. m. Con ello se obtiene:
+
+\begin{equation*}
+S=\frac{2800,713428-2800,697956}{2,971793}=0,00520632.
+\end{equation*}
+
+Para $D_i=0,459$ m, las magnitudes geométricas al llenado de diseño son $A_{75}=0,133119$ m$^2$, $P_{75}=0,961327$ m y $R_{h,75}=0,138474$ m. El caudal admisible correspondiente al segmento es:
+
+\begin{equation*}
+\begin{aligned}
+Q_{adm}&=\frac{0,133119(0,138474)^{2/3}\sqrt{0,00520632}}{0,012}\\
+&=0,214242\ \mathrm{m^3/s}=214,242\ \mathrm{L/s},\\
+U&=100\frac{192,818}{214,242}=90,00\%,\\
+M&=100-90,00=10,00\%,\qquad \Delta Q=21,424\ \mathrm{L/s}.
+\end{aligned}
+\end{equation*}
+
+Con la pendiente local conciliada, la Ecuación~\ref{eq:b2-dreq} proporciona un diámetro interior mínimo de 0,4412 m para este caudal; el diámetro adoptado de 0,459 m incorpora la reserva considerada en la conciliación. La solución del tirante normal para este caudal arrojó una relación $y/D_i$ de 0,68950; el tirante correspondiente es $y=0,31648$ m. Al determinar la sección mojada con este tirante se obtuvo $A=0,121681$ m$^2$ y $T=0,424757$ m. De esta manera, se calcularon la velocidad y el número de Froude en el extremo de salida:
+
+\begin{equation*}
+\begin{aligned}
+V&=\frac{0,192818}{0,121681}=1,585\ \mathrm{m/s},\\
+d_h&=\frac{0,121681}{0,424757}=0,28647\ \mathrm{m},\\
+Fr&=\frac{1,585}{\sqrt{9,81(0,28647)}}=0,945.
+\end{aligned}
+\end{equation*}
+
+Los resultados corresponden a una sección con flujo normal subcrítico en el extremo del colector. En otros segmentos del mismo tramo se obtuvieron velocidades y números de Froude mayores; el régimen de salida no se extiende automáticamente al conjunto del perfil. La evaluación por segmentos permite identificar estas variaciones que quedarían ocultas al sustituir toda la rasante por su pendiente media.
+
+\apartadoInforme{Desarrollo mediante hojas de cálculo}
+
+El procedimiento anterior se aplicó al conjunto de la red mediante registros de cálculo organizados por identificador de elemento, segmento y escenario. En cada segmento se vinculó el caudal acumulado procedente del balance topológico con su pendiente local y diámetro interior. Se determinaron las propiedades geométricas al 75\%, el caudal admisible, la utilización, el margen, el tirante normal, la velocidad y el número de Froude. Para tal fin se mantuvo la correspondencia entre los identificadores de las estaciones geométricas y los segmentos hidráulicos.
+
+La Tabla~\ref{tab:b2-celdas_t011} presenta tres segmentos del colector T011. El caudal acumulado aumenta a medida que se incorporan los aportes de los laterales en sus posiciones de empalme. En estos tres segmentos la pendiente es prácticamente la misma; la variación de caudal se traduce en un aumento de utilización y de llenado normal hacia la salida. En otros tramos, la pendiente local varía y modifica simultáneamente la capacidad admisible. Por ello, la condición más restrictiva se identificó como el máximo de $Q_{d,j}/Q_{adm,j}$ entre los segmentos $j$ de cada elemento.
+
+\input{tablas/bloque2/celdas_t011}
+
+El registro general comprende 4\,210 segmentos y cinco casos de cálculo de Manning, que incluyen una repetición de las condiciones base para la comparación temporal de la onda cinemática. Se obtuvieron así 21\,050 registros de cálculo por segmento y caso. Para consolidar la información se conservaron la capacidad mínima, la utilización máxima, el llenado normal máximo y las velocidades de salida y máxima de cada colector. Estos indicadores no corresponden necesariamente a la misma estación. En particular, dividir el caudal de salida por la capacidad mínima de todo el tramo puede diferir de la utilización máxima local, dado que el caudal varía longitudinalmente.
+
+\apartadoInforme{Determinación de diámetros y pendientes}
+
+La selección de diámetro se realizó a partir de la capacidad requerida y de las dimensiones interiores registradas en la memoria técnica de referencia (Anddes, 2025, anexo B, tabla 1.2, según el registro documental de la memoria). Se conservaron los tamaños DN 300 y DN 450 en los colectores cuyo dimensionamiento resultó compatible con la alternativa seleccionada. Para la conducción sólida T026 se utilizó una sección diferente de la tubería corrugada del mismo diámetro nominal, conforme a la identificación de HDPE sólido SDR 21 en los detalles G y H de la ingeniería de referencia (Anddes, 2026b).
+
+Para esta conducción, se adoptó un diámetro exterior de 0,300 m y se calculó el espesor geométrico nominal a partir de la relación dimensional estándar SDR, definida como $D_e/e$. Por consiguiente:
+
+\begin{equation}
+e=\frac{D_e}{SDR},\qquad D_i=D_e-2e=D_e\left(1-\frac{2}{SDR}\right).
+\label{eq:b2-sdr}
+\end{equation}
+
+Al sustituir $D_e=0,300$ m y $SDR=21$, se obtuvo $e=0,014286$ m y $D_i=0,271429$ m. Este diámetro nominal calculado fue incorporado a la sección hidráulica de T026. El diámetro interior de una tubería corrugada DN 300 es 0,308 m en el registro de dimensiones utilizado, de modo que sustituirlo por el diámetro calculado de la conducción sólida es necesario para evitar sobreestimar la capacidad de descarga.
+
+Para la configuración R04 se estableció una pendiente mínima por tramo compatible con el caudal acumulado completo y la reserva objetivo de capacidad. En cada elemento principal se adoptó el mayor valor entre la pendiente de 0,50\% y la pendiente requerida mediante la Ecuación~\ref{eq:b2-sreq}. Posteriormente, la conciliación de cotas se efectuó imponiendo esa restricción a los segmentos de cada colector. El valor de 0,50\% es una condición de cálculo adoptada, y su aplicación no sustituye la evaluación de compatibilidad con la topografía ni el comportamiento de las transiciones de pendiente.
+
+\apartadoInforme{Evaluación de alternativas de dimensionamiento}
+
+A partir de los resultados preliminares de la Tabla~\ref{tab:b2-preliminar} se evaluaron dos alternativas. La alternativa A priorizó la modificación del diámetro manteniendo las pendientes de la geometría G050; la alternativa B combinó el uso de tamaños disponibles en el registro de especificaciones con modificaciones de pendiente y el incremento de sección de T027. En la Tabla~\ref{tab:b2-alternativas} se comparan los tamaños evaluados con los seleccionados en R04. Los DN 400, 500 y 150 de A corresponden a tamaños candidatos de dimensionamiento y no a tuberías aprobadas para el proyecto.
+
+\input{tablas/bloque2/alternativas}
+
+\begin{figure}[htbp]
+\centering
+\caption{Comparación de diámetros nominales en tramos de interés para el dimensionamiento}
+\label{fig:b2-alternativas}
+\includegraphics[width=.95\linewidth]{figuras/bloque2/alternativas_dn.pdf}
+\fuenteTabla{Elaboración propia a partir del dimensionamiento G050, alternativa A y configuración R04}
+\end{figure}
+
+El incremento a DN 450 en T011 y T012 permite utilizar el diámetro interior de 0,459 m para ambos colectores. Para T013 y T014 se conservó DN 450 en R04, con pendientes mínimas conciliadas de 1,337\% y 0,668\%, respectivamente. Los caudales acumulados de estos últimos fueron de 308,945 y 218,394 L/s. En estas condiciones, las capacidades mínimas calculadas fueron de 343,272 y 242,660 L/s, lo que corresponde a un margen local mínimo del orden de 10\%. La evaluación conjunta del diámetro y la pendiente permitió conservar tamaños nominales del registro de referencia en estos tramos, sin atribuir automáticamente suficiencia a todas las condiciones de descarga.
+
+\tituloManual{Evaluación particular de T027}
+
+El tramo T027 se identificó inicialmente como una conducción DN 100 con una demanda acumulada de 13,0515 L/s. Se efectuó el cálculo de alternativas para DN 150 y DN 200, considerando diámetros interiores de 0,145 y 0,195 m. La comparación se desarrolló a pendientes de 0,50 y 1,00\% y con rugosidades de 0,012 y 0,015; se presentan las combinaciones representativas en la Tabla~\ref{tab:b2-t027}. Para las dimensiones del DN 200 se adoptó un valor interior conservador respecto de las dimensiones comerciales recogidas en la memoria de selección; su empleo como candidato hidráulico se diferencia de la aprobación de una ficha técnica para uso minero.
+
+\input{tablas/bloque2/t027}
+
+Con $n=0,012$ y pendiente de 1\%, el DN 150 de diámetro interior de 0,145 m tiene una capacidad admisible de 13,744 L/s y un margen de 5,04\%. Bajo las mismas condiciones, el DN 200 con diámetro interior de 0,195 m alcanza 30,285 L/s, con un margen de 56,90\%. Para una condición de menor pendiente (0,50\%) y rugosidad de 0,015, la capacidad de esta última sección se reduce a 17,132 L/s, conservando un margen de 23,82\%. Se seleccionó DN 200 como candidato de R04, con una capacidad mínima de 21,415 L/s para la rasante de cálculo y rugosidad base. La comparación permite sustentar la selección en términos de capacidad y reserva, sin anticipar el resultado del análisis de remanso en los empalmes de la red.
+
+\apartadoInforme{Resultados consolidados del diseño de colectores principales}
+
+La configuración R04 comprende 16 tramos de DN 300 corrugado, nueve de DN 450, un tramo sólido DN 300 y un tramo candidato DN 200. En conjunto, sus ejes suman 4\,294,276 m de longitud horizontal. Los resultados de dimensionamiento de los 27 colectores se muestran en las Tablas~\ref{tab:b2-colectores1} y \ref{tab:b2-colectores2}. El cálculo se realizó por segmentos y los indicadores de utilización y llenado corresponden a los máximos locales de cada elemento.
+
+\input{tablas/bloque2/colectores1}
+\input{tablas/bloque2/colectores2}
+
+Los 27 colectores presentan utilización máxima local inferior o igual a 90\% en el cálculo de flujo uniforme del escenario base, dentro de la precisión de redondeo de los registros. El llenado normal máximo obtenido fue de 68,95\%. La Figura~\ref{fig:b2-utilizacion} muestra que los colectores T011, T013, T014, T020 y T026 se aproximan a la utilización objetivo de 90\%, mientras que otros tramos presentan reservas superiores. El T018 conserva una demanda nula en el reparto de áreas, por lo que su utilización también es nula; su presencia se mantuvo en la representación geométrica de referencia.
+
+\begin{figure}[htbp]
+\centering
+\caption{Utilización máxima local de capacidad admisible en los colectores R04}
+\label{fig:b2-utilizacion}
+\includegraphics[width=\linewidth]{figuras/bloque2/utilizacion_colectores.pdf}
+\fuenteTabla{Elaboración propia; cálculo de Manning para la demanda base, $n=0,012$ y llenado admisible de 75\%}
+\end{figure}
+
+Por otra parte, 17 colectores activos presentan velocidades fuera de la banda de revisión de 0,60 a 3,00 m/s, considerando la velocidad de salida y el máximo local. La mayor velocidad normal fue de 8,206 m/s en T013. Esta condición se relaciona con las pendientes elevadas de algunos segmentos y requiere examinar las transiciones de régimen, las pérdidas de energía y los dispositivos de conducción que correspondan. La suficiencia de sección obtenida en flujo uniforme constituye el resultado del dimensionamiento analítico; la verificación del comportamiento integrado exige evaluar las interacciones hidráulicas entre los colectores y sus condiciones de descarga.
+
+\seccionInforme{Configuración geométrica del sistema diseñado}
+\label{sec:resultados-configuracion}
+
+\apartadoInforme{Determinación de las rasantes hidráulicas}
+
+La selección de diámetros y pendientes se integró al modelo geométrico con el propósito de mantener un sentido de conducción descendente y conservar la continuidad de cotas en los nodos equivalentes. Para este procedimiento se emplearon los perfiles reconstruidos de R03, a partir de los cuales se modificaron las elevaciones y los puntos de enlace requeridos por la propuesta R04. Las coordenadas horizontales de los extremos incidentes a cada nodo principal se conciliaron mediante la mediana de sus coordenadas de referencia. Se interpolaron estaciones a intervalos nominales de hasta 3 m en los colectores, incorporando las posiciones de empalme de los laterales; las progresivas se recalcularon con las distancias horizontales de los segmentos resultantes.
+
+En los colectores que cambiaron de diámetro se ajustó la solera de referencia para conservar, como condición inicial del cálculo, la posición de la base exterior. Si $z^{R03}$ representa la solera inicial, la cota de comparación $z^*$ se estableció mediante:
+
+\begin{equation}
+z^*=z^{R03}+\frac{D_{e,R04}-D_{i,R04}}{2}-\frac{D_{e,R03}-D_{i,R03}}{2}.
+\label{eq:b2-zref}
+\end{equation}
+
+Con la finalidad de encontrar una rasante que mantuviera la mayor proximidad a la geometría reconstruida, se resolvió un problema de programación lineal. Las variables de decisión fueron las cotas de solera de las estaciones y nodos comunes, las desviaciones absolutas $d_j$ respecto de la cota de referencia y la desviación máxima $d_{max}$. Se minimizó la suma ponderada de las desviaciones y una penalización del máximo residuo:
+
+\begin{equation}
+\min\left(\sum_j w_j d_j+100d_{max}\right).
+\label{eq:b2-objetivo}
+\end{equation}
+
+Los pesos $w_j$ corresponden a longitudes de influencia de las estaciones, con un mínimo de 0,05 m. La penalización de 100 m equivalentes sobre el máximo residuo fue adoptada para moderar las desviaciones localizadas. Se impusieron las siguientes restricciones:
+
+\begin{equation}
+\begin{aligned}
+z_j-z_j^*&\leq d_j,\qquad z_j^*-z_j\leq d_j,\\
+0\leq d_j&\leq d_{max},\\
+z_j-z_{j+1}&\geq S_{min,t}\,\Delta l_j,\\
+S_{min,t}&=\max(0,005,S_{req,t}).
+\end{aligned}
+\label{eq:b2-restricciones}
+\end{equation}
+
+En la última relación, $\Delta l_j$ representa la longitud horizontal del segmento y $S_{req,t}$ es la pendiente de diseño determinada a partir de la demanda acumulada del tramo $t$. Las estaciones terminales de los colectores incidentes al mismo nodo compartieron una variable de cota de solera. El resultado se obtuvo mediante un solucionador de programación lineal y se verificó a partir de las pendientes de los segmentos de la configuración resultante. Esta función objetivo aproxima la rasante a las cotas de referencia; no constituye una función de costo de excavaciones o rellenos.
+
+\tituloManual{Conciliación de los laterales}
+
+Una vez definidas las cotas de los colectores, se ajustó la rasante de los laterales para conectar sus extremos con las estaciones receptoras. El ajuste se distribuyó a lo largo de la progresiva de cada lateral, conservando inicialmente la cota de partida. Si $\delta z_f$ es la diferencia entre la nueva cota de empalme y la cota final anterior, la cota preliminar de una estación situada a distancia $l_j$ de su inicio se obtuvo como:
+
+\begin{equation}
+z_j'=z_j^{R03}+\delta z_f\frac{l_j}{L_h}.
+\label{eq:b2-ajuste-lateral}
+\end{equation}
+
+Posteriormente, a partir del extremo receptor y en sentido ascendente, se impuso el descenso mínimo de 0,50\% mediante $z_j=\max(z_j',z_{j+1}+0,005\Delta l_j)$. Con ello, los 220 laterales y los 27 colectores presentan pendientes positivas en los segmentos de R04. La Figura~\ref{fig:b2-rasantes} muestra dos perfiles representativos del proceso de conciliación. Los ajustes permiten establecer la conducción gravitacional en el modelo, al tiempo que producen diferencias respecto de la superficie de apoyo que deben examinarse por separado.
+
+\begin{figure}[htbp]
+\centering
+\caption{Comparación de rasantes conciliadas y superficie conceptual en T011 y T026}
+\label{fig:b2-rasantes}
+\includegraphics[width=.97\linewidth]{figuras/bloque2/rasantes.pdf}
+\fuenteTabla{Elaboración propia; estaciones de rasantes R03 y R04 y superficie conceptual reconstruida}
+\end{figure}
+
+\apartadoInforme{Compatibilidad con la superficie de apoyo}
+
+La obtención de pendientes positivas constituye una condición necesaria para el cálculo de conducción gravitacional. Sin embargo, una rasante matemáticamente conciliada puede situar la tubería por encima o por debajo de la superficie prevista de apoyo. Se evaluó esta diferencia en cada estación empleando un plano de apoyo conceptual derivado de la superficie reconstruida y de un espesor de 0,302 m, correspondiente al conjunto de suelo de baja permeabilidad de 0,300 m y geomembrana de 0,002 m del detalle C. Este espesor se utilizó de manera uniforme como referencia de comparación, sin extenderlo a todos los detalles de instalación como si fueran idénticos.
+
+La base exterior de un conducto circular se sitúa por debajo de su solera interior una distancia de $(D_e-D_i)/2$. El indicador de diferencia de apoyo se calculó mediante:
+
+\begin{equation}
+d_j=z_j-\frac{D_e-D_i}{2}-(z_{terreno,j}+0,302).
+\label{eq:b2-apoyo}
+\end{equation}
+
+Cuando $d_j$ es positivo, la base exterior se sitúa por encima del plano de apoyo conceptual; cuando es negativo, se sitúa por debajo. Se utilizó una banda de revisión de $\pm0,30$ m para identificar discrepancias representativas. Este valor se adoptó exclusivamente como indicador académico y no como tolerancia de instalación o instrucción de movimiento de tierras. La Tabla~\ref{tab:b2-apoyo} resume los resultados de las estaciones de colectores y laterales.
+
+\input{tablas/bloque2/apoyo}
+
+En los colectores, 607 de las 1\,699 estaciones evaluadas excedieron la banda de comparación (35,73\%); en los laterales se obtuvieron 506 de 2\,758 estaciones (18,35\%). La mayor diferencia absoluta de los colectores fue de 3,047 m en T026. En los laterales se obtuvo una diferencia máxima de 2,632 m. En la Figura~\ref{fig:b2-apoyo} se presenta el máximo de la diferencia absoluta por elemento, lo que permite identificar aquellos que requieren una comprobación de mayor detalle.
+
+\begin{figure}[htbp]
+\centering
+\caption{Diferencias máximas respecto del plano de apoyo conceptual por elemento}
+\label{fig:b2-apoyo}
+\includegraphics[width=\linewidth]{figuras/bloque2/apoyo.pdf}
+\fuenteTabla{Elaboración propia; diferencia absoluta máxima de cada elemento. Línea discontinua: banda de revisión de 0,30 m}
+\end{figure}
+
+La cobertura de la superficie conceptual permitió obtener cotas de terreno en todas las estaciones evaluadas. Una parte de esta superficie procede de extensiones y rellenos estimados durante la reconstrucción, tal como se explicó en el apartado 4.1.3. Por esta razón, la comparación de apoyo permite localizar zonas de incertidumbre geométrica, pero no determina por sí sola el espesor real de cobertura, la profundidad de excavación ni la necesidad de ejecutar rellenos en obra.
+
+\apartadoInforme{Configuración de los empalmes}
+
+Para conectar los laterales DN 100 a los colectores de diferente diámetro se adoptó una alineación conceptual de coronas interiores. En esta configuración, la solera del lateral se sitúa por encima de la solera del receptor una distancia igual a la diferencia entre sus diámetros interiores. La cota de llegada del lateral y su desnivel respecto del receptor se calcularon como:
+
+\begin{equation}
+z_{l,f}=z_c+D_{i,c}-D_{i,l},\qquad o=D_{i,c}-D_{i,l}.
+\label{eq:b2-offset}
+\end{equation}
+
+Donde $z_c$ es la cota de solera del colector en el empalme, $D_{i,c}$ es el diámetro interior del receptor, $D_{i,l}$ es el diámetro interior del lateral y $o$ es el desnivel de soleras. La condición se aplicó a los 220 empalmes. En L041, cuya conexión se localiza en la progresiva 63,262 m de T005, la solera del colector es 2829,594037 m y el diámetro interior de este es de 0,308 m. La cota de llegada del lateral resulta:
+
+\begin{equation*}
+\begin{aligned}
+o&=0,308-0,104=0,204\ \mathrm{m},\\
+z_{l,f}&=2829,594037+0,204=2829,798037\ \mathrm{m},\\
+z_{corona}&=2829,798037+0,104=2829,902037\ \mathrm{m}.
+\end{aligned}
+\end{equation*}
+
+La Figura~\ref{fig:b2-empalme} representa esta condición. Para una altura de solución de 75\% del diámetro del receptor, el tirante en el extremo lateral debido al nivel receptor sería $0,75(0,308)-0,204=0,027$ m. Con ello, el extremo lateral permanece parcialmente sumergido bajo esta idealización, sin quedar completamente lleno. El nivel receptor puede variar en la red en función de la carga hidráulica, por lo que la condición de empalme se verifica mediante los resultados dinámicos.
+
+\begin{figure}[htbp]
+\centering
+\caption{Alineación conceptual de coronas en el empalme de L041 con T005}
+\label{fig:b2-empalme}
+\includegraphics[width=.96\linewidth]{figuras/bloque2/empalme.pdf}
+\fuenteTabla{Elaboración propia; cotas relativas de las soleras y nivel hipotético del receptor al 75\%. Esquema longitudinal sin escala horizontal}
+\end{figure}
+
+La profundidad relativa de sumersión del extremo lateral para un llenado receptor $f_c$ se calculó mediante:
+
+\begin{equation}
+y_{ext}=\max\left[0,\min(D_{i,l},f_cD_{i,c}-o)\right].
+\label{eq:b2-sumersion}
+\end{equation}
+
+En la Tabla~\ref{tab:b2-empalmes} se muestran los resultados de los empalmes según el diámetro interior del receptor. Para el llenado de 75\%, ninguno de los extremos queda completamente sumergido en la idealización; cuando el receptor alcanza la corona, todos los extremos laterales alcanzan su diámetro interior completo. La condición de continuidad geométrica por alineación de coronas debe distinguirse de la compatibilidad de accesorios, transiciones y cotas de montaje.
+
+\input{tablas/bloque2/empalmes}
+
+\apartadoInforme{Continuidad hidráulica de los colectores}
+
+La red de diseño se organizó como un grafo dirigido en el sentido de conducción hacia los dos receptores. Cada enlace representa un segmento entre dos nodos de cálculo, y las conexiones se establecen mediante sus identificadores y cotas. La discretización incorporó explícitamente los laterales y sus empalmes, dando como resultado 4\,212 nodos y 4\,210 enlaces, con dos componentes de descarga. Se comprobó que la red dirigida no contiene ciclos y que todos los nodos distintos de los dos receptores poseen un único conducto de salida. La integración conserva los caudales establecidos en el apartado 4.2.
+
+La conciliación horizontal de las coordenadas de los extremos alcanzó un ajuste máximo de 8,415 m en los colectores vinculados al entorno de la confluencia entre T011, T012, T017 y T018. Se detectaron adicionalmente dos puntos de intersección en planta entre T012 y T017, que se representa en la Figura~\ref{fig:b2-cruce}. La intersección geométrica no se incorporó automáticamente como un nodo hidráulico, debido a que la coincidencia en planta no establece necesariamente la coincidencia de cotas o la existencia de un accesorio de unión. La revisión del cruce constituye una condición de compatibilidad física de la propuesta.
+
+\begin{figure}[htbp]
+\centering
+\caption{Intersección en planta entre los colectores T012 y T017}
+\label{fig:b2-cruce}
+\includegraphics[width=.86\linewidth]{figuras/bloque2/cruce.pdf}
+\fuenteTabla{Elaboración propia; coordenadas de estaciones R04. La intersección en planta no acredita un empalme físico}
+\end{figure}
+
+La continuidad de cotas en nodos principales se estableció mediante la variable compartida en el problema de optimización. En los empalmes de laterales se conservaron los desniveles de solera definidos mediante la Ecuación~\ref{eq:b2-offset}. Esta representación permite trasladar las características geométricas a los archivos de simulación, diferenciando la cota del nodo receptor de la cota de ingreso del lateral. La continuidad algebraica de la red constituye una propiedad del modelo y no sustituye la comprobación de los detalles constructivos de las uniones de diferente diámetro.
+
+\apartadoInforme{Configuración de las estructuras de descarga}
+
+El sistema se representó mediante una salida occidental asociada a T013 y una salida oriental correspondiente a T026. La ingeniería de referencia identifica la conexión oriental a un sistema de colección existente y representa la conducción sólida DN 300 SDR 21 en los detalles G y H. En el extremo occidental, la interpretación de las llamadas de planta y de los detalles E y F permite formular una salida conceptual, cuyo destino y cota de entrega requieren corroboración para una aplicación constructiva (Anddes, 2026b, 2026c).
+
+Las soleras de entrega resultantes de la conciliación R04 y los caudales de diseño se muestran en la Tabla~\ref{tab:b2-descarga}. En T026, la longitud horizontal de 208,877 m y la diferencia entre las cotas de inicio y fin de aproximadamente 1,136 m producen una pendiente de 0,543929\%, suficiente para la reserva objetivo del cálculo uniforme con el diámetro interior de 0,271429 m. La cota de salida representa el resultado del ajuste geométrico de la red y no una elevación medida del receptor existente.
+
+\input{tablas/bloque2/descarga}
+
+\begin{figure}[htbp]
+\centering
+\caption{Ubicación geométrica de los extremos de descarga occidental y oriental}
+\label{fig:b2-descargas}
+\includegraphics[width=.96\linewidth]{figuras/bloque2/descargas.pdf}
+\fuenteTabla{Elaboración propia a partir de las estaciones R04 y la topología de cálculo}
+\end{figure}
+
+Para el análisis hidráulico posterior se estableció una condición inicial de descarga libre y tres niveles fijos relativos a las soleras de los receptores, definidos a partir de 0,75, 1,00 y 1,50 veces el diámetro interior de la conducción de entrega. Para una solera $z_s$ y una fracción de nivel $\alpha$, la condición de carga se expresa como:
+
+\begin{equation}
+H_{rec}=z_s+\alpha D_i.
+\label{eq:b2-nivel-receptor}
+\end{equation}
+
+Estas condiciones permiten evaluar la sensibilidad del sistema a la presencia de remanso y a niveles receptores superiores a la corona de la tubería. Los niveles son hipótesis de simulación relativas a la rasante conciliada; no representan niveles operacionales medidos.
+
+\apartadoInforme{Resultados de la compatibilidad geométrica}
+
+La configuración geométrica e hidráulica obtenida integra los 220 laterales DN 100 y los 27 colectores principales mediante rasantes descendentes, cotas de nodos conciliadas y empalmes definidos por desniveles de solera. La red conserva la demanda de diseño de 357,50 L/s, distribuida entre las salidas occidental y oriental. El dimensionamiento de conducción satisface los criterios de capacidad y llenado normal del escenario base, mientras que el diseño de captación conserva el espaciamiento máximo de referencia de 11 m bajo las condiciones de conductividad determinadas en el modelo de filtración.
+
+El análisis de apoyo identifica discrepancias superiores a la banda adoptada en 25 colectores y 49 laterales. Asimismo, se conservan cruces en planta entre T012 y T017 por comprobar, diferencias respecto de las cotas de referencia y pendientes locales elevadas, que alcanzan 78,52\% en los colectores. Tales condiciones delimitan la aplicación de la configuración obtenida y constituyen aspectos de evaluación de la ingeniería desarrollada. En particular, las pendientes de mayor magnitud requieren estudiar el comportamiento en los cambios de régimen y las transiciones de velocidad, y las cotas de entrega deben contrastarse con las condiciones receptoras efectivas.
+
+En consecuencia, R04 constituye la configuración candidata obtenida del proceso de cálculo y conciliación. A partir de ella se desarrolló el modelamiento hidráulico integrado, con la finalidad de establecer si los resultados de capacidad obtenidos en flujo uniforme se conservan cuando se considera el comportamiento de la red, la variación de los aportes y los niveles de descarga. La evaluación de estos indicadores se desarrolla en el siguiente apartado.
