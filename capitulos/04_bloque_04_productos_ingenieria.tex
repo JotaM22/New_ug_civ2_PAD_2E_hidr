@@ -1,0 +1,264 @@
+\seccionInforme{Memoria descriptiva del diseño hidráulico desarrollado}
+\label{sec:b4-memoria}
+
+La integración de los resultados obtenidos en los apartados precedentes permitió desarrollar una configuración del sistema de colección de solución identificada como R04. La memoria descriptiva reúne las características de captación, conducción y entrega de esta alternativa, sus dimensiones hidráulicas, rasantes y condiciones de aplicación. Se complementa con los planos de ingeniería y el modelo georreferenciado de los apartados 4.9 y 4.10, en los que se mantiene la misma identificación de los elementos y la geometría utilizada en el cálculo. De esta manera, el producto del diseño no se limita a la selección de diámetros, sino que comprende la representación del conjunto de la infraestructura y la verificación de su comportamiento bajo los escenarios considerados.
+
+\apartadoInforme{Configuración general del sistema}
+\label{sec:b4-configuracion}
+
+El sistema desarrollado corresponde al Sector Norte del PAD 2 Fase 2E Etapa 2 de la Unidad Minera Shahuindo, con una superficie contractual de 11,7 ha (Pan American Silver, 2025). La configuración sigue el principio de colección gravitacional de la solución que atraviesa el mineral y alcanza el sobrerrevestimiento. Los laterales perforados reciben aportes distribuidos a lo largo de su recorrido, los entregan a los colectores de mayor sección y estos concentran el flujo hacia los extremos occidental y oriental. Las tuberías de entrega se diferencian de los elementos de captación por su función de conducción hacia los receptores, cuya cota real de operación no fue medida en el estudio.
+
+En la alternativa R04 se obtuvieron 247 unidades hidráulicas, distribuidas en 220 laterales y 27 colectores principales o conducciones de entrega. El inventario se resume en la Tabla~\ref{tab:b4-inventario}. La longitud horizontal de los ejes es de 6\,459,271 m y la desarrollada alcanza 6\,495,522 m, a partir de las coordenadas y las rasantes conciliadas. Ambas magnitudes corresponden a la geometría de cálculo; no incluyen una provisión por cortes, accesorios, uniones comerciales ni ajustes de instalación y, por ello, no constituyen un metrado definitivo para adquisición de materiales.
+
+\input{tablas/bloque4/inventario}
+
+La demanda de diseño asciende a 357,500 L/s con una tasa efectiva de 11 L/(h m$^2$) aplicada sobre la superficie normalizada de 117\,000 m$^2$. A la descarga occidental se asignaron 308,945 L/s y a la oriental 48,555 L/s. Estos valores representan las demandas acumuladas del cálculo de continuidad, no los máximos instantáneos de las tuberías. En la simulación DT025, los caudales netos medios de entrega durante la ventana final fueron de 309,239 y 48,521 L/s, respectivamente, con un balance volumétrico de 24 horas que incluyó almacenamiento y desbordes del modelo. Por consiguiente, la demanda asignada y la respuesta simulada se registraron como magnitudes diferentes en los productos de diseño.
+
+\apartadoInforme{Características de los colectores laterales}
+\label{sec:b4-laterales}
+
+La captación se representó mediante tuberías perforadas de doble pared DN 100, con diámetro interior de 104 mm y exterior de 120 mm, de acuerdo con las dimensiones del registro técnico utilizado en el apartado 4.4 (Anddes, 2025, anexo B, tabla 1.2, según la memoria de referencia). Se conservaron 220 trazas conciliadas con una longitud horizontal de 2\,164,995 m. El aporte calculado para estos elementos es de 83,748 L/s y forma parte de la demanda total de 357,500 L/s. El caudal residual se asignó directamente a los colectores principales en la discretización integrada, evitando contabilizar dos veces la superficie tributaria.
+
+Se adoptó como criterio de rasante una pendiente mínima de 0,50\% en proyección horizontal. En el cálculo uniforme, el aporte máximo individual fue de 0,725 L/s y la capacidad admisible mínima de los laterales de 4,006 L/s, con una utilización máxima local de 17,62\%. El llenado normal máximo del conjunto fue de 27,10\%; en DT025, el máximo en la ventana final alcanzó 26,16\%, sin laterales fuera del criterio de 75\%. Estos resultados no permiten extrapolar la suficiencia del conducto a todo el sistema de captación, puesto que el espaciamiento y la capacidad de transferencia del sobrerrevestimiento constituyen comprobaciones independientes. Asimismo, algunos máximos internos del reporte de 24 horas excedieron el criterio durante la simulación, tal como se expuso en el apartado 4.6.
+
+La separación de hasta 11 m se mantuvo como condición geométrica de referencia, no como una distancia aceptable con independencia del material granular. La comprobación complementaria de filtración indica que, para conservarla en plataforma horizontal, se requiere una conductividad efectiva compatible con la carga adoptada y el grado de apertura de las perforaciones. En el caso de 11 L/(h m$^2$) y apertura efectiva de 10\%, se obtuvo una carga dentro del criterio con $K=3\times10^{-4}$ m/s; para 16 L/(h m$^2$) se obtuvo un resultado favorable con $K=5\times10^{-4}$ m/s, bajo las condiciones específicas del modelo. La comprobación del material colocado y de las condiciones de ingreso constituye una condición de aplicación de estas dimensiones, no un ensayo de permeabilidad efectuado en la unidad minera.
+
+\apartadoInforme{Características de los colectores principales}
+\label{sec:b4-colectores}
+
+La conducción principal se resolvió mediante 16 colectores de doble pared DN 300, nueve DN 450, un colector candidato DN 200 y una tubería de descarga sólida DN 300 SDR 21. Sus longitudes horizontales suman 4\,294,276 m. La tubería de descarga oriental T026 tiene una sección interior calculada de 271,429 mm, distinta de los 308 mm de las tuberías corrugadas DN 300. La diferenciación entre diámetro nominal y diámetro hidráulico permitió conservar en la memoria la sección efectivamente empleada para calcular el área mojada y la resistencia de los conductos.
+
+La alternativa incorpora el incremento de sección de T011, T012 y T027 respecto del predimensionamiento de partida, y la modificación de pendientes de tramos con elevada acumulación. En particular, T011 se dimensionó con DN 450 y capacidad admisible mínima de 214,242 L/s para una demanda de 192,818 L/s. T013, que concentra el aporte occidental, utiliza DN 450 y presenta una demanda de 308,945 L/s. T027 se representó con DN 200 y diámetro interior conservador de 195 mm; su capacidad uniforme mínima alcanzó 21,415 L/s para una demanda de 13,051 L/s. La selección corresponde al dimensionamiento hidráulico de los candidatos, sin que implique una certificación comercial o estructural del producto.
+
+El análisis dinámico permitió establecer las restricciones de la configuración: T004, T013, T021 y T027 excedieron el criterio de llenado durante las últimas dos horas de las corridas BASE y DT025. La memoria conserva tanto las dimensiones seleccionadas como los resultados de estas verificaciones. No se sustituyeron los tamaños por otros no simulados ni se consideró que el incremento de diámetro constituye por sí mismo la solución a las restricciones asociadas a los empalmes, la carga de entrega o los cambios de rasante.
+
+\apartadoInforme{Especificaciones hidráulicas y geométricas}
+\label{sec:b4-especificaciones}
+
+Para representar la conducción gravitacional se adoptó el coeficiente de Manning $n=0,012$, con sensibilidad a $n=0,015$. Los diámetros interiores se utilizaron para el cálculo de las secciones circulares y los exteriores para interpretar las dimensiones físicas de referencia. La sección sólida de T026 se obtuvo de su relación SDR. La rugosidad y las dimensiones constituyen parámetros de cálculo, por lo que deben contrastarse con la ficha del producto seleccionado y las condiciones del material durante una eventual etapa constructiva.
+
+Las rasantes fueron conciliadas para mantener descensos en el sentido de conducción y continuidad en los nodos, con pendientes calculadas por estaciones sucesivas. En los empalmes lateral-colector se adoptó el criterio geométrico de coronas interiores comunes: los desplazamientos de solera corresponden a la diferencia entre los diámetros interiores de las tuberías. La configuración produjo 220 registros de empalme, de los cuales 184 corresponden a receptores de diámetro interior 308 mm, 32 a 459 mm y cuatro a 195 mm. La alineación de coronas permite establecer cotas coherentes para el modelo, pero no especifica por sí misma la pieza de unión, su pérdida localizada ni su capacidad resistente.
+
+Para la entrega se conservaron como condiciones de simulación la descarga libre y los niveles receptores definidos en función del diámetro interior de los conductos de salida. Estas condiciones se utilizaron para evaluar el remanso y el retorno, y no constituyen niveles de operación documentados de las estructuras existentes. La ingeniería de referencia identifica la conducción sólida de entrega oriental y sus detalles de paso por la berma (Anddes, 2026b, detalles G y H). La continuidad y cota efectiva de la descarga occidental, así como el recubrimiento y el apoyo de las tuberías, requieren comprobación adicional. Las diferencias de apoyo se evaluaron con la banda de comparación académica de $\pm0,30$ m, sin atribuirle el carácter de tolerancia constructiva contractual.
+
+\apartadoInforme{Cuadro maestro de diseño}
+\label{sec:b4-maestro}
+
+El cuadro maestro organiza las magnitudes de entrada, las dimensiones seleccionadas y la respuesta hidráulica de cada unidad mediante un identificador único. En los colectores principales se registran los nodos de inicio y fin, el eje de origen, la longitud horizontal y desarrollada, las cotas de solera, las pendientes, los aportes locales y acumulados, la sección interior, la capacidad mínima y los indicadores máximos de utilización. En los laterales se incorporan el área tributaria parcial, el receptor, las magnitudes de captación y las condiciones del empalme. Las tablas de dimensionamiento de los apartados 4.3 y 4.4 contienen la aplicación sistemática de los cálculos; el cuadro maestro integra estos registros con los resultados de onda dinámica sin reemplazar las variables del análisis uniforme por sus equivalentes simulados.
+
+\input{tablas/bloque4/maestro}
+
+El extracto de la Tabla~\ref{tab:b4-maestro} reúne unidades representativas de la captación, los cuatro colectores críticos, una conducción de acumulación y la entrega oriental. La comparación de los dos indicadores de llenado muestra el alcance de la comprobación hidráulica: en T004, por ejemplo, la capacidad uniforme mínima es superior al caudal de diseño y el llenado normal máximo es de 30,12\%; no obstante, el llenado dinámico máximo alcanza 98,86\%. De manera similar, T027 presenta una capacidad de 21,415 L/s para 13,051 L/s de demanda, pero la verificación dinámica registra 85,94\% de llenado. En T026 el llenado dinámico de 69,00\% en DT025 permanece dentro del criterio durante la ventana final, aunque ello no elimina sus restricciones geométricas de apoyo ni la sensibilidad a la carga receptora.
+
+La organización del cuadro permite recuperar los cálculos de cada tramo sin perder el vínculo con la geometría del sistema. Para comparar escenarios se conservan 1\,976 registros, correspondientes a ocho casos por cada una de las 247 unidades, y 33\,680 registros por segmento de cálculo y caso. Las magnitudes medias de descarga y los máximos espaciales y temporales se refieren a los 120 registros finales de cada corrida completa; los máximos RPT corresponden a los reportes internos de las 24 horas. Esta distinción se conserva en la información de consulta y en la representación gráfica de los productos.
+
+\apartadoInforme{Condiciones y restricciones de aplicación del diseño}
+\label{sec:b4-condiciones}
+
+La alternativa R04 constituye la configuración académica desarrollada y evaluada en la investigación. Su aplicación a una etapa constructiva requiere comprobar de manera independiente la suficiencia de la capa drenante, la compatibilidad del trazado, los niveles de descarga, las características comerciales de los conductos y las condiciones hidráulicas de los tramos críticos. La Tabla~\ref{tab:b4-restricciones} reúne las principales condiciones que resultan de los cálculos y simulaciones. Se diferencian los parámetros adoptados para el análisis de las condiciones aún no comprobadas, puesto que estas últimas podrían modificar el dimensionamiento o el comportamiento de la red.
+
+\input{tablas/bloque4/restricciones}
+
+El balance numérico favorable no constituye una comprobación de estabilidad de la infraestructura ni de ausencia de desbordes. La red modelada alcanzó errores globales de continuidad pequeños, pero presentó restricciones de llenado, velocidades y remanso, además de diferencias entre las rasantes conciliadas y la superficie de apoyo. El caso H150 permitió identificar la dependencia del comportamiento de la red respecto de la carga receptora, mientras que LL5 evidenció simultáneamente restricciones hidráulicas y un porcentaje de pasos no convergentes. En consecuencia, los productos de ingeniería se desarrollaron con las dimensiones de la alternativa evaluada y con sus limitaciones explícitas, sin atribuirles un cumplimiento integral que los resultados no demuestran.
+
+\seccionInforme{Planos de ingeniería del sistema de colección}
+\label{sec:b4-planos}
+
+La representación gráfica se organizó en cuatro láminas de elaboración propia a partir de la geometría R04 y las verificaciones hidráulicas de DT025. La selección de este caso permite mantener la misma condición de demanda base y el paso temporal fino empleados para caracterizar los indicadores de conducción. Los planos reúnen una planta general, los perfiles longitudinales, los detalles conceptuales de captación y empalmes, y las condiciones de entrega. Sus contenidos se resumen en la Tabla~\ref{tab:b4-planos}. Las láminas se presentan reducidas al formato de la tesis; los archivos vectoriales conservan la composición de origen y permiten examinar las cotas, leyendas y cuadros de cálculo con mayor detalle. Los esquemas de accesorios y berma no corresponden a detalles constructivos liberados.
+
+\input{tablas/bloque4/planos}
+
+\apartadoInforme{Planta general del sistema}
+\label{sec:b4-p01}
+
+En el plano P-01 se representaron los ejes de los colectores y laterales de la alternativa, diferenciados por diámetro nominal. Se incluyeron las referencias de coordenadas UTM, las curvas de nivel utilizadas en la reconstrucción, las salidas y los identificadores de los 27 tramos principales. La planta permite relacionar la ubicación de los conductos con la distribución de los aportes y con las confluencias que concentran el caudal hacia cada descarga. Los trazos representan ejes de cálculo, no el ancho físico de la tubería a escala.
+
+El cuadro de la lámina incorpora longitud horizontal, pendiente mínima, caudal medio de salida, llenado máximo y velocidad máxima en DT025 durante la ventana final. En la Figura~\ref{fig:b4-p01} se puede identificar la correspondencia entre el cuadro de resultados y los ejes representados. Los cuatro colectores con excedencia del criterio de llenado se consignaron como restricciones hidráulicas; la planta no presenta esos resultados como una observación de falla en campo.
+\clearpage
+\begin{landscape}
+\thispagestyle{empty}
+\noindent\begin{minipage}{\linewidth}
+\leyendaFigura{Plano P-01. Planta general de la red de colección}
+\label{fig:b4-p01}
+\centering
+\includegraphics[width=\linewidth,height=12.0cm,keepaspectratio]{figuras/bloque4/P-01_Planta_general.pdf}
+\fuenteTabla{Elaboración propia a partir de las coordenadas R04 y resultados DT025, ventana final}
+\end{minipage}
+\paginaHorizontalCentro
+\end{landscape}
+
+\apartadoInforme{Perfiles longitudinales de los colectores}
+\label{sec:b4-p02}
+
+En la elaboración del plano P-02 se ordenaron las estaciones de cada colector por progresiva horizontal y se representaron la superficie conceptual de apoyo, la solera reconstruida de R03, la solera conciliada de R04 y la envolvente máxima de la carga hidráulica nodal de DT025. Los perfiles se presentan individualmente para conservar las diferencias de longitud y elevación entre colectores. Cada gráfico contiene sus propias escalas horizontal y vertical, por lo que la comparación de pendientes debe efectuarse mediante las cotas y progresivas y no a partir del ángulo aparente del trazo.
+
+La Figura~\ref{fig:b4-p02} permite examinar los ajustes de rasante y las zonas donde la carga se aproxima a la corona o donde la geometría propuesta se separa de la superficie conceptual. La envolvente HGL reúne máximos locales que no necesariamente se producen en el mismo instante; no constituye la línea piezométrica simultánea de un estado permanente. Su incorporación al plano permite identificar zonas de interés para la revisión hidráulica, sin convertir una envolvente de simulación en una cota de instalación.
+
+\clearpage
+\begin{landscape}
+\thispagestyle{empty}
+\noindent\begin{minipage}{\linewidth}
+\leyendaFigura{Plano P-02. Perfiles longitudinales y rasantes conciliadas}
+\label{fig:b4-p02}
+\centering
+\includegraphics[width=\linewidth,height=12.0cm,keepaspectratio]{figuras/bloque4/P-02_Perfiles_longitudinales.pdf}
+\fuenteTabla{Elaboración propia; estaciones R03 y R04 y envolvente HGL de DT025}
+\end{minipage}
+\paginaHorizontalCentro
+\end{landscape}
+
+\apartadoInforme{Detalles de captación y empalmes}
+\label{sec:b4-p03}
+
+El plano P-03 incorpora la sección conceptual de captación en plataforma horizontal, el esquema de alineación de coronas entre tuberías de distinto diámetro y perfiles longitudinales de laterales representativos. La sección permite relacionar la recarga con el espesor de 0,70 m del sobrerrevestimiento y la separación entre los conductos. El espaciamiento de hasta 11 m se interpreta con las condiciones de conductividad efectiva y carga hidráulica analizadas en el apartado 4.3. No se presenta como un espaciamiento universalmente admisible para toda condición de filtración.
+
+La Figura~\ref{fig:b4-p03} muestra asimismo el esquema de empalme DN 450/DN 100, con una diferencia de soleras de 0,355 m al alinear las coronas interiores, y los perfiles de L041, L125 y L126. La cota de unión se obtuvo mediante la geometría conciliada; la pieza de conexión no se dimensionó estructuralmente. El cuadro de resultados laterales emplea el caudal medio firmado y el llenado máximo de DT025. La lámina vincula de esta manera el análisis de la capa drenante con la conducción interna y las condiciones de entrega de los laterales.
+
+\clearpage
+\begin{landscape}
+\thispagestyle{empty}
+\noindent\begin{minipage}{\linewidth}
+\leyendaFigura{Plano P-03. Captación y empalmes lateral-colector}
+\label{fig:b4-p03}
+\centering
+\includegraphics[width=\linewidth,height=12.0cm,keepaspectratio]{figuras/bloque4/P-03_Captacion_y_empalmes.pdf}
+\fuenteTabla{Elaboración propia a partir del detalle de referencia 0009 R1 (Anddes, 2026b), cálculo de captación y registros R04}
+\end{minipage}
+\paginaHorizontalCentro
+\end{landscape}
+
+\apartadoInforme{Detalles de conducción y descarga}
+\label{sec:b4-p04}
+
+El plano P-04 presenta la planta de entrega oriental, el perfil longitudinal de T026 y una representación conceptual del paso por la berma. La sección de cálculo se diferenció de la tubería corrugada de igual diámetro nominal mediante el diámetro interior de 271,429 mm, obtenido para HDPE sólido SDR 21. El detalle de referencia identifica el tipo de conducción (Anddes, 2026b), pero la superficie reconstruida no permite establecer la cobertura de la tubería ni las dimensiones definitivas de la zanja. En el plano se conservaron las cotas conciliadas y se indicó la necesidad de comprobación de estas condiciones.
+
+La Figura~\ref{fig:b4-p04} incluye los niveles de frontera de los casos H075, H100 y H150 para ambas salidas, obtenidos respecto de las soleras de entrega R04. Su incorporación permite examinar la relación entre el nivel receptor y la respuesta hidráulica. En H150, la salida neta media de $-986,750$ L/s corresponde a ingreso desde los receptores y no a evacuación de la demanda. La representación de esta condición en la lámina pone de manifiesto la necesidad de verificar la cota y continuidad efectivas de las entregas antes de adoptar el perfil para construcción.
+
+\clearpage
+\begin{landscape}
+\thispagestyle{empty}
+\noindent\begin{minipage}{\linewidth}
+\leyendaFigura{Plano P-04. Conducción sólida y descarga}
+\label{fig:b4-p04}
+\centering
+\includegraphics[width=\linewidth,height=12.0cm,keepaspectratio]{figuras/bloque4/P-04_Conduccion_y_descarga.pdf}
+\fuenteTabla{Elaboración propia a partir de la configuración R04, condiciones de frontera y detalles G y H (Anddes, 2026b)}
+\end{minipage}
+\paginaHorizontalCentro
+\end{landscape}
+
+\seccionInforme{Modelo georreferenciado para el análisis hidráulico y geométrico}
+\label{sec:b4-modelo}
+
+La información geométrica e hidráulica se integró en un modelo georreferenciado de consulta que permite relacionar el trazado, los perfiles, las condiciones de cálculo y los resultados de cada elemento. Su finalidad es facilitar la revisión técnica de la ingeniería desarrollada. No reemplaza los cálculos de dimensionamiento ni ejecuta el motor hidráulico: representa los datos generados en los procedimientos precedentes y conserva la correspondencia entre los identificadores de la red, la memoria de cálculo y los planos propios.
+
+\apartadoInforme{Representación espacial de la infraestructura}
+\label{sec:b4-espacial}
+
+La representación emplea las coordenadas UTM WGS84, zona 17S, de las estaciones geométricas y la cota absoluta reconstruida o conciliada. Para mejorar la lectura de los ejes se utilizan coordenadas desplazadas en planta: se restan 809\,000 m a la coordenada Este y 9\,157\,000 m a la coordenada Norte. Esta traslación no modifica las distancias ni la conectividad de los conductos. Las elevaciones se conservan en metros sobre el nivel del mar y las tuberías se muestran por sus ejes, con colores diferenciados por diámetro nominal.
+
+\begin{figure}[htbp]
+\centering
+\caption{Vista tridimensional de la configuración hidráulica R04 y su superficie conceptual}
+\label{fig:b4-vista-general}
+\includegraphics[width=\linewidth]{figuras/bloque4/vista_general.jpg}
+\fuenteTabla{Elaboración propia; captura de la representación geométrica R04, con superficie documentada y complementada}
+\end{figure}
+
+La Figura~\ref{fig:b4-vista-general} permite observar el desarrollo longitudinal de la red y la distribución de los ramales laterales respecto de la superficie. La superficie derivada de la nivelación y las zonas de relleno estimado se diferencian en la leyenda, dado que no poseen la misma procedencia ni el mismo grado de respaldo documental. La representación complementada permite examinar el conjunto, pero no reemplaza una superficie levantada para el replanteo de la infraestructura. El acercamiento y la rotación de la vista sirven para interpretar la relación espacial entre conductos; las cotas y pendientes deben comprobarse en los perfiles y registros numéricos.
+
+\apartadoInforme{Integración de la geometría y los parámetros de diseño}
+\label{sec:b4-integracion}
+
+El modelo reúne 4\,457 estaciones correspondientes a colectores y laterales y conserva la identificación de cada unidad. La opción de vista en planta permite examinar la red sin la perspectiva tridimensional y ocultar las superficies cuando el interés se concentra en los ejes de conducción (Figura~\ref{fig:b4-vista-planta}). La selección de un elemento mediante su identificador o su trazado vincula la geometría con sus cotas, dimensiones, longitud, pendiente, receptor y resultados de dimensionamiento. El diámetro nominal se utiliza como categoría de representación y el interior como magnitud de cálculo; la diferenciación evita interpretar como equivalentes la conducción sólida DN 300 y las tuberías de doble pared de la misma designación nominal.
+
+\begin{figure}[htbp]
+\centering
+\caption{Vista en planta de los ejes de la red por diámetro nominal}
+\label{fig:b4-vista-planta}
+\includegraphics[width=\linewidth]{figuras/bloque4/vista_planta.jpg}
+\fuenteTabla{Elaboración propia; captura de la geometría R04 sin superficie topográfica}
+\end{figure}
+
+La Tabla~\ref{tab:b4-modelo} presenta la organización de la información incorporada. Se distinguieron los datos geométricos, los cálculos de flujo uniforme, los resultados dinámicos y las condiciones de los empalmes, de modo que la selección de un conducto no confunda el indicador de capacidad de Manning con su respuesta transitoria. La representación también incorpora la envolvente HGL de DT025 y los cuatro planos en PDF. Esta integración facilita la consulta de los resultados junto con las decisiones de diseño que los originaron.
+
+\input{tablas/bloque4/modelo}
+
+\apartadoInforme{Representación de los resultados hidráulicos}
+\label{sec:b4-resultados}
+
+Los resultados de onda dinámica se organizaron en ocho escenarios por elemento, con la misma ventana final de comparación y los máximos internos de los reportes de 24 horas. Para cada caso se conservan el caudal medio firmado de salida, los máximos de llenado y velocidad, el margen de cribado respecto de la capacidad de Manning y la carga hidráulica máxima de salida. En los laterales se registra además la condición de sumersión de su empalme. En el perfil longitudinal se representa la envolvente DT025, junto con las soleras R03 y R04 y la superficie conceptual. La carga de salida de BASE y la envolvente espacial de DT025 se mantienen como resultados diferentes, sin completar una serie de un caso con datos de otro.
+
+La consulta por escenarios permite distinguir el efecto de la demanda, la rugosidad y las cargas receptoras sobre una misma sección. En T004, por ejemplo, el caudal medio de salida se torna negativo en LL3, LL5 y N015; este comportamiento indica intercambio inverso neto durante la ventana final bajo las condiciones de esos casos. La opción de representación por excedencia de llenado distingue los cuatro colectores que superan el 75\% en DT025. Esta información complementa la planta de localización de tramos críticos de la Figura~\ref{fig:b3-criticos}, mientras que la consulta del balance general permite verificar los resultados a nivel de sistema sin sumar los caudales de enlaces consecutivos.
+
+\apartadoInforme{Análisis individual de colectores y tramos}
+\label{sec:b4-fichas}
+
+Se seleccionaron cuatro unidades para ejemplificar la consulta integrada: L041 como lateral de captación, T004 y T027 como colectores con restricciones de llenado, y T026 como conducción de entrega. Los casos se presentan mediante fichas que reúnen dimensiones, perfil longitudinal y resultados de los ocho escenarios. Las figuras se generaron a partir de los registros de cálculo y simulación, por lo que se diferencian de las capturas geométricas de la interfaz. En las fichas, los valores RPT incluyen el arranque y los restantes indicadores se refieren a la ventana de 22:01 a 24:00 h. El llenado dinámico máximo y la HGL máxima no necesariamente corresponden al mismo instante.
+
+\begin{figure}[htbp]
+\centering
+\caption{Ficha integrada de análisis hidráulico y geométrico del lateral L041}
+\label{fig:b4-l041}
+\includegraphics[width=\linewidth]{figuras/bloque4/ficha_L041.pdf}
+\fuenteTabla{Elaboración propia a partir del cuadro maestro R04 y las ocho corridas completas}
+\end{figure}
+
+L041 entrega su aporte a T005. Su longitud horizontal de 6,384 m y pendiente mínima de 0,50\% se vinculan con el cálculo de aporte y capacidad del apartado 4.3. En DT025, el caudal medio de entrega fue de 0,376 L/s, el llenado máximo de 18,90\% y la velocidad máxima de 0,346 m/s. La Figura~\ref{fig:b4-l041} permite examinar en conjunto la rasante y la capacidad disponible, así como las variaciones de los indicadores en los escenarios. Aunque el llenado permanece por debajo del criterio en la condición base, la velocidad corresponde a una magnitud que debe examinarse conforme al criterio de revisión adoptado.
+
+\begin{figure}[htbp]
+\centering
+\caption{Localización espacial del colector T004 y su relación con la red}
+\label{fig:b4-vista-t004}
+\includegraphics[width=\linewidth]{figuras/bloque4/vista_T004.jpg}
+\fuenteTabla{Elaboración propia; captura de la representación geométrica R04}
+\end{figure}
+
+La ubicación de T004 se presenta en la Figura~\ref{fig:b4-vista-t004}. En este tramo se aprecia la relación entre su recorrido y el colector receptor. La ficha de la Figura~\ref{fig:b4-t004} complementa la vista espacial: el llenado de 98,86\% en DT025 se contrapone con el llenado normal de 30,12\%. En las condiciones de mayor demanda o rugosidad se registra además inversión del caudal medio en el extremo de entrega. El examen conjunto de perfil y escenarios permite relacionar el comportamiento con la confluencia, sin atribuirlo exclusivamente a una insuficiencia de diámetro.
+
+\begin{figure}[htbp]
+\centering
+\caption{Ficha integrada de análisis hidráulico y geométrico del colector T004}
+\label{fig:b4-t004}
+\includegraphics[width=\linewidth]{figuras/bloque4/ficha_T004.pdf}
+\fuenteTabla{Elaboración propia a partir del cuadro maestro R04 y las ocho corridas completas}
+\end{figure}
+
+La ficha de T026 (Figura~\ref{fig:b4-t026}) permite examinar la conducción sólida de entrega oriental, de longitud horizontal de 208,877 m y diámetro interior de 271,429 mm. El perfil muestra la separación respecto de la superficie conceptual, mientras que los escenarios evidencian el efecto de la carga impuesta en el receptor. En DT025 el caudal medio de entrega de 48,521 L/s se aproxima a su demanda de diseño; el llenado máximo alcanza 69,00\%. La evaluación de esta salida no se limita a dicho indicador, pues en H150 se produce flujo inverso desde el receptor y la compatibilidad geométrica de apoyo permanece condicionada.
+
+\begin{figure}[htbp]
+\centering
+\caption{Ficha integrada de análisis hidráulico y geométrico de la descarga T026}
+\label{fig:b4-t026}
+\includegraphics[width=\linewidth]{figuras/bloque4/ficha_T026.pdf}
+\fuenteTabla{Elaboración propia a partir del cuadro maestro R04 y las ocho corridas completas}
+\end{figure}
+
+Finalmente, T027 se representa con DN 200 y diámetro interior de 195 mm. La vista oblicua de la Figura~\ref{fig:b4-vista-t027} permite localizar su eje en relación con las tuberías vecinas. La ficha de la Figura~\ref{fig:b4-t027} registra el llenado dinámico máximo de 85,94\% y velocidad máxima de 4,261 m/s para DT025, a pesar de que el dimensionamiento uniforme resultó suficiente. En LL3, LL5 y N015 el llenado de enlace alcanza el diámetro interior; la interpretación de la carga hidráulica requiere entonces considerar la HGL nodal y no extrapolar el porcentaje de llenado por encima de la sección circular. El caso permite vincular la selección de diámetro con las restricciones que deberán examinarse en los empalmes y las transiciones.
+
+\begin{figure}[htbp]
+\centering
+\caption{Localización espacial del colector T027 en la configuración R04}
+\label{fig:b4-vista-t027}
+\includegraphics[width=\linewidth]{figuras/bloque4/vista_T027.jpg}
+\fuenteTabla{Elaboración propia; captura de la representación geométrica R04}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\caption{Ficha integrada de análisis hidráulico y geométrico del colector T027}
+\label{fig:b4-t027}
+\includegraphics[width=\linewidth]{figuras/bloque4/ficha_T027.pdf}
+\fuenteTabla{Elaboración propia a partir del cuadro maestro R04 y las ocho corridas completas}
+\end{figure}
+
+\apartadoInforme{Trazabilidad de los resultados de ingeniería}
+\label{sec:b4-trazabilidad}
+
+La identificación de las unidades se conservó desde el inventario geométrico hasta las tablas de dimensionamiento, los archivos de simulación, las láminas y el modelo de consulta. Se utilizó R04 para identificar la configuración de diámetros, rasantes y conectividad, y R04-DIN para los productos que integran la verificación de onda dinámica. La incorporación de las corridas completas de BASE y DT025 no modificó la geometría. La Tabla~\ref{tab:b4-trazabilidad} establece la relación entre los registros de origen y los resultados representados en los productos.
+
+\input{tablas/bloque4/trazabilidad}
+
+El modelo conserva una consulta individual de resultados por escenario y permite exportar la información de cada elemento en CSV, así como las láminas PDF asociadas. Los registros digitales se complementan con los archivos de entrada, reportes y resultados binarios de simulación, que permiten reconstruir la respuesta hidráulica a partir de las condiciones de frontera y opciones del motor. La memoria de diseño utiliza los resultados del modelo y no los datos gráficos de las capturas para establecer las magnitudes numéricas. De este modo, el producto de consulta facilita el examen de las decisiones sin sustituir la evidencia computacional que las sustenta.
+
+La configuración integrada cumple la finalidad de desarrollar y contrastar una alternativa de ingeniería hidráulica para el sector estudiado. Se obtuvo una representación de la demanda, el dimensionamiento, las rasantes, la conectividad y las condiciones de entrega, además de la evaluación de su desempeño mediante cálculo y simulación. El contraste con la documentación de referencia y las restricciones identificadas permite delimitar las condiciones bajo las cuales la alternativa puede examinarse y los aspectos que requerirían un desarrollo posterior. Los resultados permiten, por tanto, discutir el respaldo de las hipótesis a partir de la suficiencia demostrada o condicionada de los componentes, sin confundir el logro del proceso de diseño con la aprobación integral de la alternativa para construcción.

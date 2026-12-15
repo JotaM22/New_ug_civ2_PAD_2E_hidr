@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Organización de información del modelo georreferenciado}
+\label{tab:b4-modelo}
+\begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Componente} & \textbf{Cobertura} & \textbf{Información de consulta} \\
+\midrule
+Inventario & 247 elementos & Identificador único; 220 laterales y 27 colectores. \\
+Geometría & 4 457 estaciones & Coordenadas, progresivas y cotas de cada eje; estaciones compartidas en empalmes. \\
+Manning & 5 casos de cálculo & Sección, caudal admisible, utilización y llenado normal; casos sin raíz normal identificados. \\
+SWMM & 1 976 registros & Ocho escenarios por unidad, con indicadores de ventana final y RPT. \\
+Perfil HGL & 4 210 segmentos & Envolvente máxima de DT025, ordenada por progresiva. \\
+Empalmes & 220 registros & Identificación del receptor, cotas y desplazamiento vertical. \\
+Planos & 4 láminas PDF & Consulta y exportación desde el elemento seleccionado. \\
+\bottomrule
+\end{tabularx}\endgroup
+\fuenteTabla{Elaboración propia a partir de la estructura de datos R04 y el modelo integrado}
+\end{table}
